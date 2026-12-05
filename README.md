@@ -1,2 +1,89 @@
-# chinesium
-Speaking chatbot
+# 中文小课堂 – AI Chinese Speaking Buddy
+
+Website luyện nói tiếng Trung với gia sư AI, dành cho người Việt mới bắt đầu (ưu tiên người trung niên, dùng trên điện thoại).
+
+**Chi phí: 0 đồng.** Web chạy trên Vercel (miễn phí), AI dùng Google Gemini (gói miễn phí), giọng nói dùng tính năng có sẵn của điện thoại.
+
+---
+
+## HƯỚNG DẪN ĐƯA WEB LÊN MẠNG (khoảng 20–30 phút, làm trên máy tính)
+
+### Bước 1 – Lấy khoá AI miễn phí (Google Gemini)
+1. Mở https://aistudio.google.com/apikey và đăng nhập bằng tài khoản Gmail.
+2. Bấm **Create API key** (Tạo khoá API). Nếu được hỏi chọn dự án, chọn dự án mặc định hoặc tạo mới.
+3. Sao chép dãy ký tự bắt đầu bằng `AIza…` và lưu tạm vào ghi chú. **Không gửi khoá này cho ai.**
+4. Không cần nhập thẻ, không cần nạp tiền. Gói miễn phí có giới hạn số lượt mỗi phút/ngày — một người luyện mỗi ngày thường đủ dùng.
+
+> (Tuỳ chọn, nên làm) Khoá dự phòng **Groq** — cũng miễn phí, không cần thẻ: https://console.groq.com/keys → **Create API Key**. Khi Gemini hết lượt, web tự chuyển sang Groq.
+
+### Bước 2 – Đưa mã nguồn lên GitHub
+1. Tạo tài khoản miễn phí tại https://github.com (nếu chưa có).
+2. Bấm dấu **+** góc trên bên phải → **New repository**. Đặt tên, ví dụ `hoc-tieng-trung`, chọn **Private**, bấm **Create repository**.
+3. Trên trang vừa tạo, bấm dòng chữ **uploading an existing file**.
+4. Giải nén file `.zip`, mở thư mục `zhongwen-xiaoketang`, **chọn tất cả file và thư mục bên trong** rồi kéo thả vào trang GitHub. Chờ tải xong, bấm **Commit changes**.
+
+### Bước 3 – Đưa web lên Vercel và lấy đường link
+1. Mở https://vercel.com → **Sign Up** → chọn **Continue with GitHub** (gói Hobby, miễn phí).
+2. Bấm **Add New… → Project**, chọn kho `hoc-tieng-trung` → **Import**.
+3. Mở mục **Environment Variables**, thêm:
+   - Name: `GEMINI_API_KEY` — Value: khoá `AIza…` ở Bước 1
+   - (nếu có) Name: `GROQ_API_KEY` — Value: khoá Groq
+4. Bấm **Deploy**, chờ 1–2 phút. Vercel cho bạn đường link dạng `https://hoc-tieng-trung-xxxx.vercel.app`.
+
+### Bước 4 – Cài lên iPhone của mẹ
+1. Mở đường link bằng **Safari** trên iPhone.
+2. Bấm nút **Chia sẻ** (hình vuông có mũi tên) → **Thêm vào MH chính**. Web sẽ có biểu tượng như một ứng dụng.
+3. Lần đầu luyện nói, iPhone hỏi quyền micro → chọn **Cho phép**.
+4. Nếu micro không nghe được: vào **Cài đặt → Cài đặt chung → Bàn phím → bật “Đọc chính tả”**, và **Cài đặt → Safari → Micro → Cho phép**.
+5. Nếu AI chỉ hiện chữ mà không đọc: **Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Trung** và tải một giọng đọc (ví dụ Tingting).
+
+### (Tuỳ chọn) Đặt mã truy cập
+Nếu sợ người lạ có link dùng hết lượt miễn phí: trên Vercel vào **Settings → Environment Variables**, thêm `ACCESS_CODE` = một mã bất kỳ (ví dụ `me2026`), rồi **Redeploy**. Trên điện thoại, vào **Cài đặt** của web, nhập mã đó một lần.
+
+---
+
+## Tính năng
+
+| Phân hệ | Nội dung |
+|---|---|
+| **Luyện nói với AI** (ưu tiên số 1) | 4 chế độ: Trò chuyện tự do, Theo tình huống (12 tình huống), Có hướng dẫn, Phản xạ nhanh. AI nói trước, nghe người học, phân loại câu trả lời (A–E), sửa lỗi có chọn lọc (câu đã nói → câu đúng + pinyin + nghĩa + giải thích + câu luyện thêm), gợi ý từ khi bí, hỏi lại khi nghe không rõ. Nghe lại, nói chậm, tạm dừng, gõ chữ khi micro lỗi. Báo cáo sau mỗi buổi. |
+| **Học từ vựng** | 197 từ / 13 chủ đề, có giản thể, phồn thể, pinyin, từ loại, nghĩa, câu ví dụ (pinyin + nghĩa), nghe phát âm. Thẻ lật, đánh dấu nhớ/chưa nhớ, tìm kiếm, lọc. |
+| **Luyện đặt câu** | Sắp xếp câu, điền từ, chọn câu đúng, dịch Việt→Trung, tự đặt câu (AI chấm), nói thành câu bằng micro. Có giải thích ngữ pháp. |
+| **Ôn tập** | Lặp lại ngắt quãng (Mới học / Đang ghi nhớ / Đã nhớ / Cần ôn tập), bài ôn hằng ngày, lỗi cần ôn, chủ đề còn yếu. Từ hay quên được đưa vào hội thoại AI. |
+| **Lộ trình** | 4 giai đoạn, 19 bài, có bài Pinyin & thanh điệu. |
+| **Tiến độ** | Từ đã học/đã nhớ, chuỗi ngày, phút luyện nói, số buổi, chủ đề hoàn thành, lỗi thường gặp, biểu đồ theo tuần, **Khả năng giao tiếp** theo 6 tiêu chí (ghi rõ “Chưa đủ dữ liệu”, không tạo điểm giả). |
+
+## Kiến trúc
+
+```
+src/
+  app/                 Giao diện (Next.js App Router) + API
+    api/tutor          AI gia sư: mở đầu, trả lời, gợi ý, báo cáo
+    api/sentence-check AI chấm câu
+    api/status         Cho biết AI đã kết nối chưa (không lộ khoá)
+  lib/ai/              Lớp AI – Gemini, Groq, Claude; tự chuyển khi một bên lỗi/hết lượt
+  lib/ai/tutor.ts      Lời dặn (system prompt) của AI Tutor + kiểm tra dữ liệu AI trả về
+  lib/speech/          Lớp giọng nói (nhận diện + đọc). Đổi nhà cung cấp tại speech/index.ts
+  lib/chinese.ts       Pinyin + chuyển giản/phồn thể (chạy trên máy, không dùng AI)
+  lib/store.ts         Lưu dữ liệu học (localStorage). Thay bằng Supabase chỉ cần sửa file này
+  lib/srs.ts           Ôn tập ngắt quãng
+  data/                Từ vựng, tình huống, bài tập, lộ trình
+scripts/               Sinh dữ liệu từ vựng (node --experimental-strip-types scripts/build-vocab.mjs)
+```
+
+- Khoá API chỉ nằm ở máy chủ (biến môi trường), không có trong mã giao diện.
+- Không lưu âm thanh. Hội thoại (dạng chữ) và tiến độ lưu trên điện thoại.
+
+## Chạy thử trên máy tính (cho người biết lập trình)
+
+```bash
+npm install
+cp .env.example .env.local   # điền GEMINI_API_KEY
+npm run dev                  # mở http://localhost:3000
+```
+
+## Giới hạn hiện tại
+- Dữ liệu lưu trên từng điện thoại (chưa có đăng nhập/đồng bộ nhiều máy). Có nút Sao lưu/Khôi phục trong Cài đặt.
+- Hội thoại theo lượt (nói xong mới đến lượt AI), không ngắt lời AI giữa chừng.
+- Chất lượng nhận diện và giọng đọc phụ thuộc điện thoại (iPhone: iOS 14.5+, Safari).
+- Gói miễn phí có giới hạn lượt; khi hết, web báo “AI đã dùng hết lượt miễn phí tạm thời”.
