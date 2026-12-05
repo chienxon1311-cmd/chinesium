@@ -1,0 +1,77 @@
+// Lớp AI dùng chung. Mỗi nhà cung cấp (Gemini, Groq, Claude…) chỉ cần
+// cài đặt hàm generateJson theo giao diện này.
+import "server-only";
+
+export type AiErrorCode =
+  | "not-configured" // chưa có API key
+  | "quota" // hết lượt miễn phí / bị giới hạn tốc độ
+  | "auth" // key sai
+  | "provider" // nhà cung cấp báo lỗi
+  | "timeout"
+  | "network"
+  | "bad-output"; // AI trả về không đúng định dạng
+
+export class AiError extends Error {
+  constructor(
+    public code: AiErrorCode,
+    message: string,
+    public provider?: string,
+  ) {
+    super(message);
+  }
+}
+
+export interface GenerateRequest {
+  system: string;
+  prompt: string;
+  temperature?: number;
+  maxTokens?: number;
+}
+
+export interface AiProvider {
+  readonly id: string;
+  readonly label: string;
+  isConfigured(): boolean;
+  /** Trả về chuỗi JSON (chưa parse) */
+  generateJson(req: GenerateRequest): Promise<string>;
+}
+
+export function parseJsonLoose(text: string): unknown {
+  let t = text.trim();
+  // bỏ ```json ... ``` nếu có
+  const fence = t.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fence) t = fence[1].trim();
+  try {
+    return JSON.parse(t);
+  } catch {
+    const start = t.indexOf("{");
+    const end = t.lastIndexOf("}");
+    if (start >= 0 && end > start) {
+      try {
+        return JSON.parse(t.slice(start, end + 1));
+      } catch {
+        /* rơi xuống lỗi */
+      }
+    }
+    throw new AiError("bad-output", "AI trả về dữ liệu không đúng định dạng JSON");
+  }
+}
+
+export async function fetchWithTimeout(url: string, init: RequestInit, ms: number, provider: string) {
+  try {
+    return await fetch(url, { ...init, signal: AbortSignal.timeout(ms) });
+  } catch (e) {
+    const name = (e as Error)?.name;
+    if (name === "TimeoutError" || name === "AbortError") throw new AiError("timeout", "AI phản hồi quá lâu", provider);
+    throw new AiError("network", "Không kết nối được tới dịch vụ AI", provider);
+  }
+}
+
+export function errorFromStatus(status: number, body: string, provider: string): AiError {
+  if (status === 429) return new AiError("quota", "Đã hết lượt miễn phí tạm thời", provider);
+  if (status === 401 || status === 403) {
+    if (/quota|billing|limit/i.test(body)) return new AiError("quota", "Đã hết hạn mức", provider);
+    return new AiError("auth", "API key không hợp lệ", provider);
+  }
+  return new AiError("provider", `Lỗi từ dịch vụ AI (${status}): ${body.slice(0, 300)}`, provider);
+}

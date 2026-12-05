@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* Bảng màu: xanh lá trầm (chủ đạo), kem sáng (nền), trắng (thẻ), vàng nhạt (thành tựu), đỏ trầm (lỗi) */
+@theme {
+  --color-brand-50: #eef4f1;
+  --color-brand-100: #d8e6df;
+  --color-brand-200: #b3cdc0;
+  --color-brand-500: #3f7563;
+  --color-brand-600: #2f5d4f;
+  --color-brand-700: #244a3f;
+  --color-brand-800: #1b3830;
+  --color-cream: #faf6ee;
+  --color-cream-dark: #f1eadb;
+  --color-gold-100: #fbf3d6;
+  --color-gold-300: #efd98f;
+  --color-gold-600: #a07c1c;
+  --color-danger-50: #f9ecea;
+  --color-danger-600: #9b3a33;
+  --color-ink: #23302b;
+  --color-muted: #5f6b66;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-han: "PingFang SC", "PingFang TC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans TC", "Microsoft YaHei",
+    "Source Han Sans", sans-serif;
+}
+
+html {
+  font-size: 18px; /* chữ lớn, dễ đọc cho người trung niên */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+}
+
+.han {
+  font-family: var(--font-han);
+  letter-spacing: 0.02em;
+}
+
+.pinyin {
+  font-family: var(--font-sans);
+  color: var(--color-brand-500);
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+/* Vùng an toàn cho iPhone có tai thỏ / thanh home */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(47, 93, 79, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 22px rgba(47, 93, 79, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(47, 93, 79, 0);
+  }
+}
+.listening-ring {
+  animation: pulse-ring 1.4s ease-out infinite;
+}
+
+@keyframes bars {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.speaking-bar {
+  animation: bars 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+.flip-card {
+  perspective: 1200px;
+}
+.flip-inner {
+  transition: transform 0.45s ease;
+  transform-style: preserve-3d;
+}
+.flip-inner.flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
