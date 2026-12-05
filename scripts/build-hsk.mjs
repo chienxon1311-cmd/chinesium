@@ -13,7 +13,8 @@ const POS = {
   n: "Danh từ", v: "Động từ", adj: "Tính từ", pr: "Đại từ", adv: "Phó từ", num: "Số từ", m: "Lượng từ",
   ph: "Cụm từ", conj: "Liên từ", prep: "Giới từ", part: "Trợ từ", int: "Thán từ", mv: "Động từ năng nguyện",
   nm: "Số lượng từ", prop: "Danh từ riêng", "v/prep": "Động từ / Giới từ", "v/n": "Động từ / Danh từ",
-  "n/v": "Danh từ / Động từ", "mv/adj": "Động từ năng nguyện / Tính từ",
+  "n/v": "Danh từ / Động từ", "mv/adj": "Động từ năng nguyện / Tính từ", "v/adj": "Động từ / Tính từ",
+  "m/n": "Lượng từ / Danh từ",
 };
 const norm = (s) => s.normalize("NFC").toLowerCase().replace(/[\s'’]/g, "");
 
@@ -41,7 +42,8 @@ for (const f of files) {
       const id = `h${level}-${String(cur.n).padStart(2, "0")}-${String(cur.words.length + 1).padStart(2, "0")}`;
       const auto = pinyin(zh, { toneType: "symbol" });
       if (norm(auto) !== norm(wpy)) warnings.push(`${id} ${zh}: "${wpy}" | máy: "${auto}"`);
-      if (!exZh.includes(zh) && !(zh === "一点儿" && exZh.includes("点儿"))) warnings.push(`${id} ví dụ thiếu từ ${zh}: ${exZh}`);
+      const parts = zh.split("…").filter(Boolean);
+      if (!parts.every((p) => exZh.includes(p)) && !(zh === "一点儿" && exZh.includes("点儿"))) warnings.push(`${id} ví dụ thiếu từ ${zh}: ${exZh}`);
       words.push({
         id, topic: `hsk${level}-${cur.n}`, zh, zhTrad: toTrad(zh), py: wpy, pos: POS[pos], vi,
         ex: { zh: exZh, zhTrad: toTrad(exZh), py: py(exZh), vi: exVi },
@@ -92,7 +94,7 @@ export const HSK_LEVELS: HskLevelData[] = ${JSON.stringify(levels)};
 `;
 writeFileSync(new URL("src/data/hsk.ts", root), out);
 writeFileSync(
-  new URL("scripts/hsk/review.txt", root),
+  "/tmp/hsk-review.txt",
   words.map((w) => `${w.id}\t${w.ex.zh}\t${w.ex.py}`).join("\n") + "\n",
 );
 console.log(`Đã tạo ${levels.map((l) => `HSK${l.level}: ${l.lessons.length} bài`).join(", ")}; ${words.length} từ.`);

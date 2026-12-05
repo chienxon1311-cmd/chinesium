@@ -44,7 +44,7 @@ export default function VocabHome() {
 
       {!q.trim() && (
         <Link href="/giao-trinh" className="mb-4 flex min-h-[56px] items-center justify-between rounded-2xl border border-gold-300 bg-gold-100 px-4 py-3">
-          <span className="text-base font-semibold text-brand-800">📚 Từ vựng theo giáo trình HSK 1, 2</span>
+          <span className="text-base font-semibold text-brand-800">📚 Từ vựng theo giáo trình HSK</span>
           <span className="text-brand-700">→</span>
         </Link>
       )}

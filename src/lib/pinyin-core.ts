@@ -47,7 +47,13 @@ export function sentencePinyin(text: string, fixes: Record<string, string>): str
   }
   // 得 làm trợ từ bổ ngữ (说得很好, 跑得快…) đọc nhẹ "de"
   for (let i = 1; i < chars.length - 1; i++) {
-    if (chars[i] === "得" && !locked[i] && /[很太非真好快慢多少特挺不更最]/.test(chars[i + 1]) && HAN.test(chars[i - 1])) {
+    if (
+      chars[i] === "得" &&
+      !locked[i] &&
+      HAN.test(chars[i - 1]) &&
+      !/[我你他她它们谁也还就都不没]/.test(chars[i - 1]) &&
+      !/[到了]/.test(chars[i + 1])
+    ) {
       slots[i] = "de";
     }
   }

@@ -82,7 +82,7 @@ export const VOCAB: VocabWord[] = `;
 writeFileSync(new URL("src/data/vocab.ts", root), header + JSON.stringify(words, null, 2) + ";\n");
 
 writeFileSync(
-  new URL("scripts/example-pinyin-review.txt", root),
+  "/tmp/vocab-review.txt",
   words.map((w) => `${w.ex.zh}\t${w.ex.py}`).join("\n") + "\n",
 );
 console.log(`Đã tạo ${words.length} từ.`);
