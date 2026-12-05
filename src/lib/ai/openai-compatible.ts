@@ -1,5 +1,5 @@
 import "server-only";
-import { AiError, errorFromStatus, fetchWithTimeout, type AiProvider, type GenerateRequest } from "./provider";
+import { AiError, cleanKey, errorFromStatus, fetchWithTimeout, type AiProvider, type GenerateRequest } from "./provider";
 
 // Nhà cung cấp dùng chuẩn API kiểu OpenAI. Mặc định là Groq (có gói miễn phí, không cần thẻ).
 export class OpenAiCompatibleProvider implements AiProvider {
@@ -15,7 +15,7 @@ export class OpenAiCompatibleProvider implements AiProvider {
   ) {}
 
   private get key() {
-    return process.env[this.keyEnv]?.trim() ?? "";
+    return cleanKey(process.env[this.keyEnv]);
   }
   private get model() {
     return process.env[this.modelEnv]?.trim() || this.defaultModel;

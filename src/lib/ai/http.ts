@@ -5,7 +5,7 @@ const MESSAGES: Record<string, string> = {
   "not-configured":
     "AI chưa được kết nối: trang web chưa có khoá API. Người quản lý cần thêm GEMINI_API_KEY (xem hướng dẫn cài đặt).",
   quota: "AI đã dùng hết lượt miễn phí tạm thời. Vui lòng nghỉ một lát (khoảng 1 phút) rồi thử lại.",
-  auth: "Khoá API của AI không đúng hoặc đã bị khoá. Người quản lý cần kiểm tra lại.",
+  auth: "Khoá API của AI không đúng (sai, thừa ký tự hoặc đã bị khoá). Người cài đặt cần dán lại khoá GEMINI_API_KEY trên Vercel.",
   timeout: "AI trả lời quá lâu. Vui lòng thử lại.",
   network: "Máy chủ không kết nối được tới AI. Vui lòng thử lại sau.",
   "bad-output": "AI trả lời không rõ ràng. Vui lòng thử lại.",

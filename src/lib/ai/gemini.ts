@@ -1,5 +1,5 @@
 import "server-only";
-import { AiError, errorFromStatus, fetchWithTimeout, type AiProvider, type GenerateRequest } from "./provider";
+import { AiError, cleanKey, errorFromStatus, fetchWithTimeout, type AiProvider, type GenerateRequest } from "./provider";
 
 // Google Gemini (có gói miễn phí tại https://aistudio.google.com/apikey)
 export class GeminiProvider implements AiProvider {
@@ -8,7 +8,7 @@ export class GeminiProvider implements AiProvider {
   private noThinkingConfig = false;
 
   private get key() {
-    return process.env.GEMINI_API_KEY?.trim() ?? "";
+    return cleanKey(process.env.GEMINI_API_KEY);
   }
   private get model() {
     return process.env.GEMINI_MODEL?.trim() || "gemini-3.1-flash-lite";

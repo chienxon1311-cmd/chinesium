@@ -1,5 +1,5 @@
 import "server-only";
-import { AiError, errorFromStatus, fetchWithTimeout, type AiProvider, type GenerateRequest } from "./provider";
+import { AiError, cleanKey, errorFromStatus, fetchWithTimeout, type AiProvider, type GenerateRequest } from "./provider";
 
 // Claude API (trả phí) — tuỳ chọn. Chỉ dùng khi có ANTHROPIC_API_KEY.
 export class AnthropicProvider implements AiProvider {
@@ -7,7 +7,7 @@ export class AnthropicProvider implements AiProvider {
   readonly label = "Claude";
 
   private get key() {
-    return process.env.ANTHROPIC_API_KEY?.trim() ?? "";
+    return cleanKey(process.env.ANTHROPIC_API_KEY);
   }
   private get model() {
     return process.env.ANTHROPIC_MODEL?.trim() || "claude-haiku-5-5";

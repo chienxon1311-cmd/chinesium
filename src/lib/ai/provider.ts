@@ -65,8 +65,20 @@ export async function fetchWithTimeout(url: string, init: RequestInit, ms: numbe
   } catch (e) {
     const name = (e as Error)?.name;
     if (name === "TimeoutError" || name === "AbortError") throw new AiError("timeout", "AI phản hồi quá lâu", provider);
-    throw new AiError("network", "Không kết nối được tới dịch vụ AI", provider);
+    const err = e as Error & { cause?: { code?: string; message?: string } };
+    const detail = `${err?.message ?? e}${err?.cause ? ` | cause: ${err.cause.code ?? ""} ${err.cause.message ?? ""}` : ""}`;
+    console.error(`[AI] ${provider} lỗi kết nối: ${detail}`);
+    if (/header/i.test(detail)) throw new AiError("auth", "Khoá API có ký tự không hợp lệ", provider);
+    throw new AiError("network", `Không kết nối được tới dịch vụ AI: ${detail}`, provider);
   }
+}
+
+/** Làm sạch khoá API: bỏ dấu cách, xuống dòng, dấu nháy, phần "TÊN=" nếu lỡ dán cả vào */
+export function cleanKey(raw: string | undefined): string {
+  let k = (raw ?? "").trim();
+  const eq = k.match(/^[A-Z_]+\s*=\s*(.+)$/);
+  if (eq) k = eq[1];
+  return k.replace(/[\s"'“”‘’`]/g, "");
 }
 
 export function errorFromStatus(status: number, body: string, provider: string): AiError {
