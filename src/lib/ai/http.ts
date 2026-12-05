@@ -10,6 +10,9 @@ const MESSAGES: Record<string, string> = {
   network: "Máy chủ không kết nối được tới AI. Vui lòng thử lại sau.",
   "bad-output": "AI trả lời không rõ ràng. Vui lòng thử lại.",
   provider: "Dịch vụ AI đang gặp lỗi. Vui lòng thử lại sau.",
+  region:
+    "Dịch vụ AI không phục vụ khu vực đặt máy chủ. Người cài đặt cần đặt Function Region của Vercel là Washington, D.C. (iad1).",
+  model: "Tên model AI không dùng được. Người cài đặt cần kiểm tra biến GEMINI_MODEL (hoặc xoá biến này).",
   "bad-request": "Dữ liệu gửi lên không hợp lệ.",
   "rate-limited": "Bạn đang gửi quá nhanh. Vui lòng chờ vài giây.",
   "access-denied": "Cần nhập đúng mã truy cập trong phần Cài đặt.",
@@ -21,6 +24,7 @@ export function errorResponse(code: string, status: number) {
 
 export function aiErrorResponse(e: unknown) {
   if (e instanceof AiError) {
+    console.error(`[AI] trả lỗi cho người dùng: ${e.code} – ${e.message}`);
     const status = e.code === "not-configured" ? 503 : e.code === "quota" ? 429 : 502;
     return errorResponse(e.code, status);
   }

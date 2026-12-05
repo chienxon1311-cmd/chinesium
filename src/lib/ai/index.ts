@@ -51,7 +51,7 @@ export async function generateJson<T>(req: GenerateRequest, validate: (raw: unkn
     }
   }
   // Ưu tiên báo lỗi có ý nghĩa nhất cho người dùng
-  const priority: AiError["code"][] = ["quota", "auth", "timeout", "network", "bad-output", "provider"];
+  const priority: AiError["code"][] = ["quota", "auth", "region", "model", "timeout", "network", "bad-output", "provider"];
   errors.sort((a, b) => priority.indexOf(a.code) - priority.indexOf(b.code));
   throw errors[0];
 }

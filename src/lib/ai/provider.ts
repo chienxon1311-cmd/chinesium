@@ -9,7 +9,9 @@ export type AiErrorCode =
   | "provider" // nhà cung cấp báo lỗi
   | "timeout"
   | "network"
-  | "bad-output"; // AI trả về không đúng định dạng
+  | "bad-output" // AI trả về không đúng định dạng
+  | "region" // nhà cung cấp không phục vụ khu vực của máy chủ
+  | "model"; // tên model không tồn tại / không dùng được
 
 export class AiError extends Error {
   constructor(
@@ -68,6 +70,10 @@ export async function fetchWithTimeout(url: string, init: RequestInit, ms: numbe
 }
 
 export function errorFromStatus(status: number, body: string, provider: string): AiError {
+  if (/location is not supported|not available in your (country|region)|unsupported_country/i.test(body))
+    return new AiError("region", "Máy chủ đặt ở khu vực mà dịch vụ AI không hỗ trợ", provider);
+  if (status === 404 || /model.*(not found|does not exist|not supported)/i.test(body))
+    return new AiError("model", `Tên model không dùng được (${status}): ${body.slice(0, 200)}`, provider);
   if (status === 429) return new AiError("quota", "Đã hết lượt miễn phí tạm thời", provider);
   if (status === 401 || status === 403) {
     if (/quota|billing|limit/i.test(body)) return new AiError("quota", "Đã hết hạn mức", provider);
