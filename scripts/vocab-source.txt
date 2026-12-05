@@ -1,0 +1,198 @@
+# topic|chữ giản thể|pinyin|từ loại|nghĩa|câu ví dụ|nghĩa câu ví dụ
+greetings|你好|nǐ hǎo|ph|xin chào|你好，很高兴认识你。|Xin chào, rất vui được làm quen với bạn.
+greetings|您好|nín hǎo|ph|xin chào (kính trọng, với người lớn tuổi)|您好，请进！|Chào ông/bà, mời vào!
+greetings|早上好|zǎoshang hǎo|ph|chào buổi sáng|老师，早上好！|Chào buổi sáng thầy/cô!
+greetings|晚上好|wǎnshang hǎo|ph|chào buổi tối|大家晚上好！|Chào buổi tối mọi người!
+greetings|谢谢|xièxie|v|cảm ơn|谢谢你的帮助。|Cảm ơn sự giúp đỡ của bạn.
+greetings|不客气|bú kèqi|ph|không có gì (đáp lời cảm ơn)|不客气，欢迎再来！|Không có gì, lần sau lại đến nhé!
+greetings|对不起|duìbuqǐ|ph|xin lỗi|对不起，我来晚了。|Xin lỗi, tôi đến muộn.
+greetings|没关系|méi guānxi|ph|không sao|没关系，你别担心。|Không sao, bạn đừng lo.
+greetings|再见|zàijiàn|v|tạm biệt|明天见，再见！|Mai gặp nhé, tạm biệt!
+greetings|请|qǐng|v|mời; xin (lịch sự)|请坐，请喝茶。|Mời ngồi, mời uống trà.
+greetings|认识|rènshi|v|quen biết, làm quen|很高兴认识你。|Rất vui được làm quen với bạn.
+greetings|高兴|gāoxìng|adj|vui, vui mừng|今天我很高兴。|Hôm nay tôi rất vui.
+greetings|最近|zuìjìn|n|gần đây, dạo này|你最近怎么样？|Dạo này bạn thế nào?
+greetings|怎么样|zěnmeyàng|pr|thế nào|你身体怎么样？|Sức khỏe của bạn thế nào?
+self|我|wǒ|pr|tôi|我是越南人。|Tôi là người Việt Nam.
+self|你|nǐ|pr|bạn, anh, chị|你是哪国人？|Bạn là người nước nào?
+self|叫|jiào|v|tên là; gọi|你叫什么名字？|Bạn tên là gì?
+self|名字|míngzi|n|tên|我的名字叫阿梅。|Tên tôi là Mai.
+self|是|shì|v|là|她是我的朋友。|Cô ấy là bạn của tôi.
+self|越南|Yuènán|n|Việt Nam|越南的咖啡很好喝。|Cà phê Việt Nam rất ngon.
+self|中国|Zhōngguó|n|Trung Quốc|我想去中国旅游。|Tôi muốn đi du lịch Trung Quốc.
+self|人|rén|n|người|你是中国人吗？|Bạn là người Trung Quốc à?
+self|住|zhù|v|sống, ở|我住在河内。|Tôi sống ở Hà Nội.
+self|岁|suì|m|tuổi|我今年五十岁。|Năm nay tôi năm mươi tuổi.
+self|喜欢|xǐhuan|v|thích|我喜欢唱歌。|Tôi thích hát.
+self|学习|xuéxí|v|học, học tập|我在学习汉语。|Tôi đang học tiếng Trung.
+self|汉语|Hànyǔ|n|tiếng Hán (tiếng Trung)|汉语很有意思。|Tiếng Trung rất thú vị.
+self|会|huì|v|biết (làm gì)|我会说一点儿汉语。|Tôi biết nói một chút tiếng Trung.
+self|说|shuō|v|nói|请你说慢一点儿。|Bạn nói chậm một chút nhé.
+self|朋友|péngyou|n|bạn bè|他是我的好朋友。|Anh ấy là bạn tốt của tôi.
+family|家|jiā|n|nhà, gia đình|我家有五口人。|Nhà tôi có năm người.
+family|爸爸|bàba|n|bố|我爸爸七十岁了。|Bố tôi bảy mươi tuổi rồi.
+family|妈妈|māma|n|mẹ|我妈妈做的菜很好吃。|Món mẹ tôi nấu rất ngon.
+family|丈夫|zhàngfu|n|chồng|我丈夫是老师。|Chồng tôi là giáo viên.
+family|妻子|qīzi|n|vợ|他妻子在医院工作。|Vợ anh ấy làm việc ở bệnh viện.
+family|儿子|érzi|n|con trai|我儿子在胡志明市工作。|Con trai tôi làm việc ở TP. Hồ Chí Minh.
+family|女儿|nǚ'ér|n|con gái|我女儿今年二十五岁。|Con gái tôi năm nay hai mươi lăm tuổi.
+family|孩子|háizi|n|con, trẻ con|你有几个孩子？|Bạn có mấy đứa con?
+family|哥哥|gēge|n|anh trai|我哥哥住在海防。|Anh trai tôi sống ở Hải Phòng.
+family|姐姐|jiějie|n|chị gái|我姐姐喜欢做菜。|Chị gái tôi thích nấu ăn.
+family|弟弟|dìdi|n|em trai|我弟弟比我小三岁。|Em trai tôi nhỏ hơn tôi ba tuổi.
+family|妹妹|mèimei|n|em gái|我妹妹很漂亮。|Em gái tôi rất xinh.
+family|孙子|sūnzi|n|cháu nội (trai)|我孙子三岁了。|Cháu trai tôi ba tuổi rồi.
+family|口|kǒu|m|(lượng từ đếm người trong nhà)|你家有几口人？|Nhà bạn có mấy người?
+family|和|hé|conj|và, với|我和我丈夫一起去。|Tôi và chồng tôi cùng đi.
+numbers|一|yī|num|một|我有一个女儿。|Tôi có một con gái.
+numbers|二|èr|num|hai (khi đếm số)|我的生日在二月。|Sinh nhật tôi vào tháng hai.
+numbers|两|liǎng|num|hai (đứng trước lượng từ)|我有两个孩子。|Tôi có hai đứa con.
+numbers|三|sān|num|ba|我们三个人一起吃饭。|Ba người chúng tôi cùng ăn cơm.
+numbers|四|sì|num|bốn|我家住在四楼。|Nhà tôi ở tầng bốn.
+numbers|五|wǔ|num|năm|五块钱一斤。|Năm đồng một cân.
+numbers|六|liù|num|sáu|我早上六点起床。|Tôi dậy lúc sáu giờ sáng.
+numbers|七|qī|num|bảy|一个星期有七天。|Một tuần có bảy ngày.
+numbers|八|bā|num|tám|我八点去上班。|Tôi đi làm lúc tám giờ.
+numbers|九|jiǔ|num|chín|现在九点半。|Bây giờ là chín giờ rưỡi.
+numbers|十|shí|num|mười|我学了十个汉字。|Tôi đã học mười chữ Hán.
+numbers|百|bǎi|num|trăm|这件衣服两百块。|Chiếc áo này hai trăm đồng.
+numbers|几|jǐ|pr|mấy (hỏi số lượng nhỏ)|现在几点？|Bây giờ là mấy giờ?
+numbers|多少|duōshao|pr|bao nhiêu|这个多少钱？|Cái này bao nhiêu tiền?
+numbers|个|gè|m|cái, chiếc (lượng từ chung)|我想买三个苹果。|Tôi muốn mua ba quả táo.
+numbers|号码|hàomǎ|n|số (điện thoại, phòng…)|你的电话号码是多少？|Số điện thoại của bạn là bao nhiêu?
+time|今天|jīntiān|n|hôm nay|今天星期几？|Hôm nay thứ mấy?
+time|明天|míngtiān|n|ngày mai|明天我们去公园吧。|Ngày mai chúng ta đi công viên nhé.
+time|昨天|zuótiān|n|hôm qua|昨天我去买菜了。|Hôm qua tôi đi chợ mua thức ăn.
+time|现在|xiànzài|n|bây giờ|我现在在家。|Bây giờ tôi đang ở nhà.
+time|点|diǎn|m|giờ (chỉ thời gian)|我七点吃早饭。|Tôi ăn sáng lúc bảy giờ.
+time|分钟|fēnzhōng|n|phút|请等我五分钟。|Xin đợi tôi năm phút.
+time|早上|zǎoshang|n|buổi sáng|我早上去散步。|Buổi sáng tôi đi dạo.
+time|晚上|wǎnshang|n|buổi tối|晚上我看电视。|Buổi tối tôi xem tivi.
+time|星期|xīngqī|n|tuần; thứ (trong tuần)|星期六你有空吗？|Thứ bảy bạn có rảnh không?
+time|年|nián|n|năm|我学汉语一年了。|Tôi học tiếng Trung được một năm rồi.
+time|月|yuè|n|tháng|下个月我去中国。|Tháng sau tôi đi Trung Quốc.
+time|天气|tiānqì|n|thời tiết|今天天气很好。|Hôm nay thời tiết rất đẹp.
+time|热|rè|adj|nóng|河内的夏天很热。|Mùa hè ở Hà Nội rất nóng.
+time|冷|lěng|adj|lạnh|今天有点儿冷。|Hôm nay hơi lạnh.
+time|下雨|xià yǔ|v|mưa|外面下雨了。|Bên ngoài mưa rồi.
+time|有空|yǒu kòng|ph|rảnh rỗi|你明天有空吗？|Ngày mai bạn có rảnh không?
+colors|颜色|yánsè|n|màu sắc|你喜欢什么颜色？|Bạn thích màu gì?
+colors|红色|hóngsè|n|màu đỏ|我喜欢红色的衣服。|Tôi thích quần áo màu đỏ.
+colors|黄色|huángsè|n|màu vàng|香蕉是黄色的。|Quả chuối có màu vàng.
+colors|绿色|lǜsè|n|màu xanh lá|这件绿色的很好看。|Chiếc màu xanh lá này rất đẹp.
+colors|蓝色|lánsè|n|màu xanh dương|天空是蓝色的。|Bầu trời màu xanh dương.
+colors|白色|báisè|n|màu trắng|我想买一件白色的衬衫。|Tôi muốn mua một chiếc áo sơ mi trắng.
+colors|黑色|hēisè|n|màu đen|他穿黑色的裤子。|Anh ấy mặc quần màu đen.
+colors|粉色|fěnsè|n|màu hồng|我孙女喜欢粉色。|Cháu gái tôi thích màu hồng.
+colors|紫色|zǐsè|n|màu tím|紫色的花很漂亮。|Hoa màu tím rất đẹp.
+colors|灰色|huīsè|n|màu xám|这条灰色的围巾很暖和。|Chiếc khăn quàng màu xám này rất ấm.
+colors|深|shēn|adj|đậm (màu)|有没有深一点儿的颜色？|Có màu đậm hơn một chút không?
+colors|浅|qiǎn|adj|nhạt (màu)|我喜欢浅蓝色。|Tôi thích màu xanh nhạt.
+colors|好看|hǎokàn|adj|đẹp, ưa nhìn|这件衣服真好看！|Bộ quần áo này đẹp quá!
+food|吃|chī|v|ăn|你吃饭了吗？|Bạn ăn cơm chưa?
+food|喝|hē|v|uống|我每天都喝绿茶。|Ngày nào tôi cũng uống trà xanh.
+food|饭|fàn|n|cơm; bữa ăn|我们一起吃饭吧。|Chúng ta cùng ăn cơm nhé.
+food|米饭|mǐfàn|n|cơm (gạo)|请给我一碗米饭。|Cho tôi một bát cơm.
+food|面条|miàntiáo|n|mì sợi|我早上喜欢吃面条。|Buổi sáng tôi thích ăn mì.
+food|茶|chá|n|trà|请喝茶。|Mời uống trà.
+food|水|shuǐ|n|nước|我想喝一杯水。|Tôi muốn uống một cốc nước.
+food|咖啡|kāfēi|n|cà phê|越南咖啡很有名。|Cà phê Việt Nam rất nổi tiếng.
+food|鸡肉|jīròu|n|thịt gà|我很喜欢吃鸡肉。|Tôi rất thích ăn thịt gà.
+food|鱼|yú|n|cá|这条鱼很新鲜。|Con cá này rất tươi.
+food|好吃|hǎochī|adj|ngon (đồ ăn)|这个菜很好吃。|Món này rất ngon.
+food|辣|là|adj|cay|这个菜辣不辣？|Món này có cay không?
+food|甜|tián|adj|ngọt|这个水果很甜。|Loại quả này rất ngọt.
+food|饿|è|adj|đói|我饿了，我们去吃饭吧。|Tôi đói rồi, chúng ta đi ăn cơm thôi.
+food|渴|kě|adj|khát|你渴吗？喝点儿水吧。|Bạn có khát không? Uống chút nước đi.
+food|早饭|zǎofàn|n|bữa sáng|你吃早饭了吗？|Bạn ăn sáng chưa?
+market|买菜|mǎi cài|v|đi chợ mua thức ăn|我每天早上去买菜。|Sáng nào tôi cũng đi chợ.
+market|菜|cài|n|rau; món ăn|今天的菜很新鲜。|Rau hôm nay rất tươi.
+market|市场|shìchǎng|n|chợ|市场离我家很近。|Chợ cách nhà tôi rất gần.
+market|斤|jīn|m|cân (= nửa ký)|西红柿多少钱一斤？|Cà chua bao nhiêu tiền một cân?
+market|块|kuài|m|đồng (đơn vị tiền, khẩu ngữ)|一共二十块。|Tổng cộng hai mươi đồng.
+market|钱|qián|n|tiền|我忘了带钱。|Tôi quên mang tiền rồi.
+market|苹果|píngguǒ|n|quả táo|我要两斤苹果。|Tôi lấy hai cân táo.
+market|香蕉|xiāngjiāo|n|quả chuối|香蕉怎么卖？|Chuối bán thế nào?
+market|西红柿|xīhóngshì|n|cà chua|我想买一点儿西红柿。|Tôi muốn mua một ít cà chua.
+market|鸡蛋|jīdàn|n|trứng gà|我要十个鸡蛋。|Tôi lấy mười quả trứng gà.
+market|猪肉|zhūròu|n|thịt lợn|我买一斤猪肉。|Tôi mua một cân thịt lợn.
+market|新鲜|xīnxiān|adj|tươi|这些水果很新鲜。|Chỗ trái cây này rất tươi.
+market|便宜|piányi|adj|rẻ|便宜一点儿吧！|Bớt cho một chút đi!
+market|贵|guì|adj|đắt|太贵了！|Đắt quá!
+market|要|yào|v|muốn; lấy (khi mua)|我要这个。|Tôi lấy cái này.
+market|一共|yígòng|adv|tổng cộng|一共多少钱？|Tổng cộng bao nhiêu tiền?
+market|怎么卖|zěnme mài|ph|bán thế nào (hỏi giá)|这个怎么卖？|Cái này bán thế nào?
+shopping|买|mǎi|v|mua|我想买一件衣服。|Tôi muốn mua một bộ quần áo.
+shopping|卖|mài|v|bán|这儿卖茶叶吗？|Ở đây có bán chè (lá trà) không?
+shopping|衣服|yīfu|n|quần áo|这件衣服多少钱？|Bộ quần áo này bao nhiêu tiền?
+shopping|件|jiàn|m|chiếc (lượng từ cho áo, việc)|我要这件。|Tôi lấy chiếc này.
+shopping|鞋|xié|n|giày|这双鞋有点儿小。|Đôi giày này hơi nhỏ.
+shopping|大|dà|adj|to, lớn|这件太大了。|Chiếc này to quá.
+shopping|小|xiǎo|adj|nhỏ, bé|有没有小一点儿的？|Có chiếc nào nhỏ hơn một chút không?
+shopping|试|shì|v|thử|我可以试一下吗？|Tôi thử một chút được không?
+shopping|可以|kěyǐ|v|có thể, được phép|可以刷卡吗？|Có thể quẹt thẻ không?
+shopping|商店|shāngdiàn|n|cửa hàng|这个商店的东西很便宜。|Đồ ở cửa hàng này rất rẻ.
+shopping|东西|dōngxi|n|đồ, đồ vật|我去超市买东西。|Tôi đi siêu thị mua đồ.
+shopping|超市|chāoshì|n|siêu thị|超市几点关门？|Siêu thị mấy giờ đóng cửa?
+shopping|付钱|fù qián|v|trả tiền|在哪儿付钱？|Trả tiền ở đâu?
+shopping|打折|dǎ zhé|v|giảm giá|今天打折吗？|Hôm nay có giảm giá không?
+shopping|手机|shǒujī|n|điện thoại di động|我可以用手机付钱吗？|Tôi trả tiền bằng điện thoại được không?
+home|房子|fángzi|n|ngôi nhà|他们的房子很大。|Nhà của họ rất to.
+home|房间|fángjiān|n|căn phòng|我的房间很干净。|Phòng của tôi rất sạch.
+home|厨房|chúfáng|n|nhà bếp|妈妈在厨房做饭。|Mẹ đang nấu cơm trong bếp.
+home|客厅|kètīng|n|phòng khách|我们在客厅喝茶。|Chúng tôi uống trà ở phòng khách.
+home|门|mén|n|cửa|请关门。|Xin đóng cửa lại.
+home|窗户|chuānghu|n|cửa sổ|请打开窗户。|Xin mở cửa sổ ra.
+home|桌子|zhuōzi|n|cái bàn|书在桌子上。|Quyển sách ở trên bàn.
+home|椅子|yǐzi|n|cái ghế|请坐这把椅子。|Mời ngồi chiếc ghế này.
+home|床|chuáng|n|cái giường|这张床很舒服。|Chiếc giường này rất êm.
+home|电视|diànshì|n|tivi|晚上我和丈夫一起看电视。|Buổi tối tôi và chồng cùng xem tivi.
+home|睡觉|shuì jiào|v|ngủ|我每天十点睡觉。|Ngày nào tôi cũng ngủ lúc mười giờ.
+home|打扫|dǎsǎo|v|dọn dẹp, quét dọn|周末我打扫房间。|Cuối tuần tôi dọn phòng.
+home|干净|gānjìng|adj|sạch sẽ|你家真干净！|Nhà bạn sạch quá!
+home|在|zài|prep|ở; đang|我在家。|Tôi ở nhà.
+home|做饭|zuò fàn|v|nấu cơm|我每天给家人做饭。|Ngày nào tôi cũng nấu cơm cho cả nhà.
+jobs|工作|gōngzuò|n|công việc; làm việc|你做什么工作？|Bạn làm nghề gì?
+jobs|老师|lǎoshī|n|giáo viên|我的汉语老师很好。|Cô giáo tiếng Trung của tôi rất tốt.
+jobs|医生|yīshēng|n|bác sĩ|我女儿是医生。|Con gái tôi là bác sĩ.
+jobs|护士|hùshi|n|y tá|她当了二十年护士。|Cô ấy làm y tá hai mươi năm rồi.
+jobs|司机|sījī|n|tài xế|我丈夫是出租车司机。|Chồng tôi là tài xế taxi.
+jobs|公司|gōngsī|n|công ty|他在一家公司上班。|Anh ấy làm việc ở một công ty.
+jobs|上班|shàng bān|v|đi làm|你几点上班？|Mấy giờ bạn đi làm?
+jobs|下班|xià bān|v|tan làm|我五点下班。|Tôi tan làm lúc năm giờ.
+jobs|退休|tuìxiū|v|nghỉ hưu|我已经退休了。|Tôi đã nghỉ hưu rồi.
+jobs|做生意|zuò shēngyi|v|buôn bán, kinh doanh|我在市场做生意。|Tôi buôn bán ở chợ.
+jobs|学生|xuésheng|n|học sinh, sinh viên|我孙子是小学生。|Cháu tôi là học sinh tiểu học.
+jobs|忙|máng|adj|bận|你最近忙吗？|Dạo này bạn có bận không?
+jobs|累|lèi|adj|mệt|今天工作很累。|Hôm nay làm việc rất mệt.
+jobs|工人|gōngrén|n|công nhân|他是工厂的工人。|Anh ấy là công nhân nhà máy.
+health|舒服|shūfu|adj|dễ chịu, khỏe khoắn|我今天不太舒服。|Hôm nay tôi thấy không được khỏe lắm.
+health|生病|shēng bìng|v|bị ốm|他生病了，没来上班。|Anh ấy bị ốm nên không đi làm.
+health|头疼|tóuténg|adj|đau đầu|我有点儿头疼。|Tôi hơi đau đầu.
+health|感冒|gǎnmào|v|bị cảm|我感冒了。|Tôi bị cảm rồi.
+health|发烧|fā shāo|v|sốt|你发烧吗？|Bạn có bị sốt không?
+health|医院|yīyuàn|n|bệnh viện|我要去医院看病。|Tôi phải đi bệnh viện khám bệnh.
+health|药|yào|n|thuốc|这个药一天吃三次。|Thuốc này mỗi ngày uống ba lần.
+health|休息|xiūxi|v|nghỉ ngơi|你好好休息吧。|Bạn nghỉ ngơi cho khỏe nhé.
+health|身体|shēntǐ|n|cơ thể; sức khỏe|你身体好吗？|Bạn có khỏe không?
+health|运动|yùndòng|v|vận động, tập thể dục|我每天早上运动半个小时。|Sáng nào tôi cũng tập thể dục nửa tiếng.
+health|散步|sàn bù|v|đi dạo|吃完饭我们去散步吧。|Ăn xong chúng ta đi dạo nhé.
+health|疼|téng|adj|đau|我的腿很疼。|Chân tôi rất đau.
+health|健康|jiànkāng|adj|khỏe mạnh|祝你身体健康！|Chúc bạn sức khỏe dồi dào!
+health|看病|kàn bìng|v|khám bệnh, đi khám|明天我去医院看病。|Ngày mai tôi đi bệnh viện khám bệnh.
+travel|旅游|lǚyóu|v|du lịch|我想去北京旅游。|Tôi muốn đi du lịch Bắc Kinh.
+travel|飞机|fēijī|n|máy bay|我们坐飞机去上海。|Chúng tôi đi máy bay đến Thượng Hải.
+travel|火车站|huǒchēzhàn|n|ga tàu hỏa|火车站在哪儿？|Ga tàu hỏa ở đâu?
+travel|票|piào|n|vé|我买两张票。|Tôi mua hai vé.
+travel|酒店|jiǔdiàn|n|khách sạn|我住在这个酒店。|Tôi ở khách sạn này.
+travel|护照|hùzhào|n|hộ chiếu|请给我看一下您的护照。|Xin cho tôi xem hộ chiếu của ông/bà.
+travel|哪儿|nǎr|pr|ở đâu|洗手间在哪儿？|Nhà vệ sinh ở đâu?
+travel|左边|zuǒbian|n|bên trái|银行在左边。|Ngân hàng ở bên trái.
+travel|右边|yòubian|n|bên phải|医院在右边。|Bệnh viện ở bên phải.
+travel|一直走|yìzhí zǒu|ph|đi thẳng|一直走，然后往左拐。|Đi thẳng, sau đó rẽ trái.
+travel|远|yuǎn|adj|xa|这儿离火车站远吗？|Từ đây đến ga tàu có xa không?
+travel|近|jìn|adj|gần|很近，走路五分钟。|Rất gần, đi bộ năm phút.
+travel|出租车|chūzūchē|n|xe taxi|我们坐出租车去吧。|Chúng ta đi taxi nhé.
+travel|拍照|pāi zhào|v|chụp ảnh|这里可以拍照吗？|Ở đây có được chụp ảnh không?
+travel|地铁|dìtiě|n|tàu điện ngầm|坐地铁很方便。|Đi tàu điện ngầm rất tiện.
+travel|银行|yínháng|n|ngân hàng|附近有银行吗？|Gần đây có ngân hàng không?
