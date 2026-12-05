@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { ApiClientError, tutorReport } from "@/lib/api-client";
 import { CRITERIA_LABEL, computeLevel, getWord } from "@/lib/learner";
-import { sessionTitle } from "@/lib/modes";
+import { sessionHref, sessionTitle } from "@/lib/modes";
 import { getState, saveSession, useAppState, useHydrated } from "@/lib/store";
 import type { CriterionKey, CriterionLevel, SpeakingSession } from "@/lib/types";
 import { Button, Card, LinkButton, Notice, Spinner } from "@/components/ui";
@@ -219,7 +219,7 @@ export function SessionReportView() {
       </details>
 
       <div className="flex flex-col gap-2">
-        <LinkButton href={`/luyen-noi/buoi-hoc?mode=${session.mode}${session.topicId ? `&topic=${session.topicId}` : ""}`}>
+        <LinkButton href={sessionHref(session.mode, session.topicId)}>
           Luyện tiếp chủ đề này
         </LinkButton>
         <LinkButton href="/on-tap" variant="secondary">

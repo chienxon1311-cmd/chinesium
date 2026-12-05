@@ -236,7 +236,7 @@ export class WebSpeechSynthesizer implements SpeechSynthesizer {
       u.lang = voice?.lang ?? opts.lang ?? "zh-CN";
       if (voice) u.voice = voice;
       u.rate = opts.rate;
-      u.pitch = 1;
+      u.pitch = opts.pitch ?? 1;
       this.current = u;
       let done = false;
       // Một số máy không báo "kết thúc" → tự kết thúc sau thời gian ước tính

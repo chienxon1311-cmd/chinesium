@@ -49,6 +49,14 @@ export default function Home() {
         </span>
       </Link>
 
+      <Link href="/giao-trinh" className="flex min-h-[80px] items-center gap-4 rounded-3xl bg-white p-4 shadow-sm active:bg-brand-50">
+        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gold-100 text-2xl font-bold text-brand-700">HSK</span>
+        <span>
+          <span className="block text-lg font-semibold text-brand-800">Học theo giáo trình HSK</span>
+          <span className="block text-sm text-muted">Từng bài theo sách: từ vựng, ngữ pháp, luyện nghe, file nghe của sách</span>
+        </span>
+      </Link>
+
       <div className="grid grid-cols-3 gap-2">
         <MiniStat value={hydrated ? String(streak) : "–"} label="ngày liên tục" />
         <MiniStat value={hydrated ? String(learned) : "–"} label="từ đã học" />

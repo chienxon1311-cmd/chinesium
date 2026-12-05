@@ -24,7 +24,16 @@ export const MODES: { id: SpeakingMode; title: string; desc: string; icon: strin
 ];
 
 export function sessionTitle(mode: SpeakingMode, topicId: string | null) {
+  const hsk = topicId?.match(/^hsk-(\d)-(\d+)$/);
+  if (hsk) return `${MODES.find((x) => x.id === mode)?.title ?? ""}: HSK ${hsk[1]} – Bài ${hsk[2]}`;
   const sc = SCENARIOS.find((s) => s.id === topicId);
   const m = MODES.find((x) => x.id === mode)?.title ?? "";
   return sc ? `${m}: ${sc.titleVi}` : m;
+}
+
+/** Đường dẫn để luyện tiếp đúng chủ đề / bài */
+export function sessionHref(mode: SpeakingMode, topicId: string | null) {
+  const hsk = topicId?.match(/^hsk-(\d)-(\d+)$/);
+  if (hsk) return `/luyen-noi/buoi-hoc?mode=${mode}&hsk=${hsk[1]}-${hsk[2]}`;
+  return `/luyen-noi/buoi-hoc?mode=${mode}${topicId ? `&topic=${topicId}` : ""}`;
 }

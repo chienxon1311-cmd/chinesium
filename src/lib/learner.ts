@@ -1,12 +1,14 @@
 // Phân tích dữ liệu học tập để cá nhân hoá (chạy trên máy người học)
 import { VOCAB } from "@/data/vocab";
+import { HSK_WORDS } from "@/data/hsk";
 import type { VocabWord } from "@/data/vocab-types";
 import { isDue } from "./srs";
 import type { Level } from "./tutor-contract";
 import type { AppState, CriterionKey } from "./types";
 import { normalizeZh } from "./chinese";
 
-const BY_ID = new Map(VOCAB.map((w) => [w.id, w]));
+export const ALL_WORDS: VocabWord[] = [...VOCAB, ...HSK_WORDS];
+const BY_ID = new Map(ALL_WORDS.map((w) => [w.id, w]));
 export function getWord(id: string): VocabWord | undefined {
   return BY_ID.get(id);
 }
@@ -67,20 +69,22 @@ export function getRecentMistakes(state: AppState, limit = 5) {
 
 const SINGLE_CONTENT = new Set(Array.from("茶水鱼菜饭药床门票鞋钱斤块辣甜饿渴贵忙累疼热冷远近深浅试买卖喝吃住叫岁家"));
 
-/** Tìm các từ vựng trong thư viện xuất hiện trong câu người học nói */
+const IDS_BY_ZH = new Map<string, string[]>();
+for (const w of ALL_WORDS) IDS_BY_ZH.set(w.zh, [...(IDS_BY_ZH.get(w.zh) ?? []), w.id]);
+const ZH_SORTED = [...IDS_BY_ZH.keys()].sort((a, b) => b.length - a.length);
+
+/** Tìm các từ vựng trong thư viện xuất hiện trong câu người học nói (trả về mọi id có cùng chữ) */
 export function findVocabInText(text: string): string[] {
-  const t = normalizeZh(text);
-  if (!t) return [];
+  let rest = normalizeZh(text);
+  if (!rest) return [];
   const found: string[] = [];
   // ưu tiên từ dài để tránh đếm "买" khi đã có "买菜"
-  const sorted = [...VOCAB].sort((a, b) => b.zh.length - a.zh.length);
-  let rest = t;
-  for (const w of sorted) {
+  for (const zh of ZH_SORTED) {
     // bỏ qua các chữ đơn quá phổ biến (我, 你, 是…) để thống kê có ý nghĩa
-    if (w.zh.length === 1 && !SINGLE_CONTENT.has(w.zh)) continue;
-    if (rest.includes(w.zh)) {
-      found.push(w.id);
-      rest = rest.split(w.zh).join("　");
+    if (zh.length === 1 && !SINGLE_CONTENT.has(zh)) continue;
+    if (rest.includes(zh)) {
+      found.push(...IDS_BY_ZH.get(zh)!);
+      rest = rest.split(zh).join("　");
     }
   }
   return found;

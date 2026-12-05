@@ -1,0 +1,197 @@
+你好，很高兴认识你。	nǐ hǎo, hěn gāo xìng rèn shi nǐ.
+您好，请进！	nín hǎo, qǐng jìn!
+老师，早上好！	lǎo shī, zǎo shang hǎo!
+大家晚上好！	dà jiā wǎn shang hǎo!
+谢谢你的帮助。	xiè xie nǐ de bāng zhù.
+不客气，欢迎再来！	bú kè qi, huān yíng zài lái!
+对不起，我来晚了。	duì bu qǐ, wǒ lái wǎn le.
+没关系，你别担心。	méi guān xi, nǐ bié dān xīn.
+明天见，再见！	míng tiān jiàn, zài jiàn!
+请坐，请喝茶。	qǐng zuò, qǐng hē chá.
+很高兴认识你。	hěn gāo xìng rèn shi nǐ.
+今天我很高兴。	jīn tiān wǒ hěn gāo xìng.
+你最近怎么样？	nǐ zuì jìn zěn me yàng?
+你身体怎么样？	nǐ shēn tǐ zěn me yàng?
+我是越南人。	wǒ shì Yuè nán rén.
+你是哪国人？	nǐ shì nǎ guó rén?
+你叫什么名字？	nǐ jiào shén me míng zi?
+我的名字叫阿梅。	wǒ de míng zi jiào Ā Méi.
+她是我的朋友。	tā shì wǒ de péng you.
+越南的咖啡很好喝。	Yuè nán de kā fēi hěn hǎo hē.
+我想去中国旅游。	wǒ xiǎng qù Zhōng guó lǚ yóu.
+你是中国人吗？	nǐ shì Zhōng guó rén ma?
+我住在河内。	wǒ zhù zài Hé nèi.
+我今年五十岁。	wǒ jīn nián wǔ shí suì.
+我喜欢唱歌。	wǒ xǐ huan chàng gē.
+我在学习汉语。	wǒ zài xué xí Hàn yǔ.
+汉语很有意思。	Hàn yǔ hěn yǒu yì si.
+我会说一点儿汉语。	wǒ huì shuō yì diǎnr Hàn yǔ.
+请你说慢一点儿。	qǐng nǐ shuō màn yì diǎnr.
+他是我的好朋友。	tā shì wǒ de hǎo péng you.
+我家有五口人。	wǒ jiā yǒu wǔ kǒu rén.
+我爸爸七十岁了。	wǒ bà ba qī shí suì le.
+我妈妈做的菜很好吃。	wǒ mā ma zuò de cài hěn hǎo chī.
+我丈夫是老师。	wǒ zhàng fu shì lǎo shī.
+他妻子在医院工作。	tā qī zi zài yī yuàn gōng zuò.
+我儿子在胡志明市工作。	wǒ ér zi zài Hú zhì míng shì gōng zuò.
+我女儿今年二十五岁。	wǒ nǚ ér jīn nián èr shí wǔ suì.
+你有几个孩子？	nǐ yǒu jǐ gè hái zi?
+我哥哥住在海防。	wǒ gē ge zhù zài Hǎi fáng.
+我姐姐喜欢做菜。	wǒ jiě jie xǐ huan zuò cài.
+我弟弟比我小三岁。	wǒ dì di bǐ wǒ xiǎo sān suì.
+我妹妹很漂亮。	wǒ mèi mei hěn piào liang.
+我孙子三岁了。	wǒ sūn zi sān suì le.
+你家有几口人？	nǐ jiā yǒu jǐ kǒu rén?
+我和我丈夫一起去。	wǒ hé wǒ zhàng fu yì qǐ qù.
+我有一个女儿。	wǒ yǒu yí gè nǚ ér.
+我的生日在二月。	wǒ de shēng rì zài èr yuè.
+我有两个孩子。	wǒ yǒu liǎng gè hái zi.
+我们三个人一起吃饭。	wǒ men sān gè rén yì qǐ chī fàn.
+我家住在四楼。	wǒ jiā zhù zài sì lóu.
+五块钱一斤。	wǔ kuài qián yì jīn.
+我早上六点起床。	wǒ zǎo shang liù diǎn qǐ chuáng.
+一个星期有七天。	yí gè xīng qī yǒu qī tiān.
+我八点去上班。	wǒ bā diǎn qù shàng bān.
+现在九点半。	xiàn zài jiǔ diǎn bàn.
+我学了十个汉字。	wǒ xué le shí gè Hàn zì.
+这件衣服两百块。	zhè jiàn yī fu liǎng bǎi kuài.
+现在几点？	xiàn zài jǐ diǎn?
+这个多少钱？	zhè ge duō shao qián?
+我想买三个苹果。	wǒ xiǎng mǎi sān gè píng guǒ.
+你的电话号码是多少？	nǐ de diàn huà hào mǎ shì duō shao?
+今天星期几？	jīn tiān xīng qī jǐ?
+明天我们去公园吧。	míng tiān wǒ men qù gōng yuán ba.
+昨天我去买菜了。	zuó tiān wǒ qù mǎi cài le.
+我现在在家。	wǒ xiàn zài zài jiā.
+我七点吃早饭。	wǒ qī diǎn chī zǎo fàn.
+请等我五分钟。	qǐng děng wǒ wǔ fēn zhōng.
+我早上去散步。	wǒ zǎo shang qù sàn bù.
+晚上我看电视。	wǎn shang wǒ kàn diàn shì.
+星期六你有空吗？	xīng qī liù nǐ yǒu kòng ma?
+我学汉语一年了。	wǒ xué Hàn yǔ yì nián le.
+下个月我去中国。	xià gè yuè wǒ qù Zhōng guó.
+今天天气很好。	jīn tiān tiān qì hěn hǎo.
+河内的夏天很热。	Hé nèi de xià tiān hěn rè.
+今天有点儿冷。	jīn tiān yǒu diǎnr lěng.
+外面下雨了。	wài miàn xià yǔ le.
+你明天有空吗？	nǐ míng tiān yǒu kòng ma?
+你喜欢什么颜色？	nǐ xǐ huan shén me yán sè?
+我喜欢红色的衣服。	wǒ xǐ huan hóng sè de yī fu.
+香蕉是黄色的。	xiāng jiāo shì huáng sè de.
+这件绿色的很好看。	zhè jiàn lǜ sè de hěn hǎo kàn.
+天空是蓝色的。	tiān kōng shì lán sè de.
+我想买一件白色的衬衫。	wǒ xiǎng mǎi yí jiàn bái sè de chèn shān.
+他穿黑色的裤子。	tā chuān hēi sè de kù zi.
+我孙女喜欢粉色。	wǒ sūn nǚ xǐ huan fěn sè.
+紫色的花很漂亮。	zǐ sè de huā hěn piào liang.
+这条灰色的围巾很暖和。	zhè tiáo huī sè de wéi jīn hěn nuǎn huo.
+有没有深一点儿的颜色？	yǒu méi yǒu shēn yì diǎnr de yán sè?
+我喜欢浅蓝色。	wǒ xǐ huan qiǎn lán sè.
+这件衣服真好看！	zhè jiàn yī fu zhēn hǎo kàn!
+你吃饭了吗？	nǐ chī fàn le ma?
+我每天都喝绿茶。	wǒ měi tiān dōu hē lǜ chá.
+我们一起吃饭吧。	wǒ men yì qǐ chī fàn ba.
+请给我一碗米饭。	qǐng gěi wǒ yì wǎn mǐ fàn.
+我早上喜欢吃面条。	wǒ zǎo shang xǐ huan chī miàn tiáo.
+请喝茶。	qǐng hē chá.
+我想喝一杯水。	wǒ xiǎng hē yì bēi shuǐ.
+越南咖啡很有名。	Yuè nán kā fēi hěn yǒu míng.
+我很喜欢吃鸡肉。	wǒ hěn xǐ huan chī jī ròu.
+这条鱼很新鲜。	zhè tiáo yú hěn xīn xiān.
+这个菜很好吃。	zhè ge cài hěn hǎo chī.
+这个菜辣不辣？	zhè ge cài là bu là?
+这个水果很甜。	zhè ge shuǐ guǒ hěn tián.
+我饿了，我们去吃饭吧。	wǒ è le, wǒ men qù chī fàn ba.
+你渴吗？喝点儿水吧。	nǐ kě ma? hē diǎnr shuǐ ba.
+你吃早饭了吗？	nǐ chī zǎo fàn le ma?
+我每天早上去买菜。	wǒ měi tiān zǎo shang qù mǎi cài.
+今天的菜很新鲜。	jīn tiān de cài hěn xīn xiān.
+市场离我家很近。	shì chǎng lí wǒ jiā hěn jìn.
+西红柿多少钱一斤？	xī hóng shì duō shao qián yì jīn?
+一共二十块。	yí gòng èr shí kuài.
+我忘了带钱。	wǒ wàng le dài qián.
+我要两斤苹果。	wǒ yào liǎng jīn píng guǒ.
+香蕉怎么卖？	xiāng jiāo zěn me mài?
+我想买一点儿西红柿。	wǒ xiǎng mǎi yì diǎnr xī hóng shì.
+我要十个鸡蛋。	wǒ yào shí gè jī dàn.
+我买一斤猪肉。	wǒ mǎi yì jīn zhū ròu.
+这些水果很新鲜。	zhè xiē shuǐ guǒ hěn xīn xiān.
+便宜一点儿吧！	pián yi yì diǎnr ba!
+太贵了！	tài guì le!
+我要这个。	wǒ yào zhè ge.
+一共多少钱？	yí gòng duō shao qián?
+这个怎么卖？	zhè ge zěn me mài?
+我想买一件衣服。	wǒ xiǎng mǎi yí jiàn yī fu.
+这儿卖茶叶吗？	zhèr mài chá yè ma?
+这件衣服多少钱？	zhè jiàn yī fu duō shao qián?
+我要这件。	wǒ yào zhè jiàn.
+这双鞋有点儿小。	zhè shuāng xié yǒu diǎnr xiǎo.
+这件太大了。	zhè jiàn tài dà le.
+有没有小一点儿的？	yǒu méi yǒu xiǎo yì diǎnr de?
+我可以试一下吗？	wǒ kě yǐ shì yí xià ma?
+可以刷卡吗？	kě yǐ shuā kǎ ma?
+这个商店的东西很便宜。	zhè ge shāng diàn de dōng xi hěn pián yi.
+我去超市买东西。	wǒ qù chāo shì mǎi dōng xi.
+超市几点关门？	chāo shì jǐ diǎn guān mén?
+在哪儿付钱？	zài nǎr fù qián?
+今天打折吗？	jīn tiān dǎ zhé ma?
+我可以用手机付钱吗？	wǒ kě yǐ yòng shǒu jī fù qián ma?
+他们的房子很大。	tā men de fáng zi hěn dà.
+我的房间很干净。	wǒ de fáng jiān hěn gān jìng.
+妈妈在厨房做饭。	mā ma zài chú fáng zuò fàn.
+我们在客厅喝茶。	wǒ men zài kè tīng hē chá.
+请关门。	qǐng guān mén.
+请打开窗户。	qǐng dǎ kāi chuāng hu.
+书在桌子上。	shū zài zhuō zi shàng.
+请坐这把椅子。	qǐng zuò zhè bǎ yǐ zi.
+这张床很舒服。	zhè zhāng chuáng hěn shū fu.
+晚上我和丈夫一起看电视。	wǎn shang wǒ hé zhàng fu yì qǐ kàn diàn shì.
+我每天十点睡觉。	wǒ měi tiān shí diǎn shuì jiào.
+周末我打扫房间。	zhōu mò wǒ dǎ sǎo fáng jiān.
+你家真干净！	nǐ jiā zhēn gān jìng!
+我在家。	wǒ zài jiā.
+我每天给家人做饭。	wǒ měi tiān gěi jiā rén zuò fàn.
+你做什么工作？	nǐ zuò shén me gōng zuò?
+我的汉语老师很好。	wǒ de Hàn yǔ lǎo shī hěn hǎo.
+我女儿是医生。	wǒ nǚ ér shì yī shēng.
+她当了二十年护士。	tā dāng le èr shí nián hù shi.
+我丈夫是出租车司机。	wǒ zhàng fu shì chū zū chē sī jī.
+他在一家公司上班。	tā zài yì jiā gōng sī shàng bān.
+你几点上班？	nǐ jǐ diǎn shàng bān?
+我五点下班。	wǒ wǔ diǎn xià bān.
+我已经退休了。	wǒ yǐ jīng tuì xiū le.
+我在市场做生意。	wǒ zài shì chǎng zuò shēng yi.
+我孙子是小学生。	wǒ sūn zi shì xiǎo xué sheng.
+你最近忙吗？	nǐ zuì jìn máng ma?
+今天工作很累。	jīn tiān gōng zuò hěn lèi.
+他是工厂的工人。	tā shì gōng chǎng de gōng rén.
+我今天不太舒服。	wǒ jīn tiān bú tài shū fu.
+他生病了，没来上班。	tā shēng bìng le, méi lái shàng bān.
+我有点儿头疼。	wǒ yǒu diǎnr tóu téng.
+我感冒了。	wǒ gǎn mào le.
+你发烧吗？	nǐ fā shāo ma?
+我要去医院看病。	wǒ yào qù yī yuàn kàn bìng.
+这个药一天吃三次。	zhè ge yào yì tiān chī sān cì.
+你好好休息吧。	nǐ hǎo hǎo xiū xi ba.
+你身体好吗？	nǐ shēn tǐ hǎo ma?
+我每天早上运动半个小时。	wǒ měi tiān zǎo shang yùn dòng bàn gè xiǎo shí.
+吃完饭我们去散步吧。	chī wán fàn wǒ men qù sàn bù ba.
+我的腿很疼。	wǒ de tuǐ hěn téng.
+祝你身体健康！	zhù nǐ shēn tǐ jiàn kāng!
+明天我去医院看病。	míng tiān wǒ qù yī yuàn kàn bìng.
+我想去北京旅游。	wǒ xiǎng qù Běi jīng lǚ yóu.
+我们坐飞机去上海。	wǒ men zuò fēi jī qù Shàng hǎi.
+火车站在哪儿？	huǒ chē zhàn zài nǎr?
+我买两张票。	wǒ mǎi liǎng zhāng piào.
+我住在这个酒店。	wǒ zhù zài zhè ge jiǔ diàn.
+请给我看一下您的护照。	qǐng gěi wǒ kàn yí xià nín de hù zhào.
+洗手间在哪儿？	xǐ shǒu jiān zài nǎr?
+银行在左边。	yín háng zài zuǒ bian.
+医院在右边。	yī yuàn zài yòu bian.
+一直走，然后往左拐。	yì zhí zǒu, rán hòu wǎng zuǒ guǎi.
+这儿离火车站远吗？	zhèr lí huǒ chē zhàn yuǎn ma?
+很近，走路五分钟。	hěn jìn, zǒu lù wǔ fēn zhōng.
+我们坐出租车去吧。	wǒ men zuò chū zū chē qù ba.
+这里可以拍照吗？	zhè lǐ kě yǐ pāi zhào ma?
+坐地铁很方便。	zuò dì tiě hěn fāng biàn.
+附近有银行吗？	fù jìn yǒu yín háng ma?

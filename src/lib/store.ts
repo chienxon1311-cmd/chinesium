@@ -183,8 +183,9 @@ export function saveSession(session: SpeakingSession) {
   });
 }
 
-export function addSentenceResult(r: SentenceResult) {
-  setState((s) => touchToday({ ...s, sentenceResults: [...s.sentenceResults, r].slice(-1000) }));
+export function addSentenceResult(r: Omit<SentenceResult, "at"> & { at?: number }) {
+  const full: SentenceResult = { ...r, at: r.at ?? Date.now() };
+  setState((s) => touchToday({ ...s, sentenceResults: [...s.sentenceResults, full].slice(-1000) }));
 }
 
 export function markLessonDone(lessonId: string) {

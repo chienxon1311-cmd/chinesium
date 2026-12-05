@@ -99,6 +99,11 @@ function contextBlock(ctx: TutorContext): string {
   } else {
     lines.push(`TOPIC: everyday life (greetings, family, food, daily routine).`);
   }
+  if (ctx.lessonFocus) {
+    lines.push(
+      `TEXTBOOK LESSON FOCUS: the learner is studying ${ctx.lessonFocus.title}. Build the conversation around this lesson: use and recycle these lesson words (zh – vi): ${ctx.lessonFocus.words.join(", ")}. Practise these grammar points: ${ctx.lessonFocus.grammar.join("; ")}. Keep other vocabulary within the same HSK level or easier.`,
+    );
+  }
   lines.push(`ADDRESS (how to call the learner in Vietnamese): "${ctx.addressVi || "bạn"}"`);
   if (ctx.learnerName) lines.push(`LEARNER NAME: ${ctx.learnerName}`);
   if (ctx.reviewWords.length)

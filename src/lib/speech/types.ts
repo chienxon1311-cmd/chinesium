@@ -36,6 +36,7 @@ export type TtsErrorCode = "not-supported" | "no-voice" | "interrupted" | "unkno
 
 export interface SpeakOptions {
   rate: number; // 0.5 – 1.2
+  pitch?: number; // 0.5 – 1.5 (đổi giọng khi đọc hội thoại)
   lang?: string;
   onStart?: () => void;
 }

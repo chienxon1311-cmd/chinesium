@@ -11,6 +11,8 @@ export interface TutorContext {
   learnerName?: string;
   reviewWords: { zh: string; vi: string }[];
   recentMistakes: { original: string; correctedZh: string }[];
+  /** Bài giáo trình HSK đang học (nếu luyện nói theo bài) */
+  lessonFocus?: { title: string; words: string[]; grammar: string[] };
 }
 
 export interface HistoryItem {

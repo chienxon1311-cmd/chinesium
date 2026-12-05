@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { VOCAB } from "@/data/vocab";
+import { HSK_WORDS } from "@/data/hsk";
 import { VOCAB_TOPICS } from "@/data/vocab-types";
 import { PageTitle } from "@/components/ui";
 import { WordRow } from "@/components/WordRow";
@@ -19,9 +20,12 @@ export default function VocabHome() {
   const results = useMemo(() => {
     const k = strip(q);
     if (!k) return [];
-    return VOCAB.filter(
+    const seen = new Set<string>();
+    return [...VOCAB, ...HSK_WORDS].filter(
       (w) => w.zh.includes(q.trim()) || w.zhTrad.includes(q.trim()) || strip(w.py).includes(k) || strip(w.vi).includes(k),
-    ).slice(0, 40);
+    )
+      .filter((w) => (seen.has(w.zh) ? false : (seen.add(w.zh), true)))
+      .slice(0, 40);
   }, [q]);
 
   return (
@@ -38,6 +42,12 @@ export default function VocabHome() {
         />
       </label>
 
+      {!q.trim() && (
+        <Link href="/giao-trinh" className="mb-4 flex min-h-[56px] items-center justify-between rounded-2xl border border-gold-300 bg-gold-100 px-4 py-3">
+          <span className="text-base font-semibold text-brand-800">📚 Từ vựng theo giáo trình HSK 1, 2</span>
+          <span className="text-brand-700">→</span>
+        </Link>
+      )}
       {q.trim() ? (
         <div className="rounded-2xl bg-white shadow-sm">
           {results.length ? (

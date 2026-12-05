@@ -13,6 +13,10 @@ export default function PathPage() {
         title="Lộ trình học"
         subtitle="Đi từng bước từ đầu. Bạn có thể luyện nói với AI bất cứ lúc nào, không cần học hết bài."
       />
+      <Link href="/giao-trinh" className="block rounded-3xl border border-gold-300 bg-gold-100 p-4">
+        <span className="block text-lg font-semibold text-brand-800">📚 Đang học Giáo trình chuẩn HSK?</span>
+        <span className="block text-base">Mở phần Giáo trình HSK để học đúng theo từng bài của sách.</span>
+      </Link>
       {PATH.map((stage) => (
         <section key={stage.id}>
           <h2 className="text-lg font-bold text-brand-800">{stage.titleVi}</h2>

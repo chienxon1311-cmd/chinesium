@@ -7,6 +7,7 @@ import { ApiClientError, tutorHint, tutorReport, tutorTurn } from "@/lib/api-cli
 import { convertScript, hasChinese, toPinyin } from "@/lib/chinese";
 import { computeLevel, findVocabInText, getRecentMistakes, getWeakWords } from "@/lib/learner";
 import { MODES } from "@/lib/modes";
+import { getLesson, lessonWords } from "@/lib/hsk";
 import { getRecognizer, getSynthesizer, RATE_VALUE } from "@/lib/speech";
 import type { SttErrorCode } from "@/lib/speech/types";
 import {
@@ -70,6 +71,9 @@ export function SpeakingSession() {
     ? (params.get("mode") as SpeakingMode)
     : "free";
   const topicId = params.get("topic");
+  const hskParam = params.get("hsk")?.match(/^(\d)-(\d{1,2})$/);
+  const hskLesson = hskParam ? getLesson(Number(hskParam[1]), Number(hskParam[2])) : undefined;
+  const hskLevel = hskParam ? Number(hskParam[1]) : 0;
   const scenario = getScenario(topicId);
   const modeInfo = MODES.find((m) => m.id === mode)!;
 
@@ -335,13 +339,20 @@ export function SpeakingSession() {
       learnerName: state.settings.learnerName || undefined,
       reviewWords: getWeakWords(state, 6).map((w) => ({ zh: w.zh, vi: w.vi })),
       recentMistakes: getRecentMistakes(state, 4),
+      lessonFocus: hskLesson
+        ? {
+            title: `HSK ${hskLevel} lesson ${hskLesson.n} “${hskLesson.titleZh}” (${hskLesson.titleVi})`,
+            words: lessonWords(hskLesson).map((w) => `${w.zh} – ${w.vi}`),
+            grammar: hskLesson.grammar.map((g) => g.titleVi),
+          }
+        : undefined,
     };
     ctxRef.current = ctx;
     if (!session.current) {
       session.current = {
         id: uid(),
         mode,
-        topicId: scenario?.id ?? null,
+        topicId: scenario?.id ?? (hskLesson ? `hsk-${hskLevel}-${hskLesson.n}` : null),
         startedAt: Date.now(),
         activeMs: 0,
         turns: [],
@@ -496,8 +507,10 @@ export function SpeakingSession() {
       <div className="mx-auto flex min-h-[80vh] max-w-xl flex-col justify-center px-1 py-6">
         <div className="mb-6 flex flex-col items-center text-center">
           <TeacherAvatar phase="ready" big />
-          <h1 className="mt-4 text-2xl font-bold text-brand-800">{scenario ? scenario.titleVi : modeInfo.title}</h1>
-          <p className="mt-1 text-base text-muted">{scenario ? scenario.descVi : modeInfo.desc}</p>
+          <h1 className="mt-4 text-2xl font-bold text-brand-800">{hskLesson ? `HSK ${hskLevel} – Bài ${hskLesson.n}` : scenario ? scenario.titleVi : modeInfo.title}</h1>
+          <p className="mt-1 text-base text-muted">
+            {hskLesson ? `${hskLesson.titleZh} · ${hskLesson.titleVi} — ${modeInfo.title}` : scenario ? scenario.descVi : modeInfo.desc}
+          </p>
         </div>
         <div className="mb-4 rounded-2xl bg-white p-4 text-base shadow-sm">
           <p className="mb-2 font-semibold text-brand-800">Cách học:</p>
@@ -568,7 +581,9 @@ export function SpeakingSession() {
             </button>
           )}
           <div className="min-w-0 flex-1 text-center">
-            <p className="truncate text-sm font-semibold text-brand-800">{scenario ? scenario.titleVi : modeInfo.title}</p>
+            <p className="truncate text-sm font-semibold text-brand-800">
+              {hskLesson ? `HSK ${hskLevel} – Bài ${hskLesson.n}` : scenario ? scenario.titleVi : modeInfo.title}
+            </p>
           </div>
           <button
             type="button"

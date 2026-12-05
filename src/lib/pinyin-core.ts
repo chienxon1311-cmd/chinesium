@@ -12,6 +12,8 @@ const PUNCT: Record<string, string> = {
   "、": ",",
   "（": "(",
   "）": ")",
+  "“": "“",
+  "”": "”",
 };
 
 const HAN = /\p{Script=Han}/u;
@@ -41,6 +43,12 @@ export function sentencePinyin(text: string, fixes: Record<string, string>): str
         slots[idx + k] = k < parts.length ? parts[k] : ""; // 儿 bị gộp vào âm trước
         locked[idx + k] = true;
       }
+    }
+  }
+  // 得 làm trợ từ bổ ngữ (说得很好, 跑得快…) đọc nhẹ "de"
+  for (let i = 1; i < chars.length - 1; i++) {
+    if (chars[i] === "得" && !locked[i] && /[很太非真好快慢多少特挺不更最]/.test(chars[i + 1]) && HAN.test(chars[i - 1])) {
+      slots[i] = "de";
     }
   }
   // 儿 đơn lẻ sau 哪/这/那 chưa có trong bảng
@@ -73,8 +81,9 @@ export function sentencePinyin(text: string, fixes: Record<string, string>): str
     }
   }
   return out
-    .replace(/\s+([,.?!:;)])/g, "$1")
-    .replace(/([,.?!:;])(?=\S)/g, "$1 ")
+    .replace(/\s+([,.?!:;)”])/g, "$1")
+    .replace(/“\s+/g, "“")
+    .replace(/([,.?!:;])(?=[^\s”])/g, "$1 ")
     .replace(/\s+/g, " ")
     .trim();
 }

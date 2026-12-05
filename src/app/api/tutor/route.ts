@@ -22,7 +22,17 @@ function parseContext(o: Record<string, unknown>): TutorContext | null {
   const level = [1, 2, 3].includes(Number(o.level)) ? (Number(o.level) as 1 | 2 | 3) : 1;
   const words = Array.isArray(o.reviewWords) ? o.reviewWords.slice(0, 8) : [];
   const mistakes = Array.isArray(o.recentMistakes) ? o.recentMistakes.slice(0, 5) : [];
+  const lf = o.lessonFocus as { title?: unknown; words?: unknown; grammar?: unknown } | undefined;
+  const lessonFocus =
+    lf && typeof lf.title === "string"
+      ? {
+          title: lf.title.slice(0, 80),
+          words: (Array.isArray(lf.words) ? lf.words : []).slice(0, 25).map((w) => s(w, 40)).filter(Boolean),
+          grammar: (Array.isArray(lf.grammar) ? lf.grammar : []).slice(0, 5).map((g) => s(g, 120)).filter(Boolean),
+        }
+      : undefined;
   return {
+    lessonFocus,
     mode,
     scenarioId: typeof o.scenarioId === "string" ? o.scenarioId.slice(0, 40) : null,
     level,
