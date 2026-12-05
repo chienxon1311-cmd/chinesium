@@ -13,7 +13,7 @@ const POS = {
   n: "Danh từ", v: "Động từ", adj: "Tính từ", pr: "Đại từ", adv: "Phó từ", num: "Số từ", m: "Lượng từ",
   ph: "Cụm từ", conj: "Liên từ", prep: "Giới từ", part: "Trợ từ", int: "Thán từ", mv: "Động từ năng nguyện",
   nm: "Số lượng từ", prop: "Danh từ riêng", "v/prep": "Động từ / Giới từ", "v/n": "Động từ / Danh từ",
-  "n/v": "Danh từ / Động từ", "mv/adj": "Động từ năng nguyện / Tính từ", "v/adj": "Động từ / Tính từ",
+  "n/v": "Danh từ / Động từ", "mv/adj": "Động từ năng nguyện / Tính từ", "v/adj": "Động từ / Tính từ", "adj/v": "Tính từ / Động từ", "n/adj": "Danh từ / Tính từ",
   "m/n": "Lượng từ / Danh từ",
 };
 const norm = (s) => s.normalize("NFC").toLowerCase().replace(/[\s'’]/g, "");
