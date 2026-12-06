@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 export function TopBar() {
   const path = usePathname();
-  if (path.startsWith("/luyen-noi/buoi-hoc")) return null;
+  if (path.startsWith("/luyen-noi/buoi-hoc") || path.startsWith("/luyen-noi/goi-dien")) return null;
   return (
     <header className="sticky top-0 z-20 border-b border-cream-dark bg-cream/95 backdrop-blur">
       <div className="mx-auto flex max-w-xl items-center justify-between px-4 py-2">

@@ -107,6 +107,8 @@ export interface SpeakingSession {
   newWords: { zh: string; vi: string }[];
   report?: SessionReport;
   reportError?: string;
+  /** Buổi gọi điện thời gian thực (Gemini Live) */
+  live?: boolean;
 }
 
 export interface SentenceResult {

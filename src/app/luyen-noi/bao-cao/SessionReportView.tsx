@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { ApiClientError, tutorReport } from "@/lib/api-client";
 import { CRITERIA_LABEL, computeLevel, getWord } from "@/lib/learner";
-import { sessionHref, sessionTitle } from "@/lib/modes";
+import { liveHref, sessionHref, sessionTitle } from "@/lib/modes";
 import { getState, saveSession, useAppState, useHydrated } from "@/lib/store";
 import type { CriterionKey, CriterionLevel, SpeakingSession } from "@/lib/types";
 import { Button, Card, LinkButton, Notice, Spinner } from "@/components/ui";
@@ -48,7 +48,7 @@ export function SessionReportView() {
       <div className="mt-2">
         <p className="text-sm text-muted">{new Date(session.startedAt).toLocaleString("vi-VN")}</p>
         <h1 className="text-2xl font-bold text-brand-800">Báo cáo buổi học</h1>
-        <p className="text-base text-muted">{sessionTitle(session.mode, session.topicId)}</p>
+        <p className="text-base text-muted">{session.live ? "📞 Gọi điện – " : ""}{sessionTitle(session.mode, session.topicId)}</p>
       </div>
 
       <div className="grid grid-cols-3 gap-2">
@@ -219,7 +219,7 @@ export function SessionReportView() {
       </details>
 
       <div className="flex flex-col gap-2">
-        <LinkButton href={sessionHref(session.mode, session.topicId)}>
+        <LinkButton href={session.live ? liveHref(session.topicId) : sessionHref(session.mode, session.topicId)}>
           Luyện tiếp chủ đề này
         </LinkButton>
         <LinkButton href="/on-tap" variant="secondary">

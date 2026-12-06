@@ -85,7 +85,7 @@ const MODE_DESC: Record<string, string> = {
   reflex: `MODE: QUICK REFLEX PRACTICE. Ask short, familiar everyday questions one at a time (e.g. 你吃饭了吗？ 你今天忙吗？ 现在几点？ 你家有几口人？ 你喜欢喝茶吗？). Move to a NEW short question each turn (you may briefly react to the answer first). In feedbackVi give a very short assessment: did they understand the question, was the answer on point, did they use learned words. There is NO time pressure. No hints unless category E.`,
 };
 
-function contextBlock(ctx: TutorContext): string {
+export function contextBlock(ctx: TutorContext): string {
   const sc = ctx.mode === "free" ? null : getScenario(ctx.scenarioId);
   const lines: string[] = [];
   lines.push(MODE_DESC[ctx.mode] ?? MODE_DESC.free);

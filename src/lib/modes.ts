@@ -37,3 +37,10 @@ export function sessionHref(mode: SpeakingMode, topicId: string | null) {
   if (hsk) return `/luyen-noi/buoi-hoc?mode=${mode}&hsk=${hsk[1]}-${hsk[2]}`;
   return `/luyen-noi/buoi-hoc?mode=${mode}${topicId ? `&topic=${topicId}` : ""}`;
 }
+
+/** Đường dẫn gọi điện lại đúng chủ đề / bài */
+export function liveHref(topicId: string | null) {
+  const hsk = topicId?.match(/^hsk-(\d)-(\d+)$/);
+  if (hsk) return `/luyen-noi/goi-dien?hsk=${hsk[1]}-${hsk[2]}`;
+  return `/luyen-noi/goi-dien${topicId ? `?topic=${topicId}` : ""}`;
+}

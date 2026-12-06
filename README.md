@@ -94,3 +94,12 @@ npm run dev                  # mở http://localhost:3000
 - Hội thoại theo lượt (nói xong mới đến lượt AI), không ngắt lời AI giữa chừng.
 - Chất lượng nhận diện và giọng đọc phụ thuộc điện thoại (iPhone: iOS 14.5+, Safari).
 - Gói miễn phí có giới hạn lượt; khi hết, web báo “AI đã dùng hết lượt miễn phí tạm thời”.
+
+## 📞 Gọi điện với cô giáo (thời gian thực)
+
+Mục **Luyện nói → Gọi điện với cô giáo** (và nút trong tab “Nói” của từng bài HSK): nói chuyện liên tục như gọi điện, dùng Gemini Live API (gói miễn phí, cùng `GEMINI_API_KEY`).
+
+- Máy chủ (`/api/live-token`) chỉ tạo **vé dùng một lần** (ephemeral token) đã khoá sẵn lời dặn cho cô giáo; điện thoại kết nối thẳng tới Google qua WebSocket. Khoá API không bao giờ gửi xuống điện thoại.
+- Có phụ đề chữ Hán + pinyin, nút “Nói chậm / Giải thích bằng tiếng Việt / Nói lại”, chọn cấp độ và giọng; cô giáo “nhớ” bài đang học, từ hay quên, lỗi gần đây và tóm tắt các buổi trước. Kết thúc cuộc gọi sẽ có báo cáo như buổi luyện nói thường.
+- Biến tuỳ chọn: `GEMINI_LIVE_MODEL` (mặc định `gemini-3.1-flash-live-preview`).
+- Ý tưởng kiến trúc tham khảo [ThirtyTutors](https://github.com/wiss84/thirtytutors) (PolyForm Noncommercial); mã trong web này được viết mới, không sao chép mã của dự án đó.

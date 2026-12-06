@@ -71,6 +71,18 @@ export default function SpeakingHome() {
           Buổi học trước chưa kết thúc. <span className="font-semibold text-brand-700">Xem và tạo báo cáo →</span>
         </Link>
       )}
+      <Link
+        href="/luyen-noi/goi-dien"
+        className="mb-3 flex min-h-[88px] items-center gap-4 rounded-3xl bg-brand-600 p-5 text-white shadow-sm active:bg-brand-700"
+      >
+        <span className="text-4xl" aria-hidden>
+          📞
+        </span>
+        <span>
+          <span className="block text-xl font-bold">Gọi điện với cô giáo</span>
+          <span className="block text-sm text-white/85">Nói chuyện liên tục như gọi điện thật, cô giáo nghe và sửa lỗi ngay</span>
+        </span>
+      </Link>
       <ul className="grid grid-cols-1 gap-3">
         {MODES.map((m) => {
           const content = (
@@ -124,7 +136,7 @@ function RecentSessions() {
           <li key={s.id}>
             <Link href={`/luyen-noi/bao-cao?id=${s.id}`} className="flex min-h-[60px] items-center justify-between px-4 py-3">
               <span>
-                <span className="block font-medium">{sessionTitle(s.mode, s.topicId)}</span>
+                <span className="block font-medium">{s.live ? "📞 " : ""}{sessionTitle(s.mode, s.topicId)}</span>
                 <span className="block text-sm text-muted">
                   {new Date(s.startedAt).toLocaleDateString("vi-VN")} · {s.turns.filter((t) => t.role === "learner").length} lượt
                   nói

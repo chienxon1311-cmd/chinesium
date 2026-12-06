@@ -1,4 +1,5 @@
 "use client";
+import type { LiveTokenRequest, LiveTokenResponse } from "./live-contract";
 // Gọi API máy chủ từ trình duyệt, chuyển lỗi thành thông báo tiếng Việt dễ hiểu
 import type {
   ApiErrorBody,
@@ -70,6 +71,7 @@ export const tutorTurn = (r: TutorTurnRequest) => post<TutorTurnResponse>("/api/
 export const tutorHint = (r: TutorHintRequest) => post<TutorHintResponse>("/api/tutor", r);
 export const tutorReport = (r: TutorReportRequest) => post<TutorReportResponse>("/api/tutor", r, 60000);
 export const checkSentence = (r: SentenceCheckRequest) => post<SentenceCheckResponse>("/api/sentence-check", r);
+export const getLiveToken = (r: LiveTokenRequest) => post<LiveTokenResponse>("/api/live-token", r, 20000);
 
 export interface AiStatus {
   aiReady: boolean;

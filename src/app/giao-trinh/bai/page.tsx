@@ -139,6 +139,9 @@ function LessonView() {
           <LinkButton href={`/luyen-noi/buoi-hoc?mode=guided&hsk=${level}-${n}`} className="min-h-[60px] text-lg">
             🎙️ Luyện nói có hướng dẫn
           </LinkButton>
+          <LinkButton href={`/luyen-noi/goi-dien?hsk=${level}-${n}`} variant="secondary" className="min-h-[60px] text-lg">
+            📞 Gọi điện với cô giáo theo bài này
+          </LinkButton>
           <LinkButton href={`/luyen-noi/buoi-hoc?mode=free&hsk=${level}-${n}`} variant="secondary">
             💬 Trò chuyện tự do theo bài
           </LinkButton>

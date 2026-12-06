@@ -13,7 +13,7 @@ const ITEMS = [
 export function BottomNav() {
   const path = usePathname();
   // Ẩn thanh điều hướng khi đang trong buổi luyện nói để màn hình gọn, tránh bấm nhầm
-  if (path.startsWith("/luyen-noi/buoi-hoc")) return null;
+  if (path.startsWith("/luyen-noi/buoi-hoc") || path.startsWith("/luyen-noi/goi-dien")) return null;
   return (
     <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-cream-dark bg-white/95 backdrop-blur">
       <ul className="mx-auto grid max-w-xl grid-cols-5">
