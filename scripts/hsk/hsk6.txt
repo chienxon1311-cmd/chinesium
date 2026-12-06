@@ -1771,7 +1771,7 @@ W|娃娃|wáwa|n|em bé; búp bê|这个娃娃真可爱。|Em bé này đáng y�
 W|神仙|shénxiān|n|thần tiên|这里的生活像神仙一样。|Cuộc sống ở đây như thần tiên.
 W|魔鬼|móguǐ|n|ma quỷ|故事里有一个魔鬼。|Trong truyện có một con quỷ.
 G|不妨|不妨 + V = cứ thử ….|难过的时候，不妨哭一场。=Lúc buồn, cứ khóc một trận cũng được.
-G|反之|A，反之 B = A, ngược lại thì B.|心情好，身体就好；反之，就容易生病。=Tâm trạng tốt thì khỏe; ngược lại thì dễ ốm.
+G|反之|A，反之 B = A, ngược lại thì B.|心情好，身体就好；反之，就容易生病。=Tâm trạng tốt thì khỏe, ngược lại thì dễ ốm.
 G|…之际|值此 + dịp + 之际 = nhân dịp ….|值此春节之际，祝您身体健康。=Nhân dịp Tết, chúc bác mạnh khỏe.
 Q|悲伤的时候你怎么办？|哭一场，然后和朋友聊聊天。|Lúc buồn bạn làm gì?|Khóc một trận, rồi trò chuyện với bạn bè.
 Q|哭泣是不是软弱？|不是，这是正常的情绪。|Khóc có phải là yếu đuối không?|Không, đó là cảm xúc bình thường.

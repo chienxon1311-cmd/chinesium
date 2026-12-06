@@ -55,7 +55,7 @@ for (const f of files) {
       cur.grammar.push({
         titleVi, explainVi,
         examples: (ex ?? "").split(";").filter(Boolean).map((e) => {
-          const [zh, vi] = e.split("=");
+          const [zh, vi] = e.split("="); if (!vi) throw new Error("Ví dụ ngữ pháp thiếu nghĩa: " + line);
           return { zh, vi };
         }),
       });
