@@ -38,7 +38,8 @@ for (const f of files) {
     } else if (kind === "W") {
       const [, zh, wpy, pos, vi, exZh, exVi] = p;
       if (!exVi) throw new Error("Thiếu cột: " + line);
-      if (!POS[pos]) throw new Error("Từ loại sai: " + line);
+      if (!POS[pos] && !pos.split("/").every((x) => POS[x])) throw new Error("Từ loại sai: " + line);
+      if (!POS[pos]) POS[pos] = pos.split("/").map((x) => POS[x]).join(" / ");
       const id = `h${level}-${String(cur.n).padStart(2, "0")}-${String(cur.words.length + 1).padStart(2, "0")}`;
       const auto = pinyin(zh, { toneType: "symbol" });
       if (norm(auto) !== norm(wpy)) warnings.push(`${id} ${zh}: "${wpy}" | máy: "${auto}"`);

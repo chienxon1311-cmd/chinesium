@@ -31,6 +31,11 @@ export default function CurriculumHome() {
             <p className="mt-1 text-sm text-muted">
               {info.lessons} bài · khoảng {info.words} từ (tính cả các cấp trước)
             </p>
+            {ready && data.lessons.length < info.lessons && (
+              <p className="mt-1 text-sm font-medium text-gold-700">
+                Đã có {data.lessons.length}/{info.lessons} bài — các bài sau đang được soạn tiếp
+              </p>
+            )}
             {ready && (
               <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-cream-dark">
                 <span className="block h-full bg-gold-300" style={{ width: `${(done / data.lessons.length) * 100}%` }} />
