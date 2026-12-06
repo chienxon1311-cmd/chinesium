@@ -525,3 +525,894 @@ Q|你用微信吗？|用，每天和女儿视频。|Bạn có dùng WeChat khôn
 Q|怎么注册微信？|下载应用，用手机号注册。|Đăng ký WeChat thế nào?|Tải ứng dụng, đăng ký bằng số điện thoại.
 Q|这个产品是针对谁的？|针对老年人，用起来很简单。|Sản phẩm này dành cho ai?|Dành cho người cao tuổi, dùng rất đơn giản.
 D|A:妈，您注册微信了吗？/B:注册了，可是不太会用。/A:我教您发语音，很简单。/B:好，以后我就能常常和你聊天了。|Người con sẽ dạy mẹ làm gì?|Gửi tin nhắn thoại|Chụp ảnh|Mua hàng online
+
+L|13|锯掉生活的“筐底”|Cưa bỏ "đáy giỏ" của cuộc sống|Sáng tạo, thể thao
+W|训练|xùnliàn|v|huấn luyện, tập luyện|运动员每天训练八个小时。|Vận động viên tập luyện tám tiếng mỗi ngày.
+W|缺乏|quēfá|v|thiếu|他缺乏经验。|Anh ấy thiếu kinh nghiệm.
+W|项目|xiàngmù|n|hạng mục, dự án|游泳是她最喜欢的运动项目。|Bơi là môn thể thao bà ấy thích nhất.
+W|桃|táo|n|quả đào|夏天的桃又甜又大。|Đào mùa hè vừa ngọt vừa to.
+W|装|zhuāng|v|đựng, cho vào|把水果装进篮子里。|Cho trái cây vào giỏ.
+W|启发|qǐfā|v/n|gợi ý, khơi gợi|这个故事给了我很大的启发。|Câu chuyện này gợi cho tôi rất nhiều suy nghĩ.
+W|安装|ānzhuāng|v|lắp đặt, cài đặt|帮我在手机上安装这个应用。|Giúp tôi cài ứng dụng này lên điện thoại.
+W|甲|jiǎ|n|bên A, thứ nhất|甲队和乙队比赛。|Đội A thi đấu với đội B.
+W|乙|yǐ|n|bên B, thứ hai|乙队赢了。|Đội B thắng.
+W|工具|gōngjù|n|công cụ|手机是很方便的工具。|Điện thoại là công cụ rất tiện.
+W|投篮|tóu lán|v|ném rổ|他投篮投得很准。|Anh ấy ném rổ rất chuẩn.
+W|踩|cǎi|v|giẫm|别踩草地。|Đừng giẫm lên cỏ.
+W|一再|yízài|adv|nhiều lần|医生一再提醒他少吃盐。|Bác sĩ nhiều lần nhắc ông ăn ít muối.
+W|重复|chóngfù|v|lặp lại|请重复一遍。|Xin nhắc lại một lần.
+W|断断续续|duànduàn xùxù|adj|đứt quãng|雨断断续续下了一天。|Mưa lúc tạnh lúc rơi cả ngày.
+W|激烈|jīliè|adj|kịch liệt, sôi nổi|比赛非常激烈。|Trận đấu vô cùng gay cấn.
+W|气氛|qìfēn|n|bầu không khí|晚会的气氛很热闹。|Không khí buổi tiệc rất náo nhiệt.
+W|何况|hékuàng|conj|huống hồ|大人都觉得难，何况孩子呢？|Người lớn còn thấy khó, huống hồ trẻ con?
+W|球迷|qiúmí|n|người hâm mộ bóng|爸爸是个老球迷。|Bố là fan bóng đá lâu năm.
+W|工程师|gōngchéngshī|n|kỹ sư|她儿子是工程师。|Con trai bà ấy là kỹ sư.
+W|机器|jīqì|n|máy móc|这台机器坏了。|Cái máy này hỏng rồi.
+W|幼儿园|yòu'éryuán|n|nhà trẻ, mẫu giáo|我每天送孙子去幼儿园。|Ngày nào tôi cũng đưa cháu đi mẫu giáo.
+W|好奇|hàoqí|adj|tò mò|孩子对什么都很好奇。|Trẻ con tò mò mọi thứ.
+W|何必|hébì|adv|hà tất|这么近，何必坐车？|Gần thế này, cần gì đi xe?
+W|多亏|duōkuī|v|may mà, nhờ có|多亏你帮忙，不然我做不完。|Nhờ bạn giúp, không thì tôi làm không xong.
+W|连忙|liánmáng|adv|vội vàng|他连忙站起来让座。|Anh ấy vội đứng dậy nhường chỗ.
+W|瞧|qiáo|v|nhìn, xem|你瞧，下雪了！|Bạn xem kìa, tuyết rơi rồi!
+W|呆|dāi|adj/v|ngây ra; ở lại|他看着照片发呆。|Ông ấy nhìn tấm ảnh thẫn thờ.
+W|造成|zàochéng|v|gây ra|大雨造成了堵车。|Mưa to gây tắc đường.
+W|仿佛|fǎngfú|adv|dường như|这里的风景仿佛一幅画。|Phong cảnh ở đây như một bức tranh.
+G|何况|A 都…，何况 B (呢)？ = A còn …, huống hồ B.|这么重的箱子年轻人都搬不动，何况老人呢？=Va-li nặng thế người trẻ còn không bê nổi, huống hồ người già?
+G|多亏|多亏 + người/việc，(不然)… = may nhờ có ….|多亏带了伞，不然就淋湿了。=May mà mang ô, không thì ướt rồi.
+G|何必|何必 + V (呢)？ = cần gì phải …, hà tất.|一点儿小事，何必生气呢？=Chuyện nhỏ, cần gì phải giận?
+Q|篮球的“筐底”故事告诉我们什么？|习惯的做法不一定是最好的。|Chuyện "đáy giỏ" bóng rổ nói gì với chúng ta?|Cách làm quen thuộc chưa chắc đã tốt nhất.
+Q|你孙子上幼儿园了吗？|上了，他对什么都很好奇。|Cháu bạn đi mẫu giáo chưa?|Đi rồi, cái gì nó cũng tò mò.
+Q|你喜欢看什么比赛？|篮球，比赛很激烈。|Bạn thích xem môn thi đấu nào?|Bóng rổ, thi đấu rất gay cấn.
+D|A:以前打篮球，每次进球都要用梯子把球拿出来。/B:真麻烦！后来呢？/A:有人想到把筐底锯掉。/B:多简单的办法，可是很多年都没人想到。|Người ta đã nghĩ ra cách gì?|Cưa bỏ đáy giỏ|Mua giỏ mới|Dùng thang cao hơn
+
+L|14|北京的四合院|Tứ hợp viện ở Bắc Kinh|Kiến trúc, nhà ở
+W|组合|zǔhé|v/n|kết hợp; tổ hợp|这几种颜色组合在一起很好看。|Mấy màu này kết hợp với nhau rất đẹp.
+W|建筑|jiànzhù|n|kiến trúc, công trình|这座建筑有一百年了。|Công trình này đã có một trăm năm.
+W|形式|xíngshì|n|hình thức|学习的形式有很多种。|Hình thức học tập có nhiều loại.
+W|所谓|suǒwèi|adj|cái gọi là|所谓四合院，就是四面都有房子的院子。|Cái gọi là tứ hợp viện là sân có nhà ở bốn phía.
+W|方|fāng|adj|vuông|这张桌子是方的。|Cái bàn này hình vuông.
+W|广泛|guǎngfàn|adj|rộng rãi|这个方法被广泛使用。|Phương pháp này được dùng rộng rãi.
+W|样式|yàngshì|n|kiểu dáng|这件衣服样式很好看。|Kiểu dáng bộ quần áo này rất đẹp.
+W|代表|dàibiǎo|v/n|đại diện, tiêu biểu|四合院代表了老北京的生活。|Tứ hợp viện tiêu biểu cho cuộc sống Bắc Kinh xưa.
+W|通常|tōngcháng|adv|thông thường|我通常七点起床。|Thường thì tôi bảy giờ dậy.
+W|组成|zǔchéng|v|tạo thành|这个家由五口人组成。|Gia đình này gồm năm người.
+W|长辈|zhǎngbèi|n|bậc bề trên|对长辈要有礼貌。|Với người bề trên phải lễ phép.
+W|具备|jùbèi|v|có đủ|她具备当老师的条件。|Bà ấy có đủ điều kiện làm giáo viên.
+W|日常|rìcháng|adj|hằng ngày|学一些日常用语。|Học một số câu nói hằng ngày.
+W|接待|jiēdài|v|tiếp đón|她热情地接待了我们。|Bà ấy nhiệt tình tiếp đón chúng tôi.
+W|功能|gōngnéng|n|chức năng|这个手机功能很多。|Điện thoại này có nhiều chức năng.
+W|空间|kōngjiān|n|không gian|房子不大，但空间利用得很好。|Nhà không to nhưng không gian được tận dụng tốt.
+W|竹子|zhúzi|n|cây tre, trúc|院子里种了一些竹子。|Trong sân trồng ít tre.
+W|创造|chuàngzào|v|sáng tạo, tạo ra|人们创造了美好的生活。|Con người tạo ra cuộc sống tươi đẹp.
+W|因而|yīn'ér|conj|do đó|他每天锻炼，因而身体很好。|Ông ấy tập luyện hằng ngày, do đó rất khỏe.
+W|关闭|guānbì|v|đóng|商店晚上十点关闭。|Cửa hàng đóng cửa lúc mười giờ tối.
+W|打交道|dǎ jiāodao|v|giao thiệp|她很会和人打交道。|Bà ấy rất biết giao thiệp.
+W|日子|rìzi|n|cuộc sống, ngày tháng|我们的日子越过越好。|Cuộc sống chúng tôi ngày càng tốt.
+W|充分|chōngfèn|adj|đầy đủ|考试前要充分准备。|Trước khi thi phải chuẩn bị đầy đủ.
+W|令|lìng|v|khiến|这个消息令人高兴。|Tin này khiến người ta vui mừng.
+W|亲切|qīnqiè|adj|thân thiết, thân mật|老师说话很亲切。|Cô giáo nói chuyện rất thân mật.
+W|劳动|láodòng|n/v|lao động|劳动让人快乐。|Lao động khiến con người vui vẻ.
+W|人民|rénmín|n|nhân dân|人民的生活越来越好。|Đời sống nhân dân ngày càng tốt.
+W|矛盾|máodùn|n/adj|mâu thuẫn|婆媳之间有一些矛盾。|Giữa mẹ chồng nàng dâu có chút mâu thuẫn.
+W|浓|nóng|adj|đậm, nồng|这杯茶太浓了。|Cốc trà này đậm quá.
+G|所谓|所谓 A，就是 B = cái gọi là A chính là B.|所谓朋友，就是困难时帮你的人。=Bạn bè chính là người giúp bạn lúc khó khăn.
+G|令 + người + Adj|令 = khiến (văn viết, như 让/使).|这部电影令人感动。=Bộ phim này khiến người ta cảm động.
+G|由…组成|由 + các thành phần + 组成 = được tạo thành từ ….|四合院由四座房子组成。=Tứ hợp viện được tạo thành từ bốn dãy nhà.
+Q|四合院是什么样的？|四面是房子，中间是院子。|Tứ hợp viện trông thế nào?|Bốn phía là nhà, ở giữa là sân.
+Q|住在四合院有什么好处？|邻居亲切，常常互相帮忙。|Sống ở tứ hợp viện có gì hay?|Hàng xóm thân thiết, thường giúp nhau.
+Q|你通常几点起床？|通常六点，然后去散步。|Bạn thường mấy giờ dậy?|Thường sáu giờ, rồi đi dạo.
+D|A:您以前住过四合院吗？/B:住过，小时候和爷爷奶奶住在一起。/A:那时候的日子怎么样？/B:虽然不富，但邻居都很亲切，很热闹。|Hồi nhỏ người B sống với ai?|Ông bà|Bạn bè|Thầy cô
+
+L|15|纸上谈兵|Bàn binh trên giấy|Thành ngữ, lý thuyết và thực tế
+W|军事|jūnshì|n|quân sự|他对军事历史很感兴趣。|Ông ấy rất quan tâm lịch sử quân sự.
+W|敌人|dírén|n|kẻ thù|懒惰是学习的敌人。|Lười biếng là kẻ thù của việc học.
+W|理论|lǐlùn|n|lý luận, lý thuyết|理论要联系实际。|Lý thuyết phải gắn với thực tế.
+W|作战|zuòzhàn|v|tác chiến|士兵们勇敢作战。|Binh lính chiến đấu dũng cảm.
+W|毛病|máobìng|n|khuyết điểm; trục trặc|我的车出了点儿毛病。|Xe tôi bị trục trặc chút.
+W|道理|dàolǐ|n|đạo lý, lý lẽ|你说得有道理。|Bạn nói có lý.
+W|迟早|chízǎo|adv|sớm muộn|只要努力，迟早会成功。|Chỉ cần cố gắng, sớm muộn sẽ thành công.
+W|派|pài|v|cử, phái|公司派他去上海工作。|Công ty cử anh ấy đi Thượng Hải làm việc.
+W|弱|ruò|adj|yếu|她身体有点儿弱。|Sức khỏe bà ấy hơi yếu.
+W|形势|xíngshì|n|tình hình, tình thế|现在的形势对我们有利。|Tình hình hiện nay có lợi cho chúng ta.
+W|命令|mìnglìng|n/v|mệnh lệnh; ra lệnh|将军下了命令。|Tướng quân đã ra lệnh.
+W|绝对|juéduì|adv|tuyệt đối|我绝对相信你。|Tôi tuyệt đối tin bạn.
+W|主动|zhǔdòng|adj|chủ động|她总是主动帮助别人。|Bà ấy luôn chủ động giúp người khác.
+W|挑战|tiǎozhàn|n/v|thử thách|学汉语对我是个挑战。|Học tiếng Trung là một thử thách với tôi.
+W|骂|mà|v|mắng|妈妈很少骂我。|Mẹ rất ít khi mắng tôi.
+W|胆小鬼|dǎnxiǎoguǐ|n|kẻ nhát gan|别做胆小鬼。|Đừng làm kẻ nhát gan.
+W|胜利|shènglì|v/n|thắng lợi|坚持就是胜利。|Kiên trì là thắng lợi.
+W|上当|shàng dàng|v|mắc lừa|小心，别上当！|Cẩn thận, đừng mắc lừa!
+W|再三|zàisān|adv|nhiều lần|她再三感谢我们。|Bà ấy cảm ơn chúng tôi nhiều lần.
+W|阻止|zǔzhǐ|v|ngăn cản|没有人能阻止她学习。|Không ai ngăn được bà ấy học.
+W|独立|dúlì|v/adj|độc lập|孩子长大了要学会独立。|Con lớn rồi phải học cách tự lập.
+W|资格|zīgé|n|tư cách|他有资格参加比赛。|Anh ấy có đủ tư cách tham gia thi đấu.
+W|糊涂|hútu|adj|hồ đồ, lú lẫn|我真糊涂，又忘了带钥匙。|Tôi lẫn thật, lại quên mang chìa khóa.
+W|公元|gōngyuán|n|công nguyên|公元二零二六年|năm 2026 công nguyên
+W|轻视|qīngshì|v|coi thường|不要轻视小问题。|Đừng coi thường vấn đề nhỏ.
+W|方案|fāng'àn|n|phương án|我们需要一个新方案。|Chúng ta cần một phương án mới.
+W|宝贵|bǎoguì|adj|quý báu|时间很宝贵。|Thời gian rất quý báu.
+W|讽刺|fěngcì|v|châm biếm|这个故事讽刺了只会说不会做的人。|Câu chuyện châm biếm những người chỉ biết nói không biết làm.
+W|灵活|línghuó|adj|linh hoạt|做事要灵活一点儿。|Làm việc phải linh hoạt một chút.
+G|迟早|迟早 = sớm muộn gì cũng (chắc chắn xảy ra).|这件事他迟早会知道的。=Việc này sớm muộn anh ấy cũng biết.
+G|绝对|绝对 + (不) + V/Adj = tuyệt đối (không) ….|我绝对不会忘记你。=Tôi tuyệt đối không quên bạn.
+G|再三|再三 + V = (làm) đi làm lại nhiều lần.|妈妈再三叮嘱我注意安全。=Mẹ dặn đi dặn lại tôi chú ý an toàn.
+Q|“纸上谈兵”是什么意思？|只会讲理论，不会实际做。|"Bàn binh trên giấy" nghĩa là gì?|Chỉ biết nói lý thuyết, không biết làm thực tế.
+Q|学汉语对你来说是挑战吗？|是，但我绝对不放弃。|Học tiếng Trung với bạn có phải thử thách không?|Có, nhưng tôi tuyệt đối không bỏ cuộc.
+Q|你上过当吗？|上过，所以现在很小心。|Bạn từng mắc lừa chưa?|Từng rồi, nên giờ rất cẩn thận.
+D|A:我看了很多教人做菜的书。/B:那你做的菜一定很好吃！/A:还没做过呢。/B:哈哈，那不是纸上谈兵吗？快去厨房试试吧！|Người B khuyên A làm gì?|Vào bếp nấu thử|Đọc thêm sách|Đi ăn nhà hàng
+
+L|16|体重与节食|Cân nặng và ăn kiêng|Dinh dưỡng, sức khỏe
+W|节食|jiéshí|v|ăn kiêng|专家说盲目节食对身体不好。|Chuyên gia nói ăn kiêng mù quáng không tốt cho cơ thể.
+W|报道|bàodào|n/v|bài báo; đưa tin|报纸报道了这个消息。|Báo chí đã đưa tin này.
+W|营养|yíngyǎng|n|dinh dưỡng|早饭要吃得有营养。|Bữa sáng phải ăn đủ chất.
+W|总共|zǒnggòng|adv|tổng cộng|总共花了一百块。|Tổng cộng tiêu hết một trăm tệ.
+W|参与|cānyù|v|tham gia|很多老人参与了这个活动。|Nhiều người già tham gia hoạt động này.
+W|人员|rényuán|n|nhân viên|工作人员很热情。|Nhân viên rất nhiệt tình.
+W|相对|xiāngduì|adj|tương đối|这里的房子相对便宜。|Nhà ở đây tương đối rẻ.
+W|类型|lèixíng|n|loại hình|你喜欢什么类型的电影？|Bạn thích loại phim gì?
+W|可靠|kěkào|adj|đáng tin cậy|这个消息可靠吗？|Tin này có đáng tin không?
+W|分析|fēnxī|v|phân tích|医生分析了检查结果。|Bác sĩ phân tích kết quả kiểm tra.
+W|志愿者|zhìyuànzhě|n|tình nguyện viên|她退休后当了志愿者。|Bà ấy nghỉ hưu rồi làm tình nguyện viên.
+W|成果|chéngguǒ|n|thành quả|这是大家努力的成果。|Đây là thành quả nỗ lực của mọi người.
+W|即|jí|adv|tức là|三月八日，即妇女节。|Ngày 8 tháng 3, tức Ngày Phụ nữ.
+W|升|shēng|v|lên cao|温度升到了三十度。|Nhiệt độ lên đến ba mươi độ.
+W|达到|dádào|v|đạt đến|她的汉语达到了五级水平。|Tiếng Trung của bà ấy đạt trình độ cấp năm.
+W|意外|yìwài|adj/n|bất ngờ; tai nạn|这个结果很意外。|Kết quả này rất bất ngờ.
+W|存在|cúnzài|v|tồn tại|这个问题一直存在。|Vấn đề này vẫn luôn tồn tại.
+W|明显|míngxiǎn|adj|rõ rệt|她的进步很明显。|Sự tiến bộ của bà ấy rất rõ rệt.
+W|立即|lìjí|adv|lập tức|接到电话，他立即出发了。|Nhận điện thoại, anh ấy lập tức lên đường.
+W|趋势|qūshì|n|xu hướng|天气有变冷的趋势。|Thời tiết có xu hướng lạnh đi.
+W|差异|chāyì|n|sự khác biệt|南北方的饮食有很大差异。|Ẩm thực miền Nam và miền Bắc khác nhau nhiều.
+W|联合|liánhé|v|liên kết, liên hợp|几家医院联合做了一个研究。|Mấy bệnh viện cùng làm một nghiên cứu.
+W|个别|gèbié|adj|cá biệt|只有个别人不同意。|Chỉ có vài người không đồng ý.
+W|表明|biǎomíng|v|cho thấy|研究表明，多走路对身体好。|Nghiên cứu cho thấy đi bộ nhiều tốt cho sức khỏe.
+W|临时|línshí|adj/adv|tạm thời; đến lúc|会议临时改到了明天。|Cuộc họp bị đổi đột xuất sang ngày mai.
+W|现象|xiànxiàng|n|hiện tượng|这是一种常见的现象。|Đây là một hiện tượng thường gặp.
+W|非|fēi|v|không phải|这件事非你不可。|Việc này nhất định phải là bạn.
+W|苗条|miáotiao|adj|thon thả|她身材很苗条。|Dáng cô ấy rất thon thả.
+W|借口|jièkǒu|n|cái cớ|别找借口了。|Đừng kiếm cớ nữa.
+W|采取|cǎiqǔ|v|áp dụng (biện pháp)|我们要采取新的办法。|Chúng ta phải dùng cách mới.
+W|措施|cuòshī|n|biện pháp|学校采取了安全措施。|Nhà trường đã áp dụng biện pháp an toàn.
+G|表明|研究/事实 + 表明 + câu = … cho thấy ….|事实表明，她是对的。=Sự thật cho thấy bà ấy đúng.
+G|采取…措施|采取 + 措施/办法/行动 = áp dụng biện pháp.|政府采取了很多措施保护环境。=Chính phủ áp dụng nhiều biện pháp bảo vệ môi trường.
+G|非…不可|非 + V/người + 不可 = nhất định phải ….|这本书太好了，我非看不可。=Cuốn sách này hay quá, tôi nhất định phải đọc.
+Q|节食能减肥吗？|研究表明，效果不一定好，还要多运动。|Ăn kiêng có giảm cân được không?|Nghiên cứu cho thấy chưa chắc hiệu quả, còn phải vận động nhiều.
+Q|怎么吃才有营养？|多吃蔬菜水果，少吃油炸的。|Ăn thế nào mới đủ chất?|Ăn nhiều rau quả, ít đồ chiên.
+Q|你当过志愿者吗？|当过，在社区帮助老人。|Bạn từng làm tình nguyện viên chưa?|Từng rồi, giúp người già ở khu phố.
+D|A:我最近只吃水果，想变苗条。/B:这样没营养，对身体不好。/A:那怎么办？/B:吃饭要均衡，再每天散步一个小时。|Người B khuyên A làm gì?|Ăn uống cân bằng và đi dạo|Chỉ ăn trái cây|Nhịn bữa tối
+
+L|17|在最美好的时刻离开|Rời đi vào khoảnh khắc đẹp nhất|Kết thúc, kỷ niệm
+W|事物|shìwù|n|sự vật|孩子对新事物很好奇。|Trẻ con tò mò với sự vật mới.
+W|迅速|xùnsù|adj|nhanh chóng|城市发展得很迅速。|Thành phố phát triển rất nhanh.
+W|深刻|shēnkè|adj|sâu sắc|这部电影给我留下了深刻的印象。|Bộ phim để lại cho tôi ấn tượng sâu sắc.
+W|戏剧|xìjù|n|kịch, sân khấu|她喜欢看戏剧。|Bà ấy thích xem kịch.
+W|投入|tóurù|v/adj|đầu tư; nhập tâm|她唱歌的时候很投入。|Bà ấy hát rất nhập tâm.
+W|服装|fúzhuāng|n|trang phục|演员的服装很漂亮。|Trang phục của diễn viên rất đẹp.
+W|美术|měishù|n|mỹ thuật|孙女在学美术。|Cháu gái đang học mỹ thuật.
+W|以|yǐ|conj|để, nhằm|多读书，以增加知识。|Đọc nhiều sách để tăng kiến thức.
+W|良好|liánghǎo|adj|tốt đẹp|养成良好的习惯。|Hình thành thói quen tốt.
+W|争取|zhēngqǔ|v|cố gắng giành|我们争取早点儿完成。|Chúng tôi cố gắng hoàn thành sớm.
+W|忽视|hūshì|v|xem nhẹ|不要忽视身体的小问题。|Đừng xem nhẹ những vấn đề nhỏ của cơ thể.
+W|魅力|mèilì|n|sức hấp dẫn|这座城市很有魅力。|Thành phố này rất có sức hút.
+W|糟糕|zāogāo|adj|tồi tệ, hỏng rồi|糟糕，我忘带钥匙了！|Hỏng rồi, tôi quên mang chìa khóa!
+W|婚礼|hūnlǐ|n|lễ cưới|下个月我去参加婚礼。|Tháng sau tôi đi dự đám cưới.
+W|等于|děngyú|v|bằng|一加一等于二。|Một cộng một bằng hai.
+W|度过|dùguò|v|trải qua|我们一起度过了愉快的假期。|Chúng tôi đã cùng trải qua kỳ nghỉ vui vẻ.
+W|告别|gàobié|v|tạm biệt|她和朋友们告别了。|Bà ấy chào tạm biệt bạn bè.
+W|平常|píngcháng|adj/n|bình thường; ngày thường|平常我不喝咖啡。|Ngày thường tôi không uống cà phê.
+W|依然|yīrán|adv|vẫn như cũ|多年过去，她依然很年轻。|Nhiều năm trôi qua, bà vẫn rất trẻ.
+W|推荐|tuījiàn|v|giới thiệu, đề cử|你能推荐一本好书吗？|Bạn giới thiệu được một cuốn sách hay không?
+W|评价|píngjià|v/n|đánh giá|观众对这部电影评价很高。|Khán giả đánh giá phim này rất cao.
+W|烂|làn|adj|nát, dở|苹果放烂了。|Táo để lâu bị nát rồi.
+W|主持|zhǔchí|v|chủ trì, dẫn chương trình|她主持过很多晚会。|Cô ấy đã dẫn nhiều buổi dạ hội.
+W|运用|yùnyòng|v|vận dụng|学了要会运用。|Học rồi phải biết vận dụng.
+W|开幕式|kāimùshì|n|lễ khai mạc|开幕式非常精彩。|Lễ khai mạc vô cùng đặc sắc.
+W|宁可|nìngkě|adv|thà rằng|我宁可走路，也不坐那么挤的车。|Tôi thà đi bộ còn hơn đi xe đông thế.
+W|集中|jízhōng|v/adj|tập trung|上课要集中精神。|Lên lớp phải tập trung tinh thần.
+W|体会|tǐhuì|v/n|thấm thía, cảm nhận|我体会到了父母的辛苦。|Tôi đã thấm thía sự vất vả của bố mẹ.
+G|宁可…也不…|宁可 A，也不 B = thà A còn hơn B.|我宁可少睡一会儿，也不想迟到。=Tôi thà ngủ ít đi một chút còn hơn đến muộn.
+G|依然|依然 = vẫn (văn viết, như 仍然).|下着雨，她依然去散步。=Trời mưa, bà vẫn đi dạo.
+G|争取|争取 + V/mục tiêu = cố gắng để đạt.|我争取明年考过HSK五级。=Tôi cố gắng sang năm thi đỗ HSK 5.
+Q|什么是“峰终定律”？|人们最记得最好的时刻和最后的时刻。|"Quy luật đỉnh-kết" là gì?|Người ta nhớ nhất khoảnh khắc đẹp nhất và khoảnh khắc cuối cùng.
+Q|你能推荐一部好电影吗？|我推荐一部老电影，评价很高。|Bạn giới thiệu một bộ phim hay được không?|Tôi giới thiệu một bộ phim cũ, được đánh giá rất cao.
+Q|你最难忘的时刻是什么？|女儿婚礼那天。|Khoảnh khắc khó quên nhất của bạn là gì?|Ngày cưới của con gái.
+D|A:旅行最后一天下大雨，真糟糕。/B:没关系，我们去吃一顿好吃的再走。/A:好主意，最后的时刻要美好。/B:对，这样回忆起来都是快乐。|Họ quyết định làm gì vào ngày cuối?|Đi ăn một bữa ngon|Ở trong khách sạn|Về sớm
+
+L|18|抽象艺术美不美|Nghệ thuật trừu tượng có đẹp không|Nghệ thuật, hội họa
+W|抽象|chōuxiàng|adj|trừu tượng|这幅画太抽象了，我看不懂。|Bức tranh này trừu tượng quá, tôi xem không hiểu.
+W|古典|gǔdiǎn|adj|cổ điển|她喜欢听古典音乐。|Bà ấy thích nghe nhạc cổ điển.
+W|欣赏|xīnshǎng|v|thưởng thức; tán thưởng|我们一起欣赏音乐吧。|Chúng ta cùng thưởng thức âm nhạc nhé.
+W|布|bù|n|vải|这块布可以做一件衣服。|Mảnh vải này có thể may một bộ quần áo.
+W|规则|guīzé|n|quy tắc|比赛有比赛的规则。|Thi đấu có luật của thi đấu.
+W|作品|zuòpǐn|n|tác phẩm|这是他最有名的作品。|Đây là tác phẩm nổi tiếng nhất của ông ấy.
+W|洒|sǎ|v|rắc, vẩy|水洒了一地。|Nước đổ ra đầy sàn.
+W|极其|jíqí|adv|cực kỳ|这件事极其重要。|Việc này cực kỳ quan trọng.
+W|神秘|shénmì|adj|thần bí|这个地方很神秘。|Nơi này rất thần bí.
+W|丑|chǒu|adj|xấu|这双鞋有点儿丑。|Đôi giày này hơi xấu.
+W|自由|zìyóu|adj/n|tự do|退休后时间很自由。|Nghỉ hưu rồi thời gian rất tự do.
+W|设计|shèjì|v/n|thiết kế|这件衣服是她自己设计的。|Bộ quần áo này do bà tự thiết kế.
+W|组|zǔ|n/m|tổ, nhóm|我们分成三个组。|Chúng ta chia thành ba nhóm.
+W|幅|fú|m|bức (tranh)|墙上挂着一幅画。|Trên tường treo một bức tranh.
+W|出自|chūzì|v|xuất phát từ|这句话出自一本古书。|Câu này xuất phát từ một cuốn sách cổ.
+W|业余|yèyú|adj|nghiệp dư; ngoài giờ|业余时间我喜欢画画儿。|Lúc rảnh tôi thích vẽ tranh.
+W|签|qiān|v|ký|请在这里签名。|Xin ký tên ở đây.
+W|其余|qíyú|pr|phần còn lại|我吃一个，其余的给你。|Tôi ăn một cái, còn lại cho bạn.
+W|身份|shēnfèn|n|thân phận, danh tính|请出示身份证。|Xin xuất trình chứng minh thư.
+W|确认|quèrèn|v|xác nhận|请确认一下你的电话号码。|Xin xác nhận số điện thoại của bạn.
+W|随手|suíshǒu|adv|tiện tay|出门随手关灯。|Ra ngoài tiện tay tắt đèn.
+W|挥|huī|v|vẫy, vung|她向我挥了挥手。|Bà ấy vẫy tay với tôi.
+W|可见|kějiàn|conj|có thể thấy|他每天都来，可见他很喜欢这里。|Ngày nào ông cũng đến, có thể thấy ông rất thích nơi này.
+W|哪怕|nǎpà|conj|dù cho|哪怕再忙，她也每天学习。|Dù bận đến mấy, bà vẫn học mỗi ngày.
+W|调整|tiáozhěng|v|điều chỉnh|我调整了一下学习时间。|Tôi điều chỉnh lại thời gian học.
+W|位置|wèizhì|n|vị trí|把桌子放在这个位置。|Đặt cái bàn ở vị trí này.
+W|活跃|huóyuè|adj|sôi nổi, năng động|她在班里很活跃。|Bà ấy rất năng nổ trong lớp.
+W|事实|shìshí|n|sự thật|事实证明他是对的。|Sự thật chứng minh ông ấy đúng.
+W|目前|mùqián|n|hiện nay|目前一切都很顺利。|Hiện nay mọi việc đều suôn sẻ.
+W|证据|zhèngjù|n|chứng cứ|你有什么证据？|Bạn có bằng chứng gì?
+W|话题|huàtí|n|chủ đề, đề tài|我们换个话题吧。|Chúng ta đổi chủ đề nhé.
+G|哪怕…也…|哪怕 + điều kiện cực đoan，也 + kết quả = dù cho … vẫn ….|哪怕下大雨，我也要去。=Dù mưa to, tôi vẫn phải đi.
+G|可见|…，可见 + kết luận = có thể thấy ….|她每天练习，可见她很认真。=Bà luyện tập mỗi ngày, có thể thấy bà rất nghiêm túc.
+G|极其|极其 + tính từ (2 âm tiết) = cực kỳ (văn viết).|这里的风景极其美丽。=Phong cảnh ở đây cực kỳ đẹp.
+Q|你喜欢抽象画吗？|看不太懂，我更喜欢古典的。|Bạn thích tranh trừu tượng không?|Xem không hiểu lắm, tôi thích tranh cổ điển hơn.
+Q|你业余时间做什么？|画画儿、学汉语。|Lúc rảnh bạn làm gì?|Vẽ tranh, học tiếng Trung.
+Q|这幅画是谁的作品？|是一位有名画家的作品。|Bức tranh này là tác phẩm của ai?|Là tác phẩm của một họa sĩ nổi tiếng.
+D|A:这幅画看起来像小孩子随手画的。/B:可它是有名的抽象作品，卖了很多钱！/A:真的吗？我看不出哪儿美。/B:抽象艺术要慢慢欣赏，每个人的感受都不一样。|Người A thấy bức tranh giống gì?|Trẻ con vẽ tiện tay|Ảnh chụp|Tranh cổ điển
+
+L|19|家乡的萝卜饼|Bánh củ cải quê nhà|Ẩm thực, quê hương
+W|家乡|jiāxiāng|n|quê hương|我很想念家乡的菜。|Tôi rất nhớ món ăn quê nhà.
+W|怀念|huáiniàn|v|hoài niệm, nhớ|我常常怀念小时候的日子。|Tôi thường nhớ những ngày thơ ấu.
+W|想念|xiǎngniàn|v|nhớ nhung|妈妈很想念在国外的女儿。|Mẹ rất nhớ con gái ở nước ngoài.
+W|薄|báo|adj|mỏng|这个饼又薄又香。|Cái bánh này vừa mỏng vừa thơm.
+W|炒|chǎo|v|xào|妈妈炒了一盘青菜。|Mẹ xào một đĩa rau xanh.
+W|煮|zhǔ|v|luộc, nấu|水开了再煮饺子。|Nước sôi rồi mới luộc sủi cảo.
+W|切|qiē|v|cắt, thái|把萝卜切成丝。|Thái củ cải thành sợi.
+W|油炸|yóuzhá|v|chiên ngập dầu|油炸的东西不要多吃。|Đồ chiên đừng ăn nhiều.
+W|烫|tàng|adj|nóng bỏng|小心，汤很烫！|Cẩn thận, canh nóng lắm!
+W|趁|chèn|prep|nhân lúc|趁热吃吧。|Ăn khi còn nóng đi.
+W|醋|cù|n|giấm|饺子蘸醋很好吃。|Sủi cảo chấm giấm rất ngon.
+W|酱油|jiàngyóu|n|xì dầu|菜里放一点儿酱油。|Cho chút xì dầu vào món ăn.
+W|盖|gài|v/n|đậy; nắp|把锅盖盖上。|Đậy nắp nồi lại.
+W|均匀|jūnyún|adj|đều|把盐撒均匀。|Rắc muối cho đều.
+W|口味|kǒuwèi|n|khẩu vị|我的口味比较清淡。|Khẩu vị của tôi khá thanh đạm.
+W|清淡|qīngdàn|adj|thanh đạm|老人适合吃清淡的菜。|Người già hợp ăn món thanh đạm.
+W|嫩|nèn|adj|non, mềm|这鸡肉很嫩。|Thịt gà này rất mềm.
+W|夸|kuā|v|khen|大家都夸妈妈做的菜好吃。|Mọi người đều khen mẹ nấu ngon.
+W|橘子|júzi|n|quả quýt|冬天吃橘子很好。|Mùa đông ăn quýt rất tốt.
+W|梨|lí|n|quả lê|这个梨又大又甜。|Quả lê này vừa to vừa ngọt.
+W|紫|zǐ|adj|tím|她穿了一件紫色的毛衣。|Bà ấy mặc áo len màu tím.
+W|青|qīng|adj|xanh|青菜要多吃。|Rau xanh phải ăn nhiều.
+W|色彩|sècǎi|n|màu sắc|这幅画色彩很丰富。|Bức tranh này màu sắc rất phong phú.
+W|透明|tòumíng|adj|trong suốt|透明的杯子更好看。|Cốc trong suốt đẹp hơn.
+W|圈|quān|n|vòng tròn|我们围成一个圈。|Chúng ta đứng thành một vòng tròn.
+W|闻|wén|v|ngửi|你闻闻，好香啊！|Bạn ngửi xem, thơm quá!
+W|特色|tèsè|n|nét đặc sắc|这是我们家乡的特色菜。|Đây là món đặc sản quê tôi.
+W|原料|yuánliào|n|nguyên liệu|做萝卜饼的原料很简单。|Nguyên liệu làm bánh củ cải rất đơn giản.
+W|平安|píng'ān|adj|bình an|祝你一路平安！|Chúc bạn thượng lộ bình an!
+W|预防|yùfáng|v|phòng ngừa|多运动可以预防感冒。|Vận động nhiều có thể phòng cảm.
+G|趁|趁 + thời cơ (热/年轻/有空) + V = nhân lúc ….|趁年轻多学点儿东西。=Nhân lúc còn trẻ học thêm chút gì đó.
+G|把 + O + V 成 + kết quả|V成 = làm thành (thay đổi hình dạng).|把苹果切成小块。=Cắt táo thành miếng nhỏ.
+G|又…又…|又 + Adj1 + 又 + Adj2 = vừa … vừa ….|萝卜饼又香又脆。=Bánh củ cải vừa thơm vừa giòn.
+Q|你最想念家乡的什么？|最想念妈妈做的萝卜饼。|Bạn nhớ nhất điều gì ở quê?|Nhớ nhất bánh củ cải mẹ làm.
+Q|萝卜饼怎么做？|萝卜切成丝，和面一起放进锅里炸。|Bánh củ cải làm thế nào?|Củ cải thái sợi, trộn bột rồi cho vào chảo chiên.
+Q|你的口味怎么样？|比较清淡，不太吃辣。|Khẩu vị của bạn thế nào?|Khá thanh đạm, không ăn cay mấy.
+D|A:这是我家乡的萝卜饼，趁热吃吧。/B:好香啊！外面脆，里面嫩。/A:原料很简单，就是萝卜和面。/B:下次教我做吧！|Người B muốn làm gì lần sau?|Học làm bánh|Mua bánh|Về quê A
+
+L|20|小人书摊|Sạp truyện tranh nhỏ|Ký ức tuổi thơ, sách báo
+W|年代|niándài|n|thập niên, thời đại|八十年代，很多人在书摊看书。|Thập niên 80 nhiều người đọc sách ở sạp.
+W|年纪|niánjì|n|tuổi tác|您多大年纪了？|Bác bao nhiêu tuổi rồi?
+W|青少年|qīngshàonián|n|thanh thiếu niên|这本书适合青少年读。|Sách này hợp với thanh thiếu niên.
+W|成人|chéngrén|n|người lớn|成人票五十块。|Vé người lớn năm mươi tệ.
+W|册|cè|m|cuốn, tập|这套书一共十册。|Bộ sách này tổng cộng mười tập.
+W|出版|chūbǎn|v|xuất bản|这本书去年出版了。|Cuốn sách này xuất bản năm ngoái.
+W|印刷|yìnshuā|v|in ấn|这本书印刷得很好。|Cuốn sách này in rất đẹp.
+W|翻|fān|v|lật, giở|她翻开了老照片。|Bà giở những tấm ảnh cũ ra.
+W|动画片|dònghuàpiàn|n|phim hoạt hình|孙子喜欢看动画片。|Cháu thích xem phim hoạt hình.
+W|娱乐|yúlè|n|giải trí|以前的娱乐活动很少。|Ngày trước hoạt động giải trí rất ít.
+W|单调|dāndiào|adj|đơn điệu|那时候的生活有点儿单调。|Cuộc sống hồi đó hơi đơn điệu.
+W|网络|wǎngluò|n|mạng|现在网络很发达。|Bây giờ mạng rất phát triển.
+W|无数|wúshù|adj|vô số|无数人看过这本书。|Vô số người đã đọc cuốn sách này.
+W|记录|jìlù|v/n|ghi chép|她每天记录自己学的新词。|Bà ghi lại từ mới học mỗi ngày.
+W|登记|dēngjì|v|đăng ký|借书要先登记。|Mượn sách phải đăng ký trước.
+W|办理|bànlǐ|v|làm (thủ tục)|我去银行办理业务。|Tôi đi ngân hàng làm giao dịch.
+W|手续|shǒuxù|n|thủ tục|手续很简单。|Thủ tục rất đơn giản.
+W|押金|yājīn|n|tiền đặt cọc|租车要交押金。|Thuê xe phải đặt cọc.
+W|凭|píng|prep|dựa vào, bằng|凭票入场。|Vào cửa bằng vé.
+W|假如|jiǎrú|conj|giả như|假如明天下雨，我们就不去了。|Giả như mai mưa thì chúng ta không đi nữa.
+W|疑问|yíwèn|n|nghi vấn, thắc mắc|有疑问可以问我。|Có thắc mắc có thể hỏi tôi.
+W|从事|cóngshì|v|làm (nghề)|她从事教育工作三十年。|Bà ấy làm nghề giáo ba mươi năm.
+W|木头|mùtou|n|gỗ|这张桌子是木头做的。|Cái bàn này làm bằng gỗ.
+W|粗糙|cūcāo|adj|thô ráp|奶奶的手很粗糙。|Tay bà rất thô ráp.
+W|整齐|zhěngqí|adj|ngăn nắp, đều|书摆得很整齐。|Sách xếp rất ngay ngắn.
+W|身材|shēncái|n|vóc dáng|她身材很好。|Bà ấy dáng rất đẹp.
+W|涨|zhǎng|v|tăng (giá)|菜又涨价了。|Rau lại tăng giá rồi.
+G|假如|假如 = 如果 (giả định, văn viết hơn).|假如我是你，我就去。=Giả như tôi là bạn, tôi sẽ đi.
+G|凭|凭 + giấy tờ/năng lực + V = dựa vào … để ….|她凭自己的努力考上了大学。=Bà dựa vào nỗ lực của mình đỗ đại học.
+G|从事…工作|从事 + lĩnh vực + 工作 = làm việc trong ngành ….|我从事医疗工作。=Tôi làm trong ngành y.
+Q|小时候你在哪儿看书？|在街边的小人书摊，一分钱看一本。|Hồi nhỏ bạn đọc sách ở đâu?|Ở sạp truyện tranh ven đường, một xu đọc một cuốn.
+Q|那时候有什么娱乐？|很单调，看小人书就很开心了。|Hồi đó có giải trí gì?|Rất đơn điệu, đọc truyện tranh là vui lắm rồi.
+Q|借书要办什么手续？|先登记，再交押金。|Mượn sách phải làm thủ tục gì?|Đăng ký trước, rồi đặt cọc.
+D|A:奶奶，您小时候看动画片吗？/B:那个年代没有，我们看小人书。/A:小人书是什么？/B:就是有很多图画的小书，街边的书摊上有很多。|Hồi nhỏ người bà đọc gì?|Truyện tranh nhỏ|Báo|Tiểu thuyết
+
+L|21|汉字叔叔：一个美国人的汉字情缘|Chú Chữ Hán: mối duyên chữ Hán của một người Mỹ|Chữ Hán, đam mê
+W|最初|zuìchū|n|ban đầu|最初我只会说“你好”。|Ban đầu tôi chỉ biết nói "xin chào".
+W|偶然|ǒurán|adj|ngẫu nhiên|我偶然认识了一位中国朋友。|Tình cờ tôi quen một người bạn Trung Quốc.
+W|梦想|mèngxiǎng|n|ước mơ|她的梦想是去中国看看。|Ước mơ của bà là đến Trung Quốc xem.
+W|追求|zhuīqiú|v|theo đuổi|他一直追求自己的梦想。|Ông ấy luôn theo đuổi ước mơ.
+W|退休|tuì xiū|v|nghỉ hưu|我妈妈去年退休了。|Mẹ tôi nghỉ hưu năm ngoái.
+W|单位|dānwèi|n|đơn vị, cơ quan|你在哪个单位工作？|Bạn làm ở cơ quan nào?
+W|物理|wùlǐ|n|vật lý|他以前是物理老师。|Ông ấy trước đây là giáo viên vật lý.
+W|心脏|xīnzàng|n|tim|医生说他的心脏很好。|Bác sĩ nói tim ông ấy rất tốt.
+W|痛苦|tòngkǔ|adj|đau khổ|那段时间他很痛苦。|Khoảng thời gian đó ông ấy rất đau khổ.
+W|克服|kèfú|v|khắc phục, vượt qua|她克服了很多困难。|Bà đã vượt qua nhiều khó khăn.
+W|思考|sīkǎo|v|suy nghĩ|遇到问题要多思考。|Gặp vấn đề phải suy nghĩ nhiều.
+W|逻辑|luójí|n|logic|他说话很有逻辑。|Ông ấy nói chuyện rất logic.
+W|包含|bāohán|v|bao hàm|每个汉字都包含一个故事。|Mỗi chữ Hán đều chứa một câu chuyện.
+W|经典|jīngdiǎn|n/adj|kinh điển|这是一部经典电影。|Đây là một bộ phim kinh điển.
+W|库|kù|n|kho|他建了一个汉字数据库。|Ông ấy xây dựng một kho dữ liệu chữ Hán.
+W|输入|shūrù|v|nhập vào|用手机输入汉字。|Dùng điện thoại gõ chữ Hán.
+W|下载|xiàzài|v|tải xuống|我下载了一个学汉语的应用。|Tôi đã tải một ứng dụng học tiếng Trung.
+W|公开|gōngkāi|v/adj|công khai|他把资料公开在网上。|Ông ấy công khai tài liệu trên mạng.
+W|开放|kāifàng|v|mở cửa|博物馆周一不开放。|Bảo tàng thứ Hai không mở cửa.
+W|完善|wánshàn|v/adj|hoàn thiện|这个网站越来越完善。|Trang web này ngày càng hoàn thiện.
+W|尽快|jǐnkuài|adv|càng nhanh càng tốt|请尽快回复。|Xin trả lời sớm nhất có thể.
+W|抓紧|zhuā jǐn|v|tranh thủ|抓紧时间学习。|Tranh thủ thời gian học.
+W|日程|rìchéng|n|lịch trình|明天的日程安排好了。|Lịch trình ngày mai đã sắp xếp xong.
+W|元旦|Yuándàn|n|Tết Dương lịch|元旦我们放三天假。|Tết Dương lịch chúng tôi được nghỉ ba ngày.
+W|称呼|chēnghu|v/n|gọi; cách xưng hô|我该怎么称呼您？|Tôi nên xưng hô với bác thế nào?
+W|称赞|chēngzàn|v|khen ngợi|大家都称赞她汉语说得好。|Mọi người đều khen bà nói tiếng Trung giỏi.
+W|佩服|pèifú|v|khâm phục|我很佩服他的坚持。|Tôi rất khâm phục sự kiên trì của ông ấy.
+W|遗憾|yíhàn|adj/n|tiếc nuối|没去成，真遗憾。|Không đi được, thật đáng tiếc.
+G|最初…后来…|最初 = lúc đầu; 后来 = về sau.|最初我不喜欢，后来越来越喜欢。=Lúc đầu tôi không thích, về sau ngày càng thích.
+G|尽快|尽快 + V = làm sớm nhất có thể.|你病了，要尽快去医院。=Bạn ốm rồi, phải đi viện sớm nhất có thể.
+G|佩服|佩服 + người (+ 的 + phẩm chất) = khâm phục.|我佩服你的勇气。=Tôi khâm phục lòng dũng cảm của bạn.
+Q|“汉字叔叔”是谁？|一个研究汉字的美国人。|"Chú Chữ Hán" là ai?|Một người Mỹ nghiên cứu chữ Hán.
+Q|你最初为什么学汉语？|偶然看了一部中国电影。|Ban đầu sao bạn học tiếng Trung?|Tình cờ xem một bộ phim Trung Quốc.
+Q|你会用手机输入汉字吗？|会，用拼音输入。|Bạn biết gõ chữ Hán trên điện thoại không?|Biết, gõ bằng pinyin.
+D|A:你听说过“汉字叔叔”吗？/B:听说过，他退休后还在研究汉字。/A:他把资料都公开在网上了。/B:真让人佩服！|Ông ấy đưa tài liệu lên đâu?|Trên mạng|Trong sách|Trong bảo tàng
+
+L|22|阅读与思考|Đọc và suy ngẫm|Đọc sách, quan điểm
+W|观点|guāndiǎn|n|quan điểm|我同意你的观点。|Tôi đồng ý với quan điểm của bạn.
+W|观念|guānniàn|n|quan niệm|年轻人的观念变了。|Quan niệm của người trẻ đã thay đổi.
+W|客观|kèguān|adj|khách quan|看问题要客观。|Nhìn vấn đề phải khách quan.
+W|全面|quánmiàn|adj|toàn diện|你要全面了解情况。|Bạn phải hiểu tình hình một cách toàn diện.
+W|强调|qiángdiào|v|nhấn mạnh|老师强调了这个语法。|Thầy nhấn mạnh ngữ pháp này.
+W|主张|zhǔzhāng|v/n|chủ trương|我主张多读经典的书。|Tôi chủ trương đọc nhiều sách kinh điển.
+W|承认|chéngrèn|v|thừa nhận|他承认自己错了。|Anh ấy thừa nhận mình sai.
+W|理由|lǐyóu|n|lý do|你有什么理由？|Bạn có lý do gì?
+W|价值|jiàzhí|n|giá trị|这本书很有价值。|Cuốn sách này rất có giá trị.
+W|巨大|jùdà|adj|to lớn|读书对我影响巨大。|Đọc sách ảnh hưởng rất lớn đến tôi.
+W|转变|zhuǎnbiàn|v|chuyển biến|她的态度转变了。|Thái độ của bà ấy đã thay đổi.
+W|自从|zìcóng|prep|kể từ khi|自从退休，她每天看书。|Từ khi nghỉ hưu, ngày nào bà cũng đọc sách.
+W|一旦|yídàn|adv|một khi|一旦养成习惯，就很难改。|Một khi thành thói quen thì rất khó đổi.
+W|难免|nánmiǎn|adj|khó tránh|刚开始学，难免会说错。|Mới bắt đầu học, khó tránh nói sai.
+W|过分|guòfèn|adj|quá đáng|你这样说有点儿过分。|Bạn nói vậy hơi quá đáng.
+W|对待|duìdài|v|đối xử|她对待每个学生都一样。|Bà đối xử với mọi học sinh như nhau.
+W|平等|píngděng|adj|bình đẳng|男女平等。|Nam nữ bình đẳng.
+W|道德|dàodé|n|đạo đức|他是一个很有道德的人。|Ông ấy là người rất có đạo đức.
+W|自私|zìsī|adj|ích kỷ|不要太自私。|Đừng quá ích kỷ.
+W|单纯|dānchún|adj|đơn thuần, trong sáng|孩子的想法很单纯。|Suy nghĩ của trẻ con rất đơn thuần.
+W|疼爱|téng'ài|v|yêu thương|奶奶很疼爱孙子。|Bà rất thương cháu.
+W|属于|shǔyú|v|thuộc về|这本书属于图书馆。|Cuốn sách này thuộc thư viện.
+W|交换|jiāohuàn|v|trao đổi|我们交换一下看法吧。|Chúng ta trao đổi ý kiến nhé.
+W|完美|wánměi|adj|hoàn mỹ|世界上没有完美的人。|Trên đời không có người hoàn hảo.
+W|王子|wángzǐ|n|hoàng tử|小女孩喜欢王子和公主的故事。|Bé gái thích chuyện hoàng tử và công chúa.
+W|火柴|huǒchái|n|que diêm|《卖火柴的小女孩》是很有名的故事。|"Cô bé bán diêm" là câu chuyện rất nổi tiếng.
+W|灰|huī|adj/n|xám; tro|天是灰色的，要下雨了。|Trời xám xịt, sắp mưa rồi.
+W|作文|zuòwén|n|bài văn|孙女的作文写得很好。|Bài văn của cháu gái viết rất hay.
+G|一旦…就…|一旦 + điều kiện，就 + kết quả = một khi … thì ….|一旦决定了，就不要放弃。=Một khi đã quyết thì đừng bỏ cuộc.
+G|自从…以后|自从 + mốc thời gian (+ 以后/以来) = kể từ khi ….|自从学了汉语，我认识了很多朋友。=Từ khi học tiếng Trung, tôi quen nhiều bạn.
+G|难免|难免 + V = khó tránh khỏi ….|第一次做饭，难免做得不好。=Lần đầu nấu cơm, khó tránh nấu không ngon.
+Q|你主张孩子多读什么书？|多读经典的故事书。|Bạn chủ trương trẻ con đọc sách gì?|Đọc nhiều sách truyện kinh điển.
+Q|读书有什么价值？|让人学会思考，看问题更全面。|Đọc sách có giá trị gì?|Giúp người ta biết suy nghĩ, nhìn vấn đề toàn diện hơn.
+Q|你承认过自己错了吗？|承认过，错了就要承认。|Bạn từng thừa nhận mình sai chưa?|Rồi, sai thì phải nhận.
+D|A:这本书的观点我不同意。/B:没关系，我们可以交换看法。/A:我觉得作者看问题不够客观。/B:有道理，读书就要一边读一边思考。|Người B cho rằng đọc sách nên thế nào?|Vừa đọc vừa suy nghĩ|Đọc thật nhanh|Chỉ đọc sách mới
+
+L|23|放手|Buông tay|Nuôi dạy con, trưởng thành
+W|阶段|jiēduàn|n|giai đoạn|孩子在成长的每个阶段都需要关心。|Trẻ cần quan tâm ở mọi giai đoạn trưởng thành.
+W|面临|miànlín|v|đối mặt|她面临一个重要的选择。|Bà đang đứng trước một lựa chọn quan trọng.
+W|目标|mùbiāo|n|mục tiêu|我的目标是考过HSK五级。|Mục tiêu của tôi là thi đỗ HSK 5.
+W|基本|jīběn|adj/adv|cơ bản|我基本听懂了。|Tôi cơ bản đã nghe hiểu.
+W|建立|jiànlì|v|thiết lập|我们建立了很好的关系。|Chúng tôi đã xây dựng mối quan hệ tốt.
+W|沟通|gōutōng|v|giao tiếp, trao đổi|父母要多和孩子沟通。|Bố mẹ nên trao đổi nhiều với con.
+W|单独|dāndú|adv|một mình, riêng|让孩子单独去买东西。|Để con đi mua đồ một mình.
+W|陌生|mòshēng|adj|xa lạ|不要跟陌生人走。|Đừng đi theo người lạ.
+W|乖|guāi|adj|ngoan|这孩子真乖。|Đứa bé này ngoan thật.
+W|规矩|guīju|n|quy củ, phép tắc|吃饭有吃饭的规矩。|Ăn cơm có phép tắc của ăn cơm.
+W|纪律|jìlǜ|n|kỷ luật|学校的纪律很严格。|Kỷ luật ở trường rất nghiêm.
+W|遵守|zūnshǒu|v|tuân thủ|大家要遵守交通规则。|Mọi người phải tuân thủ luật giao thông.
+W|违反|wéifǎn|v|vi phạm|违反规定要罚款。|Vi phạm quy định sẽ bị phạt tiền.
+W|刻苦|kèkǔ|adj|chịu khó|她学习非常刻苦。|Bà học vô cùng chịu khó.
+W|录取|lùqǔ|v|trúng tuyển|他被名牌大学录取了。|Cậu ấy đỗ vào trường đại học danh tiếng.
+W|名牌|míngpái|n|hàng hiệu, danh tiếng|她不喜欢买名牌。|Bà ấy không thích mua hàng hiệu.
+W|讲座|jiǎngzuò|n|buổi tọa đàm|明天有一个健康讲座。|Mai có một buổi nói chuyện về sức khỏe.
+W|出席|chūxí|v|có mặt, dự|很多家长出席了毕业典礼。|Nhiều phụ huynh dự lễ tốt nghiệp.
+W|担任|dānrèn|v|đảm nhiệm|她担任班长。|Cô bé làm lớp trưởng.
+W|主席|zhǔxí|n|chủ tịch|他是学生会主席。|Cậu ấy là chủ tịch hội sinh viên.
+W|组织|zǔzhī|v/n|tổ chức|社区组织了一次旅游。|Khu phố tổ chức một chuyến du lịch.
+W|征求|zhēngqiú|v|trưng cầu, hỏi ý|做决定前征求一下父母的意见。|Trước khi quyết định hãy hỏi ý kiến bố mẹ.
+W|一致|yízhì|adj|nhất trí|大家意见一致。|Mọi người nhất trí.
+W|能干|nénggàn|adj|giỏi giang|她女儿很能干。|Con gái bà ấy rất giỏi giang.
+W|经商|jīng shāng|v|kinh doanh|他的父亲在外地经商。|Bố anh ấy buôn bán ở nơi khác.
+W|外交|wàijiāo|n|ngoại giao|她的梦想是当外交官。|Ước mơ của cô là làm nhà ngoại giao.
+W|某|mǒu|pr|nào đó|某一天你会明白的。|Một ngày nào đó bạn sẽ hiểu.
+W|系|xì|n|khoa (đại học)|她在中文系学习。|Cô ấy học ở khoa Trung văn.
+W|念|niàn|v|học; đọc|儿子在念大学。|Con trai đang học đại học.
+W|幸亏|xìngkuī|adv|may mà|幸亏你提醒我，不然我就忘了。|May mà bạn nhắc, không thì tôi quên rồi.
+W|忍不住|rěnbuzhù|v|không nhịn được|听到这个笑话，大家忍不住笑了。|Nghe chuyện cười này, mọi người không nhịn được cười.
+W|沉默|chénmò|v/adj|im lặng|他沉默了很久。|Ông ấy im lặng rất lâu.
+W|暗|àn|adj|tối|房间太暗了，开灯吧。|Phòng tối quá, bật đèn đi.
+W|亲爱|qīn'ài|adj|thân yêu|亲爱的妈妈，生日快乐！|Mẹ thân yêu, chúc mừng sinh nhật!
+W|沙滩|shātān|n|bãi cát|孩子们在沙滩上玩儿。|Bọn trẻ chơi trên bãi cát.
+W|酒吧|jiǔbā|n|quán bar|这条街上有很多酒吧。|Con phố này có nhiều quán bar.
+G|幸亏…不然…|幸亏 + việc may，不然 + kết quả xấu = may mà …, không thì ….|幸亏带了雨伞，不然就淋湿了。=May mà mang ô, không thì bị ướt.
+G|忍不住|忍不住 + V = không kìm được mà ….|看到女儿，她忍不住哭了。=Nhìn thấy con gái, bà không kìm được nước mắt.
+G|面临|面临 + 选择/问题/困难 = đứng trước ….|毕业后他面临找工作的压力。=Tốt nghiệp xong cậu ấy đối mặt áp lực tìm việc.
+Q|什么时候应该对孩子放手？|孩子长大了，要让他自己做决定。|Khi nào nên buông tay con?|Con lớn rồi thì để con tự quyết định.
+Q|你常和孩子沟通吗？|常常，每个星期打电话。|Bạn có hay trò chuyện với con không?|Thường xuyên, tuần nào cũng gọi điện.
+Q|你孩子念大学了吗？|念了，在中文系。|Con bạn học đại học chưa?|Học rồi, ở khoa Trung văn.
+D|A:女儿想一个人去外地工作，我有点儿担心。/B:她已经长大了，要学会放手。/A:你说得对，我应该相信她。/B:多和她沟通，支持她的选择。|Người B khuyên A điều gì?|Buông tay và tin con|Không cho con đi|Đi theo con
+
+L|24|支教行动|Hành trình đi dạy tình nguyện|Giáo dục, tình nguyện
+W|培训|péixùn|v|bồi dưỡng, đào tạo|老师们参加了一个月的培训。|Các giáo viên tham gia khóa đào tạo một tháng.
+W|指导|zhǐdǎo|v|chỉ đạo, hướng dẫn|谢谢您的指导。|Cảm ơn sự hướng dẫn của thầy.
+W|题目|tímù|n|đề bài|这个题目不太难。|Đề bài này không khó lắm.
+W|主题|zhǔtí|n|chủ đề|今天讨论的主题是教育。|Chủ đề thảo luận hôm nay là giáo dục.
+W|朗读|lǎngdú|v|đọc to|请大家朗读课文。|Mời mọi người đọc to bài khóa.
+W|发言|fā yán|v|phát biểu|她在会上发言了。|Bà ấy đã phát biểu trong cuộc họp.
+W|鼓掌|gǔ zhǎng|v|vỗ tay|大家热烈鼓掌。|Mọi người vỗ tay nhiệt liệt.
+W|热烈|rèliè|adj|nhiệt liệt|大家热烈欢迎新老师。|Mọi người nhiệt liệt chào đón cô giáo mới.
+W|及格|jí gé|v|đạt điểm qua|这次考试我及格了。|Lần thi này tôi qua rồi.
+W|进步|jìnbù|v/adj|tiến bộ|你的汉语进步很大。|Tiếng Trung của bạn tiến bộ nhiều.
+W|用功|yònggōng|adj|chăm chỉ|这些孩子学习很用功。|Những đứa trẻ này học rất chăm.
+W|收获|shōuhuò|n|thu hoạch, thành quả|这次旅行我收获很多。|Chuyến đi này tôi thu được nhiều điều.
+W|地理|dìlǐ|n|địa lý|她教地理课。|Cô ấy dạy môn địa lý.
+W|艰巨|jiānjù|adj|gian khổ, nặng nề|这是一项艰巨的任务。|Đây là một nhiệm vụ nặng nề.
+W|承担|chéngdān|v|gánh vác|她承担了全部家务。|Bà gánh vác toàn bộ việc nhà.
+W|义务|yìwù|n|nghĩa vụ|照顾父母是我们的义务。|Chăm sóc bố mẹ là nghĩa vụ của chúng ta.
+W|建设|jiànshè|v|xây dựng|大家一起建设家乡。|Mọi người cùng xây dựng quê hương.
+W|力量|lìliàng|n|sức mạnh|团结就是力量。|Đoàn kết là sức mạnh.
+W|行动|xíngdòng|n/v|hành động|快行动起来吧！|Mau hành động thôi!
+W|勇气|yǒngqì|n|dũng khí|学外语需要勇气。|Học ngoại ngữ cần can đảm.
+W|闯|chuǎng|v|xông pha|年轻人应该出去闯一闯。|Người trẻ nên ra ngoài xông pha.
+W|利用|lìyòng|v|tận dụng|利用空闲时间学汉语。|Tận dụng thời gian rảnh học tiếng Trung.
+W|空闲|kòngxián|n/adj|thời gian rảnh|空闲的时候我喜欢种花。|Lúc rảnh tôi thích trồng hoa.
+W|家务|jiāwù|n|việc nhà|我们一起做家务。|Chúng ta cùng làm việc nhà.
+W|操心|cāo xīn|v|lo lắng, bận tâm|妈妈总为我们操心。|Mẹ luôn lo lắng cho chúng tôi.
+W|体贴|tǐtiē|v/adj|chu đáo, quan tâm|她丈夫很体贴。|Chồng bà ấy rất chu đáo.
+W|温柔|wēnróu|adj|dịu dàng|她说话很温柔。|Bà ấy nói chuyện rất dịu dàng.
+W|交往|jiāowǎng|v|qua lại, giao lưu|她和邻居交往很多。|Bà qua lại nhiều với hàng xóm.
+W|采访|cǎifǎng|v|phỏng vấn|记者采访了支教老师。|Phóng viên phỏng vấn giáo viên tình nguyện.
+W|冠军|guànjūn|n|quán quân|她得了比赛的冠军。|Bà ấy giành giải nhất cuộc thi.
+W|蝴蝶|húdié|n|con bướm|花园里有很多蝴蝶。|Trong vườn có nhiều bướm.
+G|利用…V|利用 + thời gian/điều kiện + V = tận dụng … để ….|她利用周末学做中国菜。=Bà tận dụng cuối tuần học nấu món Trung.
+G|为…操心|为 + người/việc + 操心 = lo lắng cho ….|别为我操心，我很好。=Đừng lo cho con, con ổn mà.
+G|V + 一 + V|闯一闯 / 试一试 = thử làm một chút (động từ lặp).|你去试一试吧。=Bạn đi thử xem.
+Q|什么是支教？|到农村去教书，帮助那里的孩子。|Dạy tình nguyện là gì?|Về nông thôn dạy học, giúp đỡ trẻ ở đó.
+Q|支教有什么收获？|孩子们进步了，我也收获了很多。|Đi dạy tình nguyện thu được gì?|Bọn trẻ tiến bộ, tôi cũng thu hoạch nhiều.
+Q|空闲的时候你做什么？|利用空闲时间学汉语。|Lúc rảnh bạn làm gì?|Tận dụng thời gian rảnh học tiếng Trung.
+D|A:我女儿报名去山区支教了。/B:真有勇气！你不担心吗？/A:有点儿操心，但我支持她。/B:年轻人应该出去闯一闯。|Con gái người A đăng ký làm gì?|Đi dạy tình nguyện ở vùng núi|Đi du học|Làm phóng viên
+
+L|25|给自己加满水|Hãy đổ đầy nước cho chính mình|Thử thách, vượt khó
+W|风险|fēngxiǎn|n|rủi ro|做生意有风险。|Làm ăn có rủi ro.
+W|威胁|wēixié|v/n|đe dọa|大风威胁着小船的安全。|Gió lớn đe dọa an toàn của con thuyền.
+W|恶劣|èliè|adj|khắc nghiệt|天气很恶劣，别出门了。|Thời tiết khắc nghiệt, đừng ra ngoài.
+W|狂|kuáng|adj|dữ dội, điên cuồng|外面狂风大作。|Bên ngoài gió thổi dữ dội.
+W|可怕|kěpà|adj|đáng sợ|那天的雷声真可怕。|Tiếng sấm hôm đó thật đáng sợ.
+W|发抖|fādǒu|v|run rẩy|她冷得发抖。|Bà ấy lạnh đến run người.
+W|慌张|huāngzhāng|adj|hoảng hốt|遇到问题别慌张。|Gặp vấn đề đừng hoảng.
+W|谨慎|jǐnshèn|adj|thận trọng|开车要谨慎。|Lái xe phải thận trọng.
+W|严肃|yánsù|adj|nghiêm túc|爸爸的表情很严肃。|Nét mặt bố rất nghiêm.
+W|彻底|chèdǐ|adj|triệt để|房间打扫得很彻底。|Căn phòng được dọn rất sạch sẽ.
+W|承受|chéngshòu|v|chịu đựng|她承受了很大的压力。|Bà ấy chịu áp lực rất lớn.
+W|平衡|pínghéng|adj/n|cân bằng|工作和生活要平衡。|Công việc và cuộc sống phải cân bằng.
+W|重量|zhòngliàng|n|trọng lượng|这个箱子的重量是二十公斤。|Va-li này nặng hai mươi cân.
+W|吨|dūn|m|tấn|这辆车能装五吨。|Chiếc xe này chở được năm tấn.
+W|钢铁|gāngtiě|n|gang thép|这座桥是钢铁做的。|Cây cầu này làm bằng thép.
+W|滚|gǔn|v|lăn|球滚到桌子下面了。|Quả bóng lăn xuống gầm bàn.
+W|摔倒|shuāidǎo|v|ngã|路滑，小心摔倒。|Đường trơn, cẩn thận ngã.
+W|使劲儿|shǐ jìnr|v|dùng sức|大家一起使劲儿推！|Mọi người cùng dùng sức đẩy!
+W|胸|xiōng|n|ngực|他挺起胸走路。|Ông ấy ưỡn ngực bước đi.
+W|窄|zhǎi|adj|hẹp|这条路很窄。|Con đường này rất hẹp.
+W|朝|cháo|prep|hướng về|房子朝南，很暖和。|Nhà hướng nam, rất ấm.
+W|起|qǐ|m|vụ (sự việc)|今天发生了一起交通事故。|Hôm nay xảy ra một vụ tai nạn giao thông.
+W|丝毫|sīháo|adj|mảy may|他丝毫没有放弃的想法。|Ông ấy không mảy may có ý bỏ cuộc.
+W|简直|jiǎnzhí|adv|quả thực, đúng là|这里的风景简直像画一样。|Phong cảnh ở đây đúng là đẹp như tranh.
+W|相似|xiāngsì|adj|tương tự|这两个字很相似。|Hai chữ này rất giống nhau.
+W|风景|fēngjǐng|n|phong cảnh|山上的风景很美。|Phong cảnh trên núi rất đẹp.
+W|游览|yóulǎn|v|du ngoạn, tham quan|我们游览了长城。|Chúng tôi đã tham quan Vạn Lý Trường Thành.
+W|妇女|fùnǚ|n|phụ nữ|三月八日是妇女节。|Ngày 8 tháng 3 là ngày Phụ nữ.
+G|简直|简直 + (就是/像) … = quả thực là (phóng đại).|她做的菜简直比饭店的还好吃。=Món bà nấu quả thực còn ngon hơn nhà hàng.
+G|丝毫 + 不/没|丝毫不/没 + V = không hề mảy may.|他丝毫不害怕。=Ông ấy không hề sợ hãi.
+G|朝 + hướng|朝 + phương hướng/người = hướng về.|窗户朝东。=Cửa sổ hướng đông.
+Q|“给自己加满水”是什么意思？|压力越大，越要让自己更稳。|"Đổ đầy nước cho mình" nghĩa là gì?|Áp lực càng lớn, càng phải làm mình vững hơn.
+Q|遇到困难你会慌张吗？|以前会，现在冷静多了。|Gặp khó khăn bạn có hoảng không?|Trước thì có, giờ bình tĩnh hơn nhiều.
+Q|你游览过哪些地方？|游览过北京和西安。|Bạn đã tham quan những nơi nào?|Đã đi Bắc Kinh và Tây An.
+D|A:船长，风浪这么大，怎么办？/B:别慌张，给船加满水。/A:为什么要加水？/B:船重一点儿，就更稳了，不容易翻。|Thuyền trưởng bảo làm gì?|Đổ đầy nước vào thuyền|Quay về bờ|Bỏ bớt hàng
+
+L|26|你属于哪一种“忙”？|Bạn thuộc kiểu "bận" nào?|Thời gian, hiệu suất
+W|效率|xiàolǜ|n|hiệu suất|早上学习效率最高。|Buổi sáng học hiệu quả nhất.
+W|步骤|bùzhòu|n|bước, trình tự|按步骤做，很简单。|Làm theo từng bước thì rất đơn giản.
+W|耽误|dānwu|v|làm lỡ, làm chậm|别耽误了上课时间。|Đừng để lỡ giờ học.
+W|搞|gǎo|v|làm|你在搞什么？|Bạn đang làm gì vậy?
+W|疲劳|píláo|adj|mệt mỏi|工作太多，很疲劳。|Việc nhiều quá, rất mệt.
+W|寂寞|jìmò|adj|cô đơn|孩子不在家，她有点儿寂寞。|Con không ở nhà, bà ấy hơi cô đơn.
+W|总算|zǒngsuàn|adv|cuối cùng cũng|作业总算做完了。|Bài tập cuối cùng cũng làm xong.
+W|至于|zhìyú|prep|còn về|至于时间，我们再商量。|Còn về thời gian, chúng ta bàn sau.
+W|据说|jùshuō|v|nghe nói|据说明天有雪。|Nghe nói mai có tuyết.
+W|一律|yílǜ|adv|nhất loạt|商店里的东西一律八折。|Đồ trong cửa hàng đồng loạt giảm 20%.
+W|批|pī|m|đợt, lô|第一批学生已经到了。|Đợt học sinh đầu tiên đã đến.
+W|出色|chūsè|adj|xuất sắc|她的表演很出色。|Màn biểu diễn của bà ấy rất xuất sắc.
+W|个性|gèxìng|n|cá tính|每个孩子都有自己的个性。|Mỗi đứa trẻ đều có cá tính riêng.
+W|人物|rénwù|n|nhân vật|他是一个很有名的人物。|Ông ấy là nhân vật rất nổi tiếng.
+W|思想|sīxiǎng|n|tư tưởng|她的思想很开放。|Tư tưởng của bà rất cởi mở.
+W|文明|wénmíng|n/adj|văn minh|请文明用语。|Hãy dùng lời lẽ văn minh.
+W|提倡|tíchàng|v|đề xướng, khuyến khích|学校提倡多读书。|Trường khuyến khích đọc nhiều sách.
+W|冒险|màoxiǎn|v|mạo hiểm|这样做太冒险了。|Làm vậy mạo hiểm quá.
+W|投资|tóu zī|v/n|đầu tư|投资自己最重要。|Đầu tư cho bản thân là quan trọng nhất.
+W|纪录|jìlù|n|kỷ lục|他打破了世界纪录。|Anh ấy phá kỷ lục thế giới.
+G|至于|…，至于 B，… = còn về B thì ….|我会去，至于他去不去，我不知道。=Tôi sẽ đi, còn anh ấy đi hay không thì tôi không biết.
+G|总算|总算 = cuối cùng cũng (sau khi chờ/cố gắng).|下了一周雨，今天总算晴了。=Mưa cả tuần, hôm nay cuối cùng cũng nắng.
+G|据说|据说 + câu = nghe nói (thông tin không trực tiếp).|据说这家店的包子很好吃。=Nghe nói bánh bao tiệm này rất ngon.
+Q|你每天忙什么？|忙家务，也忙学汉语。|Mỗi ngày bạn bận gì?|Bận việc nhà, cũng bận học tiếng Trung.
+Q|怎么提高学习效率？|按步骤学，每天一点儿。|Làm sao nâng cao hiệu quả học?|Học theo từng bước, mỗi ngày một chút.
+Q|你觉得寂寞吗？|有时候，所以我常和朋友聊天。|Bạn có thấy cô đơn không?|Đôi khi, nên tôi hay trò chuyện với bạn bè.
+D|A:我每天都很忙，可是好像什么也没做完。/B:你可能是“瞎忙”。/A:那怎么办？/B:先做重要的事，至于小事，有空儿再做。|Người B khuyên làm gì trước?|Làm việc quan trọng trước|Làm việc nhỏ trước|Nghỉ ngơi trước
+
+L|27|下棋|Chơi cờ|Cờ tướng, bài học thất bại
+W|象棋|xiàngqí|n|cờ tướng|爷爷每天和朋友下象棋。|Ngày nào ông cũng chơi cờ tướng với bạn.
+W|教练|jiàoliàn|n|huấn luyện viên|他的教练很严格。|Huấn luyện viên của anh ấy rất nghiêm.
+W|观察|guānchá|v|quan sát|下棋要仔细观察。|Chơi cờ phải quan sát kỹ.
+W|把握|bǎwò|v/n|nắm bắt; sự chắc chắn|你有把握赢吗？|Bạn có chắc thắng không?
+W|发挥|fāhuī|v|phát huy|她今天发挥得很好。|Hôm nay bà ấy phát huy rất tốt.
+W|运气|yùnqi|n|vận may|这次赢了是运气好。|Lần này thắng là do may mắn.
+W|必然|bìrán|adj|tất nhiên, tất yếu|努力必然有收获。|Cố gắng ắt có thu hoạch.
+W|未必|wèibì|adv|chưa chắc|贵的东西未必好。|Đồ đắt chưa chắc đã tốt.
+W|因素|yīnsù|n|nhân tố|健康的因素有很多。|Có nhiều yếu tố ảnh hưởng sức khỏe.
+W|在于|zàiyú|v|nằm ở|成功的关键在于坚持。|Mấu chốt của thành công nằm ở sự kiên trì.
+W|次要|cìyào|adj|thứ yếu|输赢是次要的。|Thắng thua là thứ yếu.
+W|原则|yuánzé|n|nguyên tắc|他做事很有原则。|Ông ấy làm việc rất có nguyên tắc.
+W|后果|hòuguǒ|n|hậu quả|不听话的后果很严重。|Hậu quả của việc không nghe lời rất nghiêm trọng.
+W|损失|sǔnshī|n/v|tổn thất|这次的损失不大。|Tổn thất lần này không lớn.
+W|失去|shīqù|v|mất đi|不要失去信心。|Đừng mất niềm tin.
+W|教训|jiàoxùn|n|bài học|这次失败是个教训。|Lần thất bại này là một bài học.
+W|吸取|xīqǔ|v|rút ra|要从失败中吸取教训。|Phải rút ra bài học từ thất bại.
+W|灰心|huīxīn|adj|nản lòng|输了也别灰心。|Thua cũng đừng nản.
+W|责备|zébèi|v|trách móc|别责备自己了。|Đừng tự trách mình nữa.
+W|否认|fǒurèn|v|phủ nhận|他否认自己说过这句话。|Ông ấy phủ nhận đã nói câu này.
+W|答应|dāying|v|đồng ý, nhận lời|妈妈答应陪我去。|Mẹ đồng ý đi cùng tôi.
+W|事先|shìxiān|n|trước (khi việc xảy ra)|事先告诉我一声。|Báo trước cho tôi một tiếng.
+W|期间|qījiān|n|trong thời gian|春节期间，商店也开门。|Trong dịp Tết, cửa hàng vẫn mở.
+W|舍不得|shěbude|v|không nỡ|她舍不得扔掉旧衣服。|Bà không nỡ vứt quần áo cũ.
+W|珍惜|zhēnxī|v|trân trọng|要珍惜和家人在一起的时间。|Phải trân trọng thời gian bên gia đình.
+W|睁|zhēng|v|mở (mắt)|她睁开眼睛，天已经亮了。|Bà mở mắt ra, trời đã sáng.
+G|未必|未必 = chưa chắc (phủ định nhẹ nhàng).|他说的未必是真的。=Điều anh ta nói chưa chắc là thật.
+G|…在于…|A 的关键/问题 + 在于 + B = A nằm ở B.|学好汉语的关键在于多说。=Mấu chốt học giỏi tiếng Trung là nói nhiều.
+G|舍不得|舍不得 + V/N = không nỡ ….|她舍不得离开家乡。=Bà không nỡ rời quê.
+Q|你会下象棋吗？|会，常和老伴下。|Bạn biết chơi cờ tướng không?|Biết, hay chơi với ông nhà.
+Q|输了棋你会灰心吗？|不会，输赢是次要的。|Thua cờ bạn có nản không?|Không, thắng thua là thứ yếu.
+Q|下棋的关键在于什么？|在于仔细观察，不着急。|Mấu chốt chơi cờ nằm ở đâu?|Nằm ở quan sát kỹ, không vội vàng.
+D|A:爷爷，我又输了。/B:别灰心，你知道为什么输吗？/A:我太着急了，没仔细观察。/B:对，吸取教训，下次就会进步。|Vì sao người cháu thua?|Quá vội, không quan sát kỹ|Không biết luật|Ông chơi gian
+
+L|28|最受欢迎的毕业生|Sinh viên tốt nghiệp được săn đón nhất|Việc làm, tuyển dụng
+W|本科|běnkē|n|đại học (hệ chính quy)|她本科学的是中文。|Hệ đại học cô ấy học tiếng Trung.
+W|初中|chūzhōng|n|trung học cơ sở|孙子今年上初中了。|Cháu năm nay lên cấp hai rồi.
+W|届|jiè|m|khóa, kỳ|她是今年这届的毕业生。|Cô ấy là sinh viên tốt nghiệp khóa năm nay.
+W|简历|jiǎnlì|n|sơ yếu lý lịch|找工作要先写简历。|Tìm việc phải viết sơ yếu lý lịch trước.
+W|行业|hángyè|n|ngành nghề|你在哪个行业工作？|Bạn làm trong ngành nào?
+W|部门|bùmén|n|bộ phận|她在销售部门工作。|Cô ấy làm ở bộ phận kinh doanh.
+W|老板|lǎobǎn|n|ông chủ|老板对他很满意。|Ông chủ rất hài lòng với anh ấy.
+W|成立|chénglì|v|thành lập|这家公司成立十年了。|Công ty này thành lập được mười năm.
+W|优势|yōushì|n|ưu thế|会说汉语是你的优势。|Biết nói tiếng Trung là ưu thế của bạn.
+W|前途|qiántú|n|tiền đồ|这个行业很有前途。|Ngành này rất có tương lai.
+W|光明|guāngmíng|adj|tươi sáng|未来是光明的。|Tương lai tươi sáng.
+W|乐观|lèguān|adj|lạc quan|她是个很乐观的人。|Bà ấy là người rất lạc quan.
+W|面对|miànduì|v|đối mặt|要勇敢面对困难。|Phải dũng cảm đối mặt khó khăn.
+W|具体|jùtǐ|adj|cụ thể|请说得具体一点儿。|Xin nói cụ thể hơn một chút.
+W|范围|fànwéi|n|phạm vi|考试的范围是前十课。|Phạm vi thi là mười bài đầu.
+W|参考|cānkǎo|v|tham khảo|你可以参考这本书。|Bạn có thể tham khảo cuốn sách này.
+W|提问|tíwèn|v|đặt câu hỏi|有问题可以提问。|Có thắc mắc có thể đặt câu hỏi.
+W|实话|shíhuà|n|lời thật|说实话，我有点儿紧张。|Nói thật, tôi hơi hồi hộp.
+W|假设|jiǎshè|v|giả sử|假设你是老板，你会怎么做？|Giả sử bạn là ông chủ, bạn sẽ làm gì?
+W|显然|xiǎnrán|adj|rõ ràng|他显然很喜欢这份工作。|Rõ ràng anh ấy rất thích công việc này.
+W|体验|tǐyàn|v/n|trải nghiệm|我想体验一下中国的生活。|Tôi muốn trải nghiệm cuộc sống ở Trung Quốc.
+W|成长|chéngzhǎng|v|trưởng thành|孩子在快乐中成长。|Trẻ lớn lên trong niềm vui.
+W|从此|cóngcǐ|adv|từ đó|从此他再也没迟到过。|Từ đó anh ấy không đến muộn nữa.
+W|陆续|lùxù|adv|lần lượt|客人陆续到了。|Khách lần lượt đến.
+W|到达|dàodá|v|đến nơi|火车下午三点到达。|Tàu đến lúc ba giờ chiều.
+W|堆|duī|m/v|đống; chất đống|桌上堆着一堆书。|Trên bàn chất một đống sách.
+W|制作|zhìzuò|v|chế tác, làm|她自己制作了一个蛋糕。|Bà tự làm một chiếc bánh.
+W|休闲|xiūxián|v|nghỉ ngơi, giải trí|周末是休闲的时间。|Cuối tuần là thời gian thư giãn.
+G|显然|显然 + câu = rõ ràng là (kết luận hiển nhiên).|她笑了，显然很满意。=Bà cười, rõ ràng rất hài lòng.
+G|从此|Sự việc，从此 + thay đổi lâu dài = từ đó trở đi.|她去了一次北京，从此爱上了中国。=Bà đi Bắc Kinh một lần, từ đó yêu Trung Quốc.
+G|说实话|说实话，… = nói thật thì ….|说实话，我不太喜欢这个菜。=Nói thật, tôi không thích món này lắm.
+Q|什么样的毕业生最受欢迎？|乐观、能吃苦、愿意学习的。|Sinh viên tốt nghiệp kiểu nào được săn đón nhất?|Lạc quan, chịu khó, ham học.
+Q|找工作要准备什么？|先写一份简历。|Tìm việc cần chuẩn bị gì?|Trước hết viết một bản sơ yếu lý lịch.
+Q|你觉得会汉语有优势吗？|当然，很多行业需要会汉语的人。|Bạn thấy biết tiếng Trung có lợi thế không?|Tất nhiên, nhiều ngành cần người biết tiếng Trung.
+D|A:老板，您为什么选了那个毕业生？/B:他很乐观，面对问题不慌张。/A:可是他的成绩不是最好的。/B:成绩是次要的，态度最重要。|Ông chủ coi trọng điều gì nhất?|Thái độ|Thành tích|Ngoại hình
+
+L|29|培养对手|Nuôi dưỡng đối thủ|Cạnh tranh, kinh doanh
+W|对手|duìshǒu|n|đối thủ|他是我最好的对手。|Anh ấy là đối thủ tốt nhất của tôi.
+W|培养|péiyǎng|v|bồi dưỡng|父母培养了孩子的好习惯。|Bố mẹ đã rèn cho con thói quen tốt.
+W|促进|cùjìn|v|thúc đẩy|竞争可以促进进步。|Cạnh tranh có thể thúc đẩy tiến bộ.
+W|促使|cùshǐ|v|thúc đẩy, khiến|压力促使他更努力。|Áp lực khiến anh ấy càng cố gắng.
+W|商业|shāngyè|n|thương mại|这里是商业中心。|Đây là trung tâm thương mại.
+W|利润|lìrùn|n|lợi nhuận|今年的利润增加了。|Lợi nhuận năm nay tăng.
+W|利益|lìyì|n|lợi ích|要考虑大家的利益。|Phải tính đến lợi ích của mọi người.
+W|资金|zījīn|n|vốn|开店需要很多资金。|Mở cửa hàng cần nhiều vốn.
+W|领域|lǐngyù|n|lĩnh vực|她在教育领域工作了很多年。|Bà làm trong lĩnh vực giáo dục nhiều năm.
+W|媒体|méitǐ|n|truyền thông|媒体报道了这件事。|Truyền thông đưa tin việc này.
+W|营业|yíngyè|v|kinh doanh, mở cửa|超市二十四小时营业。|Siêu thị mở cửa 24 giờ.
+W|日用品|rìyòngpǐn|n|đồ dùng hằng ngày|我去超市买日用品。|Tôi đi siêu thị mua đồ dùng hằng ngày.
+W|文具|wénjù|n|văn phòng phẩm|给孙子买点儿文具。|Mua ít đồ dùng học tập cho cháu.
+W|电池|diànchí|n|pin|手机电池没电了。|Pin điện thoại hết rồi.
+W|公寓|gōngyù|n|căn hộ|他们住在一套小公寓里。|Họ sống trong một căn hộ nhỏ.
+W|合理|hélǐ|adj|hợp lý|价格很合理。|Giá cả rất hợp lý.
+W|不如|bùrú|v|không bằng|坐车不如走路快。|Đi xe không nhanh bằng đi bộ.
+W|不见得|bújiànde|adv|chưa chắc|贵的不见得好。|Đắt chưa chắc đã tốt.
+W|干脆|gāncuì|adv|dứt khoát, chẳng thà|太远了，干脆打车吧。|Xa quá, dứt khoát đi taxi đi.
+W|万一|wànyī|conj|lỡ như|带上伞，万一下雨呢？|Mang theo ô, lỡ mưa thì sao?
+W|倒霉|dǎo méi|adj|xui xẻo|今天真倒霉，钱包丢了。|Hôm nay xui thật, mất ví rồi.
+W|挤|jǐ|adj/v|chen chúc; chen|地铁上人很挤。|Trên tàu điện ngầm rất đông.
+W|妨碍|fáng'ài|v|cản trở|别妨碍别人休息。|Đừng làm phiền người khác nghỉ ngơi.
+W|对象|duìxiàng|n|đối tượng; người yêu|她儿子有对象了吗？|Con trai bà ấy có bạn gái chưa?
+W|热心|rèxīn|adj|nhiệt tình|邻居王阿姨很热心。|Cô Vương hàng xóm rất nhiệt tình.
+W|傻|shǎ|adj|ngốc|别说傻话。|Đừng nói ngốc nghếch.
+W|生长|shēngzhǎng|v|sinh trưởng|这种花生长得很快。|Loài hoa này lớn rất nhanh.
+G|A 不如 B (+Adj)|A 不如 B = A không bằng B.|我的汉语不如她好。=Tiếng Trung của tôi không giỏi bằng bà ấy.
+G|万一|万一 = lỡ như (khả năng nhỏ nhưng xấu).|万一迷路了，就给我打电话。=Lỡ lạc đường thì gọi cho tôi.
+G|干脆|干脆 + V = dứt khoát làm luôn (thay vì lằng nhằng).|你这么喜欢，干脆买了吧。=Bạn thích vậy thì mua luôn đi.
+Q|为什么要培养对手？|有对手，自己才会进步。|Vì sao phải nuôi dưỡng đối thủ?|Có đối thủ mình mới tiến bộ.
+Q|附近有超市吗？|有，二十四小时营业。|Gần đây có siêu thị không?|Có, mở cửa 24 giờ.
+Q|你今天怎么了？|真倒霉，手机电池没电了。|Hôm nay bạn sao thế?|Xui thật, điện thoại hết pin.
+D|A:对面又开了一家超市，我们的生意会不会不好？/B:不见得，有对手才有进步。/A:那我们怎么办？/B:把服务做得更好，价格更合理。|Người B nghĩ có đối thủ thì sao?|Mới có tiến bộ|Chắc chắn thua lỗ|Nên đóng cửa
+
+L|30|竞争让市场更高效|Cạnh tranh làm thị trường hiệu quả hơn|Kinh tế, thị trường
+W|商品|shāngpǐn|n|hàng hóa|超市里的商品很多。|Hàng hóa trong siêu thị rất nhiều.
+W|本质|běnzhì|n|bản chất|问题的本质是什么？|Bản chất của vấn đề là gì?
+W|概念|gàiniàn|n|khái niệm|这个概念不太好懂。|Khái niệm này không dễ hiểu lắm.
+W|核心|héxīn|n|cốt lõi|质量是核心。|Chất lượng là cốt lõi.
+W|构成|gòuchéng|v|cấu thành|这些因素构成了问题。|Những yếu tố này cấu thành vấn đề.
+W|比例|bǐlì|n|tỷ lệ|老人的比例越来越高。|Tỷ lệ người già ngày càng cao.
+W|不断|búduàn|adv|không ngừng|她不断进步。|Bà ấy không ngừng tiến bộ.
+W|改善|gǎishàn|v|cải thiện|生活条件改善了。|Điều kiện sống đã được cải thiện.
+W|落后|luòhòu|adj/v|lạc hậu; tụt lại|别怕落后，慢慢来。|Đừng sợ tụt lại, cứ từ từ.
+W|接近|jiējìn|v|gần, tiếp cận|温度接近四十度。|Nhiệt độ gần bốn mươi độ.
+W|有利|yǒulì|adj|có lợi|多运动对身体有利。|Vận động nhiều có lợi cho cơ thể.
+W|实用|shíyòng|adj|thiết thực|这本书很实用。|Cuốn sách này rất thiết thực.
+W|巧妙|qiǎomiào|adj|khéo léo|这个办法很巧妙。|Cách này rất khéo.
+W|设备|shèbèi|n|thiết bị|医院的设备很先进。|Thiết bị bệnh viện rất hiện đại.
+W|运输|yùnshū|v|vận chuyển|水果靠飞机运输。|Trái cây được vận chuyển bằng máy bay.
+W|员工|yuángōng|n|nhân viên|公司有一百名员工。|Công ty có một trăm nhân viên.
+W|延长|yáncháng|v|kéo dài|商店延长了营业时间。|Cửa hàng kéo dài giờ mở cửa.
+W|的确|díquè|adv|quả thật|这里的东西的确便宜。|Đồ ở đây quả thật rẻ.
+W|刺激|cìjī|v/adj|kích thích; kích thích, gay cấn|这部电影很刺激。|Bộ phim này rất gay cấn.
+W|逃避|táobì|v|trốn tránh|遇到问题不能逃避。|Gặp vấn đề không được trốn tránh.
+W|决赛|juésài|n|trận chung kết|今晚有足球决赛。|Tối nay có trận chung kết bóng đá.
+W|和平|hépíng|n|hòa bình|大家都希望世界和平。|Ai cũng mong thế giới hòa bình.
+W|岸|àn|n|bờ|河岸上有很多人在钓鱼。|Trên bờ sông nhiều người câu cá.
+W|感想|gǎnxiǎng|n|cảm tưởng|看完电影，你有什么感想？|Xem xong phim, bạn có cảm tưởng gì?
+G|不断|不断 + V = không ngừng ….|科技不断发展。=Khoa học công nghệ không ngừng phát triển.
+G|对…有利|A 对 B 有利 = A có lợi cho B.|早睡早起对身体有利。=Ngủ sớm dậy sớm có lợi cho sức khỏe.
+G|的确|的确 = quả thật (xác nhận).|你说得的确有道理。=Bạn nói quả thật có lý.
+Q|竞争对顾客有什么好处？|商品更多，价格更合理。|Cạnh tranh có lợi gì cho khách hàng?|Hàng nhiều hơn, giá hợp lý hơn.
+Q|你家的生活条件改善了吗？|改善了很多，比以前好多了。|Điều kiện sống nhà bạn cải thiện chưa?|Cải thiện nhiều, tốt hơn trước nhiều.
+Q|你看了昨天的决赛吗？|看了，非常刺激。|Bạn xem trận chung kết hôm qua chưa?|Xem rồi, rất gay cấn.
+D|A:这条街上有五家水果店。/B:那竞争一定很激烈。/A:是啊，所以水果又新鲜又便宜。/B:的确，竞争让顾客得到好处。|Có mấy cửa hàng trái cây trên phố?|Năm|Ba|Một
+
+L|31|登门槛效应|Hiệu ứng "bước qua ngưỡng cửa"|Tâm lý, thuyết phục
+W|劝|quàn|v|khuyên|医生劝他少喝酒。|Bác sĩ khuyên ông ấy uống ít rượu.
+W|赞成|zànchéng|v|tán thành|我赞成你的意见。|Tôi tán thành ý kiến của bạn.
+W|犹豫|yóuyù|adj|do dự|她犹豫了一下，还是答应了。|Bà do dự một chút rồi vẫn đồng ý.
+W|轻易|qīngyì|adv|dễ dàng, tùy tiện|不要轻易相信陌生人。|Đừng dễ dàng tin người lạ.
+W|迫切|pòqiè|adj|cấp bách, tha thiết|她迫切地想见到女儿。|Bà nóng lòng muốn gặp con gái.
+W|无所谓|wúsuǒwèi|v|không sao cả, sao cũng được|吃什么都无所谓。|Ăn gì cũng được.
+W|谦虚|qiānxū|adj|khiêm tốn|她很谦虚，从不骄傲。|Bà rất khiêm tốn, chưa bao giờ kiêu ngạo.
+W|了不起|liǎobuqǐ|adj|giỏi lắm, phi thường|六十岁学汉语，真了不起！|Sáu mươi tuổi học tiếng Trung, thật phi thường!
+W|看不起|kànbuqǐ|v|coi thường|不要看不起别人。|Đừng coi thường người khác.
+W|冷淡|lěngdàn|adj|lạnh nhạt|他对我有点儿冷淡。|Anh ấy hơi lạnh nhạt với tôi.
+W|狡猾|jiǎohuá|adj|xảo quyệt|故事里的狐狸很狡猾。|Con cáo trong truyện rất xảo quyệt.
+W|模糊|móhu|adj|mơ hồ, mờ|照片有点儿模糊。|Bức ảnh hơi mờ.
+W|处理|chǔlǐ|v|xử lý|这件事我来处理。|Việc này để tôi xử lý.
+W|实践|shíjiàn|v/n|thực hành|学了要去实践。|Học rồi phải thực hành.
+W|缩短|suōduǎn|v|rút ngắn|新路缩短了回家的时间。|Đường mới rút ngắn thời gian về nhà.
+W|报告|bàogào|n/v|báo cáo|他在写工作报告。|Anh ấy đang viết báo cáo công việc.
+W|报社|bàoshè|n|tòa soạn báo|她在报社工作。|Cô ấy làm ở tòa soạn báo.
+W|编辑|biānjí|n/v|biên tập|她是一名编辑。|Cô ấy là biên tập viên.
+W|标志|biāozhì|n|biểu tượng, dấu hiệu|这是公司的标志。|Đây là logo của công ty.
+W|出示|chūshì|v|xuất trình|请出示您的车票。|Xin xuất trình vé xe.
+W|圆|yuán|adj|tròn|中秋的月亮又大又圆。|Trăng Trung thu vừa to vừa tròn.
+W|恋爱|liàn'ài|v/n|yêu đương|他们恋爱三年后结婚了。|Họ yêu nhau ba năm rồi cưới.
+W|嗯|ǹg|int|ừ, ừm|嗯，我知道了。|Ừ, tôi biết rồi.
+G|轻易 + 不 + V|轻易不 + V = không dễ gì làm ….|她轻易不生气。=Bà ấy không dễ gì nổi giận.
+G|…都无所谓|Từ nghi vấn + 都无所谓 = … sao cũng được.|去哪儿都无所谓，我听你的。=Đi đâu cũng được, tôi nghe bạn.
+G|劝 + người + V|劝 + người + (别/多) + V = khuyên ai làm gì.|朋友劝我多休息。=Bạn khuyên tôi nghỉ ngơi nhiều.
+Q|什么是“登门槛效应”？|先提小要求，别人答应了，再提大要求就容易了。|"Hiệu ứng bước qua ngưỡng cửa" là gì?|Đưa yêu cầu nhỏ trước, người ta đồng ý rồi thì yêu cầu lớn sẽ dễ hơn.
+Q|你会轻易答应别人吗？|不会，我会先想一想。|Bạn có dễ nhận lời người khác không?|Không, tôi sẽ suy nghĩ trước.
+Q|中午吃什么？|吃什么都无所谓，你决定吧。|Trưa ăn gì?|Ăn gì cũng được, bạn quyết đi.
+D|A:我想劝爸爸每天锻炼，可他不愿意。/B:你先请他每天陪你散步十分钟。/A:然后呢？/B:等他习惯了，再慢慢增加时间。这就是“登门槛效应”。|Người B gợi ý bắt đầu bằng gì?|Đi dạo 10 phút mỗi ngày|Chạy bộ một tiếng|Đến phòng gym
+
+L|32|身边的环保|Bảo vệ môi trường quanh ta|Môi trường, năng lượng
+W|资源|zīyuán|n|tài nguyên|水是宝贵的资源。|Nước là tài nguyên quý.
+W|能源|néngyuán|n|năng lượng|我们要节约能源。|Chúng ta phải tiết kiệm năng lượng.
+W|煤炭|méitàn|n|than đá|以前冬天烧煤炭取暖。|Ngày trước mùa đông đốt than sưởi ấm.
+W|燃烧|ránshāo|v|đốt cháy|燃烧垃圾会污染空气。|Đốt rác gây ô nhiễm không khí.
+W|破坏|pòhuài|v|phá hoại|不要破坏环境。|Đừng phá hoại môi trường.
+W|消失|xiāoshī|v|biến mất|很多动物正在消失。|Nhiều loài động vật đang biến mất.
+W|沙漠|shāmò|n|sa mạc|沙漠里很少下雨。|Trong sa mạc rất ít mưa.
+W|砍|kǎn|v|chặt|不要乱砍树。|Đừng chặt cây bừa bãi.
+W|废|fèi|adj|phế thải|废报纸可以回收。|Báo cũ có thể tái chế.
+W|工厂|gōngchǎng|n|nhà máy|这家工厂生产衣服。|Nhà máy này sản xuất quần áo.
+W|工业|gōngyè|n|công nghiệp|这个城市的工业很发达。|Công nghiệp thành phố này rất phát triển.
+W|农业|nóngyè|n|nông nghiệp|越南是农业大国。|Việt Nam là nước nông nghiệp lớn.
+W|生产|shēngchǎn|v|sản xuất|这里生产大米。|Nơi đây sản xuất gạo.
+W|设施|shèshī|n|cơ sở vật chất|小区的设施很完善。|Cơ sở vật chất khu dân cư rất đầy đủ.
+W|大型|dàxíng|adj|cỡ lớn|这是一家大型超市。|Đây là một siêu thị lớn.
+W|数据|shùjù|n|số liệu|数据表明空气越来越好了。|Số liệu cho thấy không khí ngày càng tốt.
+W|公布|gōngbù|v|công bố|考试成绩公布了。|Điểm thi đã được công bố.
+W|逐步|zhúbù|adv|từng bước|情况逐步改善。|Tình hình từng bước được cải thiện.
+W|尽量|jǐnliàng|adv|cố hết mức|尽量少用塑料袋。|Cố gắng dùng ít túi ni-lông nhất có thể.
+W|自觉|zìjué|adj|tự giác|大家都自觉排队。|Mọi người đều tự giác xếp hàng.
+W|掌握|zhǎngwò|v|nắm vững|她掌握了很多汉字。|Bà đã nắm vững nhiều chữ Hán.
+W|贡献|gòngxiàn|n/v|cống hiến|每个人都可以为环保做贡献。|Ai cũng có thể góp phần bảo vệ môi trường.
+W|密切|mìqiè|adj|mật thiết|环境和健康关系密切。|Môi trường và sức khỏe liên quan mật thiết.
+W|命运|mìngyùn|n|vận mệnh|地球的命运在我们手里。|Vận mệnh trái đất nằm trong tay chúng ta.
+W|幸运|xìngyùn|adj|may mắn|我很幸运，遇到了好老师。|Tôi rất may mắn gặp được thầy giỏi.
+W|鼓舞|gǔwǔ|v|cổ vũ|这个消息鼓舞了大家。|Tin này cổ vũ mọi người.
+W|消极|xiāojí|adj|tiêu cực|不要有消极的想法。|Đừng có suy nghĩ tiêu cực.
+W|不安|bù'ān|adj|bất an|听到消息，她很不安。|Nghe tin, bà rất bất an.
+W|敏感|mǐngǎn|adj|nhạy cảm|她的皮肤很敏感。|Da bà ấy rất nhạy cảm.
+W|夸张|kuāzhāng|adj|khoa trương|你说得太夸张了吧！|Bạn nói quá rồi!
+W|幻想|huànxiǎng|n/v|ảo tưởng, mơ mộng|小时候我幻想自己会飞。|Hồi nhỏ tôi mơ mình biết bay.
+W|真实|zhēnshí|adj|chân thật|这是一个真实的故事。|Đây là một câu chuyện có thật.
+W|私人|sīrén|n|cá nhân, riêng tư|这是我的私人物品。|Đây là đồ dùng cá nhân của tôi.
+W|地震|dìzhèn|n|động đất|那里发生了地震。|Ở đó đã xảy ra động đất.
+W|尊敬|zūnjìng|v/adj|tôn kính|我们尊敬的老师|thầy cô kính yêu của chúng tôi
+G|尽量|尽量 + V = cố gắng hết mức (có thể).|你尽量早点儿回来。=Bạn cố về sớm nhất có thể.
+G|为…做贡献|为 + đối tượng + 做贡献 = đóng góp cho ….|她为社区做了很多贡献。=Bà đã đóng góp nhiều cho khu phố.
+G|与…关系密切|A 与/和 B 关系密切 = A và B liên quan mật thiết.|饮食与健康关系密切。=Ăn uống và sức khỏe liên quan mật thiết.
+Q|你在生活中怎么环保？|少用塑料袋，随手关灯。|Trong cuộc sống bạn bảo vệ môi trường thế nào?|Ít dùng túi ni-lông, tiện tay tắt đèn.
+Q|为什么要节约能源？|能源是有限的资源。|Vì sao phải tiết kiệm năng lượng?|Năng lượng là tài nguyên có hạn.
+Q|废报纸怎么处理？|可以回收，再做成新纸。|Báo cũ xử lý thế nào?|Có thể tái chế thành giấy mới.
+D|A:你为什么把这些瓶子留下来？/B:废瓶子可以回收，也能用来种花。/A:真是个好主意！/B:环保就在我们身边，每个人都能做贡献。|Người B dùng chai cũ để làm gì?|Trồng hoa|Đựng nước|Vứt đi
+
+L|33|以堵治堵——缓解交通有妙招|Lấy tắc trị tắc — mẹo giảm ùn tắc giao thông|Giao thông, đô thị
+W|缓解|huǎnjiě|v|giảm bớt|这条新路缓解了交通压力。|Con đường mới giảm bớt áp lực giao thông.
+W|拥挤|yōngjǐ|adj|đông đúc|上下班时间公交车很拥挤。|Giờ đi làm xe buýt rất đông.
+W|行人|xíngrén|n|người đi bộ|开车要让行人。|Lái xe phải nhường người đi bộ.
+W|汽油|qìyóu|n|xăng|汽油又涨价了。|Xăng lại tăng giá.
+W|政府|zhèngfǔ|n|chính phủ|政府修了很多新路。|Chính phủ làm nhiều đường mới.
+W|改革|gǎigé|v/n|cải cách|交通改革效果很好。|Cải cách giao thông rất hiệu quả.
+W|批准|pīzhǔn|v|phê chuẩn|这个计划被批准了。|Kế hoạch này đã được phê duyệt.
+W|取消|qǔxiāo|v|hủy bỏ|下雨了，活动取消了。|Mưa rồi, hoạt động bị hủy.
+W|照常|zhàocháng|adv|như thường lệ|春节期间，医院照常上班。|Dịp Tết bệnh viện vẫn làm việc bình thường.
+W|扩大|kuòdà|v|mở rộng|城市越来越大，面积不断扩大。|Thành phố ngày càng lớn, diện tích không ngừng mở rộng.
+W|面积|miànjī|n|diện tích|房子面积是一百平方米。|Diện tích nhà là một trăm mét vuông.
+W|宽|kuān|adj|rộng|这条马路很宽。|Con đường này rất rộng.
+W|广场|guǎngchǎng|n|quảng trường|晚上很多人在广场跳舞。|Buổi tối nhiều người nhảy múa ở quảng trường.
+W|大厦|dàshà|n|tòa nhà lớn|公司在那座大厦里。|Công ty ở trong tòa nhà đó.
+W|繁荣|fánróng|adj|phồn vinh|这个城市很繁荣。|Thành phố này rất phồn vinh.
+W|商务|shāngwù|n|thương vụ|他去北京商务旅行。|Anh ấy đi Bắc Kinh công tác.
+W|健身|jiànshēn|v|tập thể hình|她每天去健身。|Ngày nào bà cũng đi tập thể dục.
+W|受伤|shòu shāng|v|bị thương|他打球时受伤了。|Anh ấy bị thương khi chơi bóng.
+W|保险|bǎoxiǎn|n/adj|bảo hiểm; an toàn|买了保险，放心多了。|Mua bảo hiểm rồi, yên tâm hơn nhiều.
+W|赔偿|péicháng|v|bồi thường|保险公司赔偿了损失。|Công ty bảo hiểm đã bồi thường thiệt hại.
+W|咨询|zīxún|v|tư vấn, hỏi ý|有问题可以打电话咨询。|Có vấn đề có thể gọi điện hỏi.
+W|自愿|zìyuàn|v|tự nguyện|大家都是自愿来帮忙的。|Mọi người đều tự nguyện đến giúp.
+W|期待|qīdài|v|mong đợi|我很期待这次旅行。|Tôi rất mong chờ chuyến đi này.
+W|明确|míngquè|adj|rõ ràng|目标要明确。|Mục tiêu phải rõ ràng.
+W|体现|tǐxiàn|v|thể hiện|这件事体现了她的善良。|Việc này thể hiện lòng tốt của bà.
+W|归纳|guīnà|v|quy nạp, tổng kết|请归纳一下这篇文章的意思。|Xin tóm tắt ý chính bài này.
+W|主观|zhǔguān|adj|chủ quan|这只是我主观的想法。|Đây chỉ là suy nghĩ chủ quan của tôi.
+W|虚心|xūxīn|adj|khiêm tốn, cầu thị|她虚心向别人学习。|Bà khiêm tốn học hỏi người khác.
+W|展开|zhǎnkāi|v|triển khai; mở ra|讨论展开了。|Cuộc thảo luận đã bắt đầu.
+W|与其|yǔqí|conj|thay vì|与其坐车，不如走路。|Thay vì đi xe, chẳng thà đi bộ.
+W|难怪|nánguài|adv|thảo nào|下雨了，难怪这么凉快。|Mưa rồi, thảo nào mát thế.
+W|中旬|zhōngxún|n|trung tuần|我下个月中旬回国。|Trung tuần tháng sau tôi về nước.
+G|与其…不如…|与其 A，不如 B = thay vì A, chẳng thà B.|与其在家看电视，不如出去走走。=Thay vì ở nhà xem tivi, chẳng thà ra ngoài dạo.
+G|难怪|…，难怪 + kết quả = thảo nào ….|她在中国住过，难怪汉语这么好。=Bà từng sống ở Trung Quốc, thảo nào tiếng Trung giỏi thế.
+G|照常|照常 + V = vẫn làm như thường lệ.|下雨了，比赛照常进行。=Trời mưa, trận đấu vẫn diễn ra bình thường.
+Q|怎么缓解交通拥挤？|多坐公共汽车和地铁，少开车。|Làm sao giảm ùn tắc?|Đi xe buýt và tàu điện nhiều hơn, ít lái xe.
+Q|“以堵治堵”是什么意思？|让开车更不方便，人们就少开车了。|"Lấy tắc trị tắc" nghĩa là gì?|Làm cho việc lái xe bất tiện hơn, người ta sẽ ít lái xe.
+Q|你期待什么？|期待下个月去北京旅游。|Bạn mong đợi điều gì?|Mong tháng sau đi du lịch Bắc Kinh.
+D|A:路上又堵车了，真烦！/B:与其开车，不如坐地铁。/A:地铁也很拥挤啊。/B:可是不会迟到，难怪现在坐地铁的人越来越多。|Người B khuyên đi bằng gì?|Tàu điện ngầm|Taxi|Xe máy
+
+L|34|鸟儿的护肤术|Bí quyết chăm sóc da của loài chim|Động vật, tự nhiên
+W|翅膀|chìbǎng|n|cánh|小鸟张开翅膀飞走了。|Chú chim nhỏ dang cánh bay đi.
+W|天空|tiānkōng|n|bầu trời|天空中飞着很多鸟。|Trên bầu trời có nhiều chim bay.
+W|昆虫|kūnchóng|n|côn trùng|鸟喜欢吃昆虫。|Chim thích ăn côn trùng.
+W|池塘|chítáng|n|ao|池塘里有很多鱼。|Trong ao có nhiều cá.
+W|岛屿|dǎoyǔ|n|đảo|越南有很多美丽的岛屿。|Việt Nam có nhiều hòn đảo đẹp.
+W|种类|zhǒnglèi|n|chủng loại|这里的鸟种类很多。|Ở đây có nhiều loài chim.
+W|特征|tèzhēng|n|đặc trưng|这种鸟的特征是嘴很长。|Đặc trưng của loài chim này là mỏ rất dài.
+W|光滑|guānghuá|adj|trơn nhẵn|鸟的羽毛很光滑。|Lông chim rất mượt.
+W|干燥|gānzào|adj|khô|北方的冬天很干燥。|Mùa đông miền bắc rất hanh khô.
+W|接触|jiēchù|v|tiếp xúc|多接触大自然对身体好。|Tiếp xúc nhiều với thiên nhiên tốt cho sức khỏe.
+W|反复|fǎnfù|adv|nhiều lần|她反复练习这个发音。|Bà luyện đi luyện lại cách phát âm này.
+W|肥皂|féizào|n|xà phòng|饭前用肥皂洗手。|Trước khi ăn rửa tay bằng xà phòng.
+W|梳子|shūzi|n|cái lược|我的梳子不见了。|Lược của tôi mất rồi.
+W|随身|suíshēn|adj|mang theo người|她随身带着药。|Bà luôn mang theo thuốc bên mình.
+W|爱惜|àixī|v|quý trọng|要爱惜自己的身体。|Phải quý trọng sức khỏe của mình.
+W|抓|zhuā|v|bắt, nắm|小猫抓住了一只昆虫。|Con mèo nhỏ bắt được một con côn trùng.
+W|秘密|mìmì|n|bí mật|这是我们俩的秘密。|Đây là bí mật của hai chúng ta.
+W|唯一|wéiyī|adj|duy nhất|她是我唯一的女儿。|Nó là con gái duy nhất của tôi.
+W|角色|juésè|n|vai trò, vai diễn|妈妈在家里的角色很重要。|Vai trò của mẹ trong gia đình rất quan trọng.
+W|迎接|yíngjiē|v|đón tiếp|我们去机场迎接客人。|Chúng tôi ra sân bay đón khách.
+W|痛快|tòngkuài|adj|sảng khoái|游完泳真痛快！|Bơi xong thật sảng khoái!
+W|概括|gàikuò|v|khái quát|请概括一下这篇文章。|Xin khái quát bài văn này.
+W|总之|zǒngzhī|conj|tóm lại|总之，健康最重要。|Tóm lại, sức khỏe là quan trọng nhất.
+G|总之|…，总之 + kết luận = tóm lại.|有的说好，有的说不好，总之意见不一样。=Người khen người chê, tóm lại ý kiến khác nhau.
+G|反复|反复 + V = làm đi làm lại.|这个词我反复读了很多遍。=Từ này tôi đọc đi đọc lại nhiều lần.
+G|唯一|唯一的 + N = … duy nhất.|这是唯一的办法。=Đây là cách duy nhất.
+Q|鸟怎么保护羽毛？|它们常常洗澡，还用嘴整理羽毛。|Chim bảo vệ lông thế nào?|Chúng thường tắm, còn dùng mỏ chải lông.
+Q|你出门随身带什么？|手机、钥匙和一点儿药。|Ra ngoài bạn mang theo gì?|Điện thoại, chìa khóa và ít thuốc.
+Q|冬天皮肤干燥怎么办？|多喝水，少用热水洗脸。|Mùa đông da khô thì làm sao?|Uống nhiều nước, ít rửa mặt bằng nước nóng.
+D|A:你看，那只鸟在池塘边洗澡！/B:对，鸟也要“护肤”，这样羽毛才光滑。/A:真有意思，我第一次知道。/B:大自然里有很多秘密。|Con chim đang làm gì?|Tắm bên ao|Bắt cá|Làm tổ
+
+L|35|植物会出汗|Cây cối cũng đổ mồ hôi|Thực vật, khoa học thường thức
+W|常识|chángshí|n|kiến thức thông thường|这是生活常识。|Đây là kiến thức thường thức.
+W|系统|xìtǒng|n|hệ thống|植物也有自己的系统。|Thực vật cũng có hệ thống riêng.
+W|内部|nèibù|n|bên trong|植物内部有很多水。|Bên trong cây có nhiều nước.
+W|吸收|xīshōu|v|hấp thụ|根吸收土里的水分。|Rễ hấp thụ nước trong đất.
+W|根本|gēnběn|adv/n|căn bản; hoàn toàn|我根本不知道这件事。|Tôi hoàn toàn không biết việc này.
+W|成分|chéngfèn|n|thành phần|这个饮料的成分是什么？|Thành phần của đồ uống này là gì?
+W|湿润|shīrùn|adj|ẩm ướt|南方的空气很湿润。|Không khí miền nam rất ẩm.
+W|控制|kòngzhì|v|kiểm soát|要控制好情绪。|Phải kiểm soát tốt cảm xúc.
+W|恢复|huīfù|v|hồi phục|她的身体恢复得很好。|Sức khỏe bà ấy hồi phục rất tốt.
+W|补充|bǔchōng|v|bổ sung|运动后要补充水分。|Sau khi vận động phải bổ sung nước.
+W|特殊|tèshū|adj|đặc biệt|这是一种特殊的植物。|Đây là một loài cây đặc biệt.
+W|状况|zhuàngkuàng|n|tình trạng|他的身体状况不错。|Tình trạng sức khỏe ông ấy khá tốt.
+W|自动|zìdòng|adj|tự động|门会自动打开。|Cửa sẽ tự động mở.
+W|指挥|zhǐhuī|v|chỉ huy|警察在指挥交通。|Cảnh sát đang điều khiển giao thông.
+W|秩序|zhìxù|n|trật tự|请大家遵守秩序。|Mời mọi người giữ trật tự.
+W|肌肉|jīròu|n|cơ bắp|运动可以锻炼肌肉。|Vận động có thể rèn luyện cơ bắp.
+W|管子|guǎnzi|n|ống|水从管子里流出来。|Nước chảy ra từ ống.
+W|玻璃|bōli|n|thủy tinh, kính|玻璃杯很容易碎。|Cốc thủy tinh rất dễ vỡ.
+W|片|piàn|m|tấm, lá|一片叶子|một chiếc lá
+W|开水|kāishuǐ|n|nước sôi|喝点儿开水吧。|Uống chút nước sôi đi.
+W|冰激凌|bīngjīlíng|n|kem|孙子最喜欢吃冰激凌。|Cháu thích ăn kem nhất.
+W|测验|cèyàn|n/v|bài kiểm tra|明天有一个小测验。|Mai có bài kiểm tra nhỏ.
+W|赶快|gǎnkuài|adv|nhanh lên|赶快进来，外面下雨了。|Mau vào đi, ngoài trời mưa rồi.
+W|歇|xiē|v|nghỉ|走累了，歇一会儿吧。|Đi mệt rồi, nghỉ một lát đi.
+G|根本 + 不/没|根本不/没 + V = hoàn toàn không ….|我根本没听说过。=Tôi hoàn toàn chưa nghe nói.
+G|赶快|赶快 + V = mau mau làm (khẩu ngữ).|赶快吃吧，饭要凉了。=Ăn mau đi, cơm sắp nguội rồi.
+G|V + 一会儿|歇一会儿 / 等一会儿 = làm … một lát.|我们坐一会儿再走。=Chúng ta ngồi một lát rồi đi.
+Q|植物为什么会“出汗”？|天热的时候，叶子会把水分散出去。|Vì sao cây "đổ mồ hôi"?|Khi trời nóng, lá thải hơi nước ra ngoài.
+Q|运动后要做什么？|歇一会儿，补充一点儿水。|Sau khi vận động phải làm gì?|Nghỉ một lát, bổ sung chút nước.
+Q|你知道这个常识吗？|我根本不知道，今天才明白。|Bạn có biết kiến thức này không?|Tôi hoàn toàn không biết, hôm nay mới hiểu.
+D|A:你看，早上叶子上有很多小水珠。/B:那是植物出的“汗”。/A:植物也会出汗？/B:对，它们用这个办法控制温度。|Theo người B, cây "đổ mồ hôi" để làm gì?|Điều chỉnh nhiệt độ|Hút côn trùng|Nở hoa
+
+L|36|老舍与养花|Lão Xá và thú trồng hoa|Sở thích, trồng hoa
+W|养|yǎng|v|nuôi, trồng|奶奶喜欢养花。|Bà thích trồng hoa.
+W|浇|jiāo|v|tưới|每天早上给花浇水。|Sáng nào cũng tưới hoa.
+W|朵|duǒ|m|bông, đóa|花开了好几朵。|Hoa nở mấy bông rồi.
+W|鲜艳|xiānyàn|adj|tươi tắn, rực rỡ|这朵花颜色很鲜艳。|Bông hoa này màu rất rực rỡ.
+W|潮湿|cháoshī|adj|ẩm thấp|房间太潮湿了。|Căn phòng ẩm thấp quá.
+W|剪刀|jiǎndāo|n|cái kéo|用剪刀剪一下叶子。|Dùng kéo tỉa lá một chút.
+W|捡|jiǎn|v|nhặt|他捡起了地上的叶子。|Ông nhặt chiếc lá dưới đất lên.
+W|吹|chuī|v|thổi|风吹倒了花盆。|Gió thổi đổ chậu hoa.
+W|腰|yāo|n|eo, lưng|搬花盆搬得腰疼。|Bê chậu hoa đến đau lưng.
+W|直|zhí|adj|thẳng|站直一点儿。|Đứng thẳng lên một chút.
+W|熟练|shúliàn|adj|thành thạo|她养花很熟练。|Bà trồng hoa rất thành thạo.
+W|热爱|rè'ài|v|yêu say mê|他热爱生活。|Ông say mê cuộc sống.
+W|爱心|àixīn|n|lòng yêu thương|养花需要爱心和耐心。|Trồng hoa cần lòng yêu thương và kiên nhẫn.
+W|奋斗|fèndòu|v|phấn đấu|年轻时他努力奋斗。|Lúc trẻ ông đã nỗ lực phấn đấu.
+W|结合|jiéhé|v|kết hợp|工作和休息要结合。|Làm việc và nghỉ ngơi phải kết hợp.
+W|保留|bǎoliú|v|giữ lại|她保留了很多老照片。|Bà giữ lại rất nhiều ảnh cũ.
+W|装饰|zhuāngshì|v/n|trang trí|用花装饰房间。|Dùng hoa trang trí căn phòng.
+W|庆祝|qìngzhù|v|chúc mừng, ăn mừng|我们一起庆祝妈妈的生日。|Chúng tôi cùng mừng sinh nhật mẹ.
+W|自豪|zìháo|adj|tự hào|她为女儿感到自豪。|Bà tự hào về con gái.
+W|悲伤|bēishāng|adj|đau buồn|花死了，他很悲伤。|Hoa chết, ông rất buồn.
+W|紧急|jǐnjí|adj|khẩn cấp|有紧急情况就打电话。|Có việc khẩn cấp thì gọi điện.
+W|应付|yìngfu|v|đối phó|一个人应付不了这么多事。|Một mình không đối phó nổi nhiều việc như thế.
+W|在乎|zàihu|v|để ý, quan tâm|她不在乎别人怎么说。|Bà không để ý người khác nói gì.
+W|反正|fǎnzhèng|adv|dù sao thì|反正没事，我们去走走吧。|Dù sao cũng rảnh, chúng ta đi dạo đi.
+W|除非|chúfēi|conj|trừ phi|除非下大雨，我每天都去散步。|Trừ khi mưa to, ngày nào tôi cũng đi dạo.
+W|不然|bùrán|conj|nếu không thì|快走吧，不然要迟到了。|Đi nhanh lên, không thì muộn.
+W|劳驾|láo jià|v|làm phiền (lịch sự)|劳驾，请让一下。|Làm phiền, xin nhường đường chút.
+G|除非…否则/不然…|除非 A，否则 B = trừ phi A, nếu không thì B.|除非你陪我，否则我不去。=Trừ phi bạn đi cùng, không thì tôi không đi.
+G|反正|反正 = dù sao thì (lý do khiến làm việc gì cũng được).|反正有时间，我们慢慢走吧。=Dù sao còn thời gian, mình đi từ từ.
+G|为…感到自豪|为 + người/việc + 感到自豪 = tự hào về ….|我为我的家乡感到自豪。=Tôi tự hào về quê hương mình.
+Q|老舍为什么喜欢养花？|养花让他一边劳动一边休息。|Vì sao Lão Xá thích trồng hoa?|Trồng hoa giúp ông vừa lao động vừa nghỉ ngơi.
+Q|你养了什么花？|养了几盆月季，开得很鲜艳。|Bạn trồng hoa gì?|Trồng mấy chậu hồng, nở rất rực rỡ.
+Q|养花难不难？|不难，但需要爱心和耐心。|Trồng hoa có khó không?|Không khó, nhưng cần yêu thương và kiên nhẫn.
+D|A:奶奶，您的花开得真好看！/B:我每天早上浇水，天天跟它们说话。/A:养花真有意思。/B:是啊，看着花开，心情就特别好。|Người bà tưới hoa lúc nào?|Mỗi sáng|Mỗi tối|Mỗi tuần một lần
