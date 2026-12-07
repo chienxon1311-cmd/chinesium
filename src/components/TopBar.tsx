@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LogoMark } from "./Brand";
 import { streakDays } from "@/lib/learner";
 import { dayKey } from "@/lib/srs";
 import { useAppState, useHydrated } from "@/lib/store";
@@ -14,24 +15,25 @@ export function TopBar() {
   const studiedToday = hydrated && state.activeDays.includes(dayKey());
   if (path.startsWith("/luyen-noi/buoi-hoc") || path.startsWith("/luyen-noi/goi-dien") || path.startsWith("/hoc")) return null;
   return (
-    <header className="sticky top-0 z-20 border-b border-cream-dark bg-cream/95 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-cream-dark bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-xl items-center justify-between px-4 py-2">
-        <Link href="/" className="flex items-baseline gap-2">
-          <span className="han text-xl font-bold text-brand-700">中文小课堂</span>
+        <Link href="/" className="flex items-center gap-2">
+          <LogoMark size={34} />
+          <span className="han whitespace-nowrap text-lg font-bold text-navy">中文小课堂</span>
         </Link>
         <div className="flex items-center gap-1">
           <Link
             href="/tien-do"
             aria-label={`Chuỗi ${streak} ngày, hôm nay ${today} XP. Xem tiến độ`}
-            className={`flex items-center gap-2 rounded-full px-2.5 py-2 text-base font-extrabold ${path === "/tien-do" ? "bg-brand-100" : ""}`}
+            className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-1 py-2 text-sm font-extrabold ${path === "/tien-do" ? "bg-brand-100" : ""}`}
           >
-            <span className={studiedToday ? "text-[#f08a24]" : "text-muted grayscale"}>🔥{streak}</span>
-            <span className="text-[#d9a514]">⚡{today}</span>
+            <span className={`whitespace-nowrap rounded-full px-2 py-1 ${studiedToday ? "bg-gold-100 text-yellow-dark" : "bg-gray text-muted grayscale"}`}>🔥 {streak}</span>
+            <span className="whitespace-nowrap rounded-full bg-brand-50 px-2 py-1 text-red">⚡ {today}</span>
           </Link>
           <Link
             href="/cai-dat"
             aria-label="Cài đặt"
-            className={`flex h-11 w-11 items-center justify-center rounded-full ${path === "/cai-dat" ? "bg-brand-100" : ""} text-brand-700`}
+            className={`flex h-11 w-11 items-center justify-center rounded-full ${path === "/cai-dat" ? "bg-brand-50" : ""} text-navy`}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
               <circle cx="12" cy="12" r="3" />

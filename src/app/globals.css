@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
-/* Bảng màu: xanh lá trầm (chủ đạo), kem sáng (nền), trắng (thẻ), vàng nhạt (thành tựu), đỏ trầm (lỗi) */
+/* Bộ nhận diện 中文小课堂 v1.0
+   Navy #0B1529 · Đỏ #D8383B · Vàng #F9A51A · Kem #FFF8EE · Xám #E7E9EE · Mint #D8F1E5
+   Font: Be Vietnam Pro (giao diện, tiếng Việt) · Noto Sans SC (tiếng Trung) */
 @theme {
-  --color-brand-50: #eef4f1;
-  --color-brand-100: #d8e6df;
-  --color-brand-200: #b3cdc0;
-  --color-brand-500: #3f7563;
-  --color-brand-600: #2f5d4f;
-  --color-brand-700: #244a3f;
-  --color-brand-800: #1b3830;
-  --color-cream: #faf6ee;
-  --color-cream-dark: #f1eadb;
-  --color-gold-100: #fbf3d6;
-  --color-gold-300: #efd98f;
-  --color-gold-600: #a07c1c;
-  --color-danger-50: #f9ecea;
-  --color-danger-600: #9b3a33;
-  --color-ink: #23302b;
-  --color-muted: #5f6b66;
+  /* "brand" = đỏ chủ đạo (nút chính, điểm nhấn); brand-800 = navy cho tiêu đề */
+  --color-brand-50: #fdefed;
+  --color-brand-100: #fadcd8;
+  --color-brand-200: #f3b8b2;
+  --color-brand-500: #e24b4d;
+  --color-brand-600: #d8383b;
+  --color-brand-700: #b02a2d;
+  --color-brand-800: #0b1529;
+  --color-navy: #0b1529;
+  --color-navy-700: #1d2b4a;
+  --color-navy-500: #3a4b70;
+  --color-red: #d8383b;
+  --color-red-dark: #a92629;
+  --color-yellow: #f9a51a;
+  --color-yellow-dark: #d9860a;
+  --color-mint: #d8f1e5;
+  --color-green: #2e9e6a;
+  --color-green-dark: #1f7a4f;
+  --color-gray: #e7e9ee;
+  --color-cream: #fff8ee;
+  --color-cream-dark: #f1e6d6;
+  --color-gold-100: #fff1d6;
+  --color-gold-300: #fbd38a;
+  --color-gold-500: #f9a51a;
+  --color-gold-600: #b86f00;
+  --color-danger-50: #fdecea;
+  --color-danger-600: #b42318;
+  --color-ink: #16203a;
+  --color-muted: #5e6577;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-han: "PingFang SC", "PingFang TC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans TC", "Microsoft YaHei",
+  --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-han: "Noto Sans SC", "PingFang SC", "PingFang TC", "Hiragino Sans GB", "Noto Sans TC", "Microsoft YaHei",
     "Source Han Sans", sans-serif;
 }
 
@@ -43,8 +58,8 @@ body {
 
 .pinyin {
   font-family: var(--font-sans);
-  color: var(--color-brand-500);
-  font-style: italic;
+  color: var(--color-navy-500);
+  font-style: normal;
   letter-spacing: 0.01em;
 }
 

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { HSK_LEVEL_INFO } from "@/data/hsk-types";
 import { getLevel, lessonKey } from "@/lib/hsk";
 import { PageTitle } from "@/components/ui";
+import { BookStack } from "@/components/BookStack";
+import { levelTheme } from "@/lib/level-theme";
 import { useAppState, useHydrated } from "@/lib/store";
 
 export default function CurriculumHome() {
@@ -15,36 +17,42 @@ export default function CurriculumHome() {
         const data = getLevel(info.level);
         const done = hydrated && data ? data.lessons.filter((l) => state.lessonsDone.includes(lessonKey(info.level, l.n))).length : 0;
         const ready = info.status === "ready" && data;
+        const t = levelTheme(info.level);
+        const pct = ready ? Math.round((done / data.lessons.length) * 100) : 0;
         const body = (
-          <>
-            <div className="flex items-center justify-between">
-              <span className="text-2xl font-bold text-brand-700">HSK {info.level}</span>
-              {ready ? (
-                <span className="rounded-full bg-brand-100 px-3 py-1 text-sm font-medium text-brand-700">
-                  {done}/{data.lessons.length} bài
-                </span>
-              ) : (
-                <span className="rounded-full bg-cream-dark px-3 py-1 text-sm text-muted">Đang soạn</span>
+          <div className="flex items-center gap-4">
+            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl" style={{ background: t.soft }}>
+              <BookStack color={t.main} dark={t.dark} size={44} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xl font-extrabold text-navy">HSK {info.level}</span>
+                {!ready && <span className="rounded-full bg-gray px-3 py-1 text-sm text-muted">Đang soạn</span>}
+              </div>
+              <p className="text-sm leading-snug text-muted">{info.noteVi}</p>
+              {ready && (
+                <div className="mt-2 flex items-center gap-2">
+                  <span className="h-2 flex-1 overflow-hidden rounded-full bg-gray">
+                    <span className="block h-full rounded-full" style={{ width: `${pct}%`, background: t.main }} />
+                  </span>
+                  <span className="text-xs font-bold" style={{ color: t.dark }}>
+                    {done}/{data.lessons.length} bài
+                  </span>
+                </div>
+              )}
+              {ready && data.lessons.length < info.lessons && (
+                <p className="mt-1 text-sm font-medium text-gold-600">
+                  Đã có {data.lessons.length}/{info.lessons} bài — các bài sau đang được soạn tiếp
+                </p>
               )}
             </div>
-            <p className="mt-1 text-base">{info.noteVi}</p>
-            <p className="mt-1 text-sm text-muted">
-              {info.lessons} bài · khoảng {info.words} từ (tính cả các cấp trước)
-            </p>
-            {ready && data.lessons.length < info.lessons && (
-              <p className="mt-1 text-sm font-medium text-gold-700">
-                Đã có {data.lessons.length}/{info.lessons} bài — các bài sau đang được soạn tiếp
-              </p>
-            )}
-            {ready && (
-              <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-cream-dark">
-                <span className="block h-full bg-gold-300" style={{ width: `${(done / data.lessons.length) * 100}%` }} />
-              </span>
-            )}
-          </>
+            <span className="text-2xl text-muted" aria-hidden>
+              ›
+            </span>
+          </div>
         );
         return ready ? (
-          <Link key={info.level} href={`/giao-trinh/cap?l=${info.level}`} className="block rounded-3xl bg-white p-5 shadow-sm active:bg-brand-50">
+          <Link key={info.level} href={`/giao-trinh/cap?l=${info.level}`} className="btn3d block rounded-3xl border-2 border-cream-dark bg-white p-4">
             {body}
           </Link>
         ) : (
@@ -59,7 +67,7 @@ export default function CurriculumHome() {
           <br />
           <span className="text-sm text-muted">Thêm MP3 giáo trình vào điện thoại để nghe trong từng bài</span>
         </span>
-        <span className="font-semibold text-brand-700">→</span>
+        <span className="font-semibold text-red">→</span>
       </Link>
     </div>
   );

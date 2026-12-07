@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DuoQuestion } from "@/components/DuoQuestion";
 import { Mascot, MascotSays } from "@/components/Mascot";
-import { SpeakerButton } from "@/components/Zh";
+import { SpeakerButton, SpeakerIcon } from "@/components/Zh";
 import { convertScript, toPinyin } from "@/lib/chinese";
 import { getLesson } from "@/lib/hsk";
 import { findNode, isNodeDone, nodeXp } from "@/lib/path";
@@ -161,9 +161,9 @@ function Session({ nodeKey, level, n, part }: { nodeKey: string; level: number; 
           {stats.wrong === 0 ? "Không sai câu nào — quá giỏi!" : "Mỗi ngày một chút là sẽ giỏi thôi!"}
         </p>
         <div className="mt-6 grid grid-cols-3 gap-3">
-          <Stat color="#e2a52b" label="Tổng XP" value={`+${gained}`} icon="⚡" />
-          <Stat color="#3f9a6e" label="Chính xác" value={`${acc}%`} icon="🎯" />
-          <Stat color="#4c8fd6" label="Thời gian" value={`${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`} icon="⏱" />
+          <Stat color="#f9a51a" label="Tổng XP" value={`+${gained}`} icon="⚡" />
+          <Stat color="#2e9e6a" label="Chính xác" value={`${acc}%`} icon="🎯" />
+          <Stat color="#d8383b" label="Thời gian" value={`${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`} icon="⏱" />
         </div>
       </Screen>
     );
@@ -174,8 +174,8 @@ function Session({ nodeKey, level, n, part }: { nodeKey: string; level: number; 
       <Screen button="TIẾP TỤC" onButton={afterStreak}>
         <div className="animate-pop-in text-center">
           <div className="text-[110px] leading-none">🔥</div>
-          <p className="mt-2 text-7xl font-extrabold text-[#f08a24]">{s}</p>
-          <p className="text-2xl font-bold text-[#f08a24]">ngày liên tục!</p>
+          <p className="mt-2 text-7xl font-extrabold text-yellow-dark">{s}</p>
+          <p className="text-2xl font-bold text-yellow-dark">ngày liên tục!</p>
         </div>
         <WeekRow />
         <p className="mt-5 text-center text-lg text-muted">Ngày mai học tiếp để giữ chuỗi nhé!</p>
@@ -210,11 +210,11 @@ function Session({ nodeKey, level, n, part }: { nodeKey: string; level: number; 
           ×
         </button>
         <div className="h-4 flex-1 overflow-hidden rounded-full bg-cream-dark">
-          <div className="h-full rounded-full bg-[#58b77f] transition-all duration-500" style={{ width: `${Math.max(4, pct)}%` }}>
+          <div className="h-full rounded-full bg-red transition-all duration-500" style={{ width: `${Math.max(4, pct)}%` }}>
             <div className="mx-2 mt-1 h-1 rounded-full bg-white/40" />
           </div>
         </div>
-        {stats.combo >= 3 && <span className="text-sm font-bold text-[#f08a24]">🔥{stats.combo}</span>}
+        {stats.combo >= 3 && <span className="text-sm font-bold text-yellow-dark">🔥{stats.combo}</span>}
       </div>
 
       {/* nội dung */}
@@ -232,13 +232,13 @@ function Session({ nodeKey, level, n, part }: { nodeKey: string; level: number; 
       {/* thanh dưới */}
       <div
         className={`safe-bottom fixed inset-x-0 bottom-0 border-t-2 ${
-          result === null ? "border-cream-dark bg-white" : result ? "animate-sheet-up border-transparent bg-[#d7f5e3]" : "animate-sheet-up border-transparent bg-[#fde2df]"
+          result === null ? "border-cream-dark bg-white" : result ? "animate-sheet-up border-transparent bg-mint" : "animate-sheet-up border-transparent bg-danger-50"
         }`}
       >
         <div className="mx-auto max-w-xl px-4 pb-4 pt-4">
           {result !== null && step?.kind === "q" && (
             <div className="mb-3">
-              <p className={`flex items-center gap-2 text-2xl font-extrabold ${result ? "text-[#2c8a57]" : "text-danger-600"}`}>
+              <p className={`flex items-center gap-2 text-2xl font-extrabold ${result ? "text-green-dark" : "text-danger-600"}`}>
                 <span className={`flex h-9 w-9 items-center justify-center rounded-full bg-white text-xl`}>{result ? "✓" : "✗"}</span>
                 {msg}
               </p>
@@ -265,14 +265,14 @@ function Session({ nodeKey, level, n, part }: { nodeKey: string; level: number; 
                 </div>
               )}
               {step.q.explain.noteVi && (
-                <p className={`mt-1 text-sm ${result ? "text-[#2c8a57]" : "text-danger-600"}`}>💡 {step.q.explain.noteVi}</p>
+                <p className={`mt-1 text-sm ${result ? "text-green-dark" : "text-danger-600"}`}>💡 {step.q.explain.noteVi}</p>
               )}
             </div>
           )}
           {isQ && result === null ? (
             <div className="flex gap-3">
               {step.q.kind === "order" && built.length > 0 && (
-                <button type="button" onClick={() => setBuilt([])} className="btn3d min-h-[56px] rounded-2xl border-2 border-cream-dark bg-white px-4 font-bold text-muted">
+                <button type="button" onClick={() => setBuilt([])} className="btn3d min-h-[56px] rounded-2xl border-2 border-cream-dark bg-white px-4 font-bold text-navy">
                   XẾP LẠI
                 </button>
               )}
@@ -281,7 +281,7 @@ function Session({ nodeKey, level, n, part }: { nodeKey: string; level: number; 
               </BigButton>
             </div>
           ) : (
-            <BigButton tone={result === false ? "red" : "green"} onClick={next}>
+            <BigButton tone={result === false ? "red" : result ? "green" : "primary"} onClick={next}>
               {result === false ? "ĐÃ HIỂU" : "TIẾP TỤC"}
             </BigButton>
           )}
@@ -316,7 +316,7 @@ function Highlight({ text, word, script }: { text: string; word: string; script:
   return (
     <>
       {conv(text.slice(0, i))}
-      <mark className="rounded-md bg-gold-100 px-0.5 text-brand-800 underline decoration-gold-300 decoration-4 underline-offset-4">{conv(word)}</mark>
+      <mark className="rounded-md bg-brand-50 px-0.5 text-red underline decoration-brand-200 decoration-4 underline-offset-4">{conv(word)}</mark>
       {conv(text.slice(i + word.length))}
     </>
   );
@@ -326,26 +326,33 @@ function TeachCard({ step, script }: { step: Extract<SessionStep, { kind: "teach
   const { w, g } = step;
   return (
     <div className="flex flex-col gap-4">
-      <span className="w-fit rounded-lg bg-[#efe3fb] px-2 py-1 text-sm font-extrabold tracking-wide text-[#8a4fc7]">✨ TỪ MỚI</span>
-      <div className="flex items-center gap-4">
-        <button type="button" onClick={() => sayZh(w.zh, 0.8)} className="text-left">
-          <p className="han text-6xl font-semibold text-ink">{script === "traditional" ? w.zhTrad : w.zh}</p>
-          <p className="pinyin mt-1 text-2xl text-brand-600">{w.py}</p>
+      <span className="w-fit rounded-lg bg-brand-50 px-2.5 py-1 text-sm font-extrabold tracking-wide text-red">✨ TỪ MỚI</span>
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => sayZh(w.zh, 0.8)}
+          className="flex w-[68%] flex-col items-center rounded-3xl border-2 border-cream-dark bg-white px-3 py-6 shadow-[0_4px_0_var(--color-cream-dark)]"
+        >
+          <span className="han text-6xl font-bold text-navy">{script === "traditional" ? w.zhTrad : w.zh}</span>
+          <span className="pinyin mt-2 flex items-center gap-2 text-2xl">
+            {w.py}
+            <span className="text-red">
+              <SpeakerIcon size={22} />
+            </span>
+          </span>
+          <span className="mt-1 text-center text-lg font-semibold text-ink">{w.vi}</span>
         </button>
-        <div className="ml-auto">
-          <SpeakerButton text={w.zh} big />
-        </div>
+        <Mascot mood="happy" size={118} className="absolute -right-1 top-6" />
       </div>
-      <p className="text-2xl font-semibold">{w.vi}</p>
       {w.ex.zh && (
-        <div className="rounded-2xl border-2 border-cream-dark p-4">
-          <p className="mb-1 text-sm font-bold text-muted">TRONG CÂU</p>
+        <div className="rounded-2xl border-2 border-cream-dark bg-white p-4">
+          <p className="mb-1 text-xs font-extrabold tracking-wide text-muted">TRONG CÂU MẪU</p>
           <div className="flex items-start gap-3">
             <div className="flex-1">
-              <p className="han text-2xl leading-relaxed">
+              <p className="han text-2xl leading-relaxed text-navy">
                 <Highlight text={w.ex.zh} word={w.zh} script={script} />
               </p>
-              <p className="pinyin text-base text-muted">{w.ex.py || toPinyin(w.ex.zh)}</p>
+              <p className="pinyin text-base">{w.ex.py || toPinyin(w.ex.zh)}</p>
               <p className="mt-1 text-lg">{w.ex.vi}</p>
             </div>
             <SpeakerButton text={w.ex.zh} />
@@ -353,8 +360,8 @@ function TeachCard({ step, script }: { step: Extract<SessionStep, { kind: "teach
         </div>
       )}
       {g && (
-        <div className="rounded-2xl bg-gold-100 p-4">
-          <p className="text-sm font-bold text-gold-600">📐 NGỮ PHÁP: {g.titleVi}</p>
+        <div className="rounded-2xl border border-gold-300 bg-gold-100 p-4">
+          <p className="text-sm font-extrabold text-gold-600">📐 NGỮ PHÁP: {g.titleVi}</p>
           <p className="mt-1 text-base">{g.explainVi}</p>
         </div>
       )}
@@ -366,7 +373,7 @@ function GrammarCard({ step, script }: { step: Extract<SessionStep, { kind: "gra
   const { g } = step;
   return (
     <div className="flex flex-col gap-4">
-      <span className="w-fit rounded-lg bg-gold-100 px-2 py-1 text-sm font-extrabold tracking-wide text-gold-600">📐 MẪU NGỮ PHÁP</span>
+      <span className="w-fit rounded-lg bg-gold-100 px-2.5 py-1 text-sm font-extrabold tracking-wide text-gold-600">📐 MẪU NGỮ PHÁP</span>
       <MascotSays mood="think">
         <span className="text-xl font-bold">{g.titleVi}</span>
       </MascotSays>
@@ -391,20 +398,22 @@ function BigButton({
   children,
   onClick,
   disabled,
-  tone = "green",
+  tone = "primary",
   className = "",
 }: {
   children: React.ReactNode;
   onClick: () => void;
   disabled?: boolean;
-  tone?: "green" | "red";
+  tone?: "green" | "red" | "primary";
   className?: string;
 }) {
   const c = disabled
-    ? "border-cream-dark bg-cream-dark text-muted"
+    ? "border-[#d3d7df] bg-gray text-muted"
     : tone === "red"
-      ? "border-[#a8322b] bg-[#d9473f] text-white"
-      : "border-[#2c8a57] bg-[#58b77f] text-white";
+      ? "border-[#8a1b12] bg-danger-600 text-white"
+      : tone === "green"
+        ? "border-green-dark bg-green text-white"
+        : "border-red-dark bg-red text-white";
   return (
     <button type="button" disabled={disabled} onClick={onClick} className={`btn3d min-h-[56px] w-full flex-1 rounded-2xl text-lg font-extrabold tracking-wide ${c} ${className}`}>
       {children}
@@ -449,10 +458,10 @@ function WeekRow() {
     <div className="mx-auto mt-6 flex w-full max-w-sm justify-between rounded-2xl border-2 border-cream-dark p-3">
       {out.map((x, i) => (
         <div key={i} className="flex flex-col items-center gap-1">
-          <span className={`text-sm font-bold ${x.today ? "text-[#f08a24]" : "text-muted"}`}>{x.name}</span>
+          <span className={`text-sm font-bold ${x.today ? "text-yellow-dark" : "text-muted"}`}>{x.name}</span>
           <span
             className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold ${
-              x.on ? "bg-[#f08a24] text-white" : "bg-cream-dark text-transparent"
+              x.on ? "bg-yellow text-white" : "bg-cream-dark text-transparent"
             }`}
           >
             ✓

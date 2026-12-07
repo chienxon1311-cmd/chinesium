@@ -4,10 +4,10 @@ import type { ReactNode } from "react";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 const VARIANT: Record<Variant, string> = {
-  primary: "bg-brand-600 text-white shadow-sm active:bg-brand-700 disabled:bg-brand-200",
-  secondary: "bg-white text-brand-700 border border-brand-200 active:bg-brand-50 disabled:opacity-50",
-  ghost: "text-brand-700 active:bg-brand-50 disabled:opacity-50",
-  danger: "bg-white text-danger-600 border border-danger-600/30 active:bg-danger-50",
+  primary: "btn3d border-red-dark bg-red text-white disabled:border-gray disabled:bg-gray disabled:text-muted",
+  secondary: "btn3d border-2 border-cream-dark bg-white text-navy disabled:opacity-50",
+  ghost: "text-red active:bg-brand-50 disabled:opacity-50",
+  danger: "btn3d border-2 border-danger-600/30 bg-white text-danger-600",
 };
 
 export function Button({
@@ -19,7 +19,7 @@ export function Button({
   return (
     <button
       type="button"
-      className={`inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl px-5 text-base font-semibold transition active:scale-[0.98] ${VARIANT[variant]} ${className}`}
+      className={`inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl px-5 text-base font-bold ${VARIANT[variant]} ${className}`}
       {...rest}
     >
       {children}
@@ -41,7 +41,7 @@ export function LinkButton({
   return (
     <Link
       href={href}
-      className={`inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl px-5 text-base font-semibold transition active:scale-[0.98] ${VARIANT[variant]} ${className}`}
+      className={`inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl px-5 text-base font-bold ${VARIANT[variant]} ${className}`}
     >
       {children}
     </Link>
@@ -49,7 +49,7 @@ export function LinkButton({
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-3xl bg-white p-5 shadow-[0_1px_3px_rgba(35,48,43,0.08)] ${className}`}>{children}</div>;
+  return <div className={`rounded-3xl border border-cream-dark bg-white p-5 shadow-[0_2px_8px_rgba(11,21,41,0.05)] ${className}`}>{children}</div>;
 }
 
 export function PageTitle({ title, subtitle }: { title: string; subtitle?: string }) {
@@ -71,10 +71,10 @@ export function Notice({
   className?: string;
 }) {
   const t = {
-    info: "bg-brand-50 text-brand-800 border-brand-100",
+    info: "bg-[#eef1f7] text-navy border-gray",
     warn: "bg-gold-100 text-ink border-gold-300",
     error: "bg-danger-50 text-danger-600 border-danger-600/20",
-    success: "bg-brand-50 text-brand-700 border-brand-200",
+    success: "bg-mint text-green-dark border-green/20",
   }[tone];
   return (
     <div role={tone === "error" ? "alert" : undefined} className={`rounded-2xl border px-4 py-3 text-base ${t} ${className}`}>
@@ -114,7 +114,7 @@ export function Toggle({
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={`relative h-8 w-14 shrink-0 rounded-full transition ${checked ? "bg-brand-600" : "bg-cream-dark"}`}
+        className={`relative h-8 w-14 shrink-0 rounded-full transition ${checked ? "bg-red" : "bg-gray"}`}
       >
         <span className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all ${checked ? "left-7" : "left-1"}`} />
       </button>
@@ -132,14 +132,14 @@ export function Segmented<T extends string | number>({
   onChange: (v: T) => void;
 }) {
   return (
-    <div className="flex gap-1 rounded-2xl bg-cream-dark p-1">
+    <div className="flex gap-1 rounded-2xl bg-gray p-1">
       {options.map((o) => (
         <button
           key={String(o.value)}
           type="button"
           onClick={() => onChange(o.value)}
           className={`min-h-[48px] flex-1 rounded-xl px-2 text-base font-medium ${
-            value === o.value ? "bg-white text-brand-700 shadow-sm" : "text-muted"
+            value === o.value ? "bg-white font-bold text-red shadow-sm" : "text-muted"
           }`}
           aria-pressed={value === o.value}
         >

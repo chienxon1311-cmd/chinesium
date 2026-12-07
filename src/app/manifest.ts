@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Gia sư tiếng Trung AI cho người Việt mới bắt đầu",
     start_url: "/",
     display: "standalone",
-    background_color: "#faf6ee",
-    theme_color: "#2f5d4f",
+    background_color: "#fff8ee",
+    theme_color: "#d8383b",
     lang: "vi",
     icons: [{ src: "/icon.png", sizes: "512x512", type: "image/png" }],
   };

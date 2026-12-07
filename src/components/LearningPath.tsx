@@ -6,16 +6,10 @@ import { convertScript } from "@/lib/chinese";
 import { currentIndex, isNodeDone, levelUnits, nodeXp, type PathNode } from "@/lib/path";
 import { playSfx, unlockSfx } from "@/lib/sfx";
 import { setPathLevel, useAppState } from "@/lib/store";
+import { BrandIcon } from "./Brand";
+import { levelTheme, NAVY_THEME } from "@/lib/level-theme";
 import { Mascot } from "./Mascot";
 
-const COLORS = [
-  { bg: "#3f9a6e", shadow: "#2c7350" },
-  { bg: "#4c8fd6", shadow: "#2f6aa8" },
-  { bg: "#d0873a", shadow: "#a4651f" },
-  { bg: "#8a5cc2", shadow: "#673f99" },
-  { bg: "#d0567a", shadow: "#a43a5a" },
-  { bg: "#2a9d9b", shadow: "#1d7472" },
-];
 const OFFSETS = [0, 46, 70, 46, 0, -46, -70, -46];
 
 export function LearningPath({ level }: { level: number }) {
@@ -33,7 +27,8 @@ export function LearningPath({ level }: { level: number }) {
   return (
     <div className="flex flex-col gap-2 pb-6" onPointerDown={unlockSfx}>
       {units.map((u, ui) => {
-        const color = COLORS[ui % COLORS.length];
+        const t = ui % 2 === 0 ? levelTheme(level) : NAVY_THEME;
+        const color = { bg: t.main, shadow: t.dark };
         const parts = u.nodes.length - 1;
         return (
           <section key={u.lesson.n} className="flex flex-col">
@@ -89,7 +84,7 @@ export function LearningPath({ level }: { level: number }) {
                       />
                       {isCur && (
                         <div className={`pointer-events-none absolute top-0 ${off >= 0 ? "-left-28" : "-right-28"}`}>
-                          <Mascot mood="wave" size={82} className="animate-bob" />
+                          <Mascot mood={ui % 3 === 0 ? "happy" : ui % 3 === 1 ? "study" : "confident"} size={88} className="animate-bob" />
                         </div>
                       )}
                     </div>
@@ -106,7 +101,7 @@ export function LearningPath({ level }: { level: number }) {
 
       {units.length > 0 && (
         <div className="mt-6 flex flex-col items-center gap-3 rounded-3xl border-2 border-cream-dark bg-white p-6 text-center">
-          <span className="text-6xl">🏆</span>
+          <BrandIcon name="trophy" size={90} />
           <p className="text-xl font-bold text-brand-800">{cur === -1 ? `Đã hoàn thành HSK ${level}!` : `Đích đến: hoàn thành HSK ${level}`}</p>
           {level < 6 && (
             <button
@@ -115,7 +110,7 @@ export function LearningPath({ level }: { level: number }) {
                 setPathLevel(level + 1);
                 window.scrollTo({ top: 0 });
               }}
-              className="btn3d min-h-[52px] rounded-2xl border-[#2c8a57] bg-[#58b77f] px-6 font-extrabold text-white"
+              className="btn3d min-h-[52px] rounded-2xl border-red-dark bg-red px-6 font-extrabold text-white"
             >
               SANG HSK {level + 1} →
             </button>
@@ -139,8 +134,8 @@ function NodeButton({
   color: { bg: string; shadow: string };
   onClick: () => void;
 }) {
-  const bg = locked ? "#e3ddd1" : done ? "#f5c33b" : color.bg;
-  const shadow = locked ? "#c6bfb0" : done ? "#cf9a14" : color.shadow;
+  const bg = locked ? "#e7e9ee" : done ? "#f9a51a" : color.bg;
+  const shadow = locked ? "#c5cad5" : done ? "#d9860a" : color.shadow;
   const size = nd.kind === "review" ? 82 : 72;
   return (
     <button
@@ -153,7 +148,7 @@ function NodeButton({
       {nd.kind === "review" ? (
         <span className={`text-4xl ${locked ? "opacity-40 grayscale" : ""}`}>🏆</span>
       ) : locked ? (
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="#a59d8c" aria-hidden>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="#9aa1b1" aria-hidden>
           <path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z" />
         </svg>
       ) : done ? (
@@ -196,9 +191,9 @@ function NodePopover({
     <div className="relative mt-5 w-full">
       <span
         className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45"
-        style={{ background: locked ? "#f1eadb" : color.bg }}
+        style={{ background: locked ? "#e7e9ee" : color.bg }}
       />
-      <div className="relative rounded-2xl p-4" style={{ background: locked ? "#f1eadb" : color.bg, color: locked ? "#5f6b66" : "#fff" }}>
+      <div className="relative rounded-2xl p-4" style={{ background: locked ? "#e7e9ee" : color.bg, color: locked ? "#5e6577" : "#fff" }}>
         <button type="button" onClick={onClose} aria-label="Đóng" className="absolute right-2 top-1 h-9 w-9 text-2xl opacity-70">
           ×
         </button>
@@ -207,7 +202,7 @@ function NodePopover({
         {locked ? (
           <>
             <p className="mt-3 text-base">🔒 Học xong các phần phía trên để mở khoá.</p>
-            <Link href={href} className="mt-2 inline-block text-base font-bold text-brand-700 underline">
+            <Link href={href} className="mt-2 inline-block text-base font-bold text-red underline">
               Vẫn học phần này →
             </Link>
           </>

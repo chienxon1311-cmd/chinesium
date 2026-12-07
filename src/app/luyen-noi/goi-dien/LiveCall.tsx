@@ -13,6 +13,7 @@ import { LiveAudio } from "@/lib/live/audio";
 import { getState, recordWeakWords, recordWordsUsed, saveSession, uid, useAppState } from "@/lib/store";
 import type { TutorContext } from "@/lib/tutor-contract";
 import type { SessionTurn, SpeakingSession } from "@/lib/types";
+import { Mascot } from "@/components/Mascot";
 import { Button, Notice, Segmented, Spinner, Toggle } from "@/components/ui";
 
 type Phase = "setup" | "connecting" | "live" | "dropped" | "ending";
@@ -438,22 +439,23 @@ export function LiveCall() {
 
   const ring = Math.round(8 + aiLevel * 40);
   return (
-    <div className="flex flex-col gap-3">
+    <div className="-mx-4 -mb-32 -mt-3 flex min-h-[100dvh] flex-col gap-3 bg-navy px-4 pb-8 pt-[max(16px,env(safe-area-inset-top))] text-white">
       <div className="flex items-center justify-between">
-        <span className="text-sm text-muted">{topicLabel}</span>
-        <span className="rounded-full bg-brand-50 px-3 py-1 font-mono text-base text-brand-700">{mmss}</span>
+        <span className="text-sm font-semibold text-white/80">✨ {topicLabel}</span>
+        <span className="rounded-full bg-yellow px-3 py-1 font-mono text-base font-bold text-navy">{mmss}</span>
       </div>
 
       {/* nhân vật cô giáo */}
       <div className="flex flex-col items-center py-2">
         <div
-          className="flex h-32 w-32 items-center justify-center rounded-full bg-brand-50 text-7xl transition-shadow duration-100"
-          style={{ boxShadow: aiTalking ? `0 0 0 ${ring}px rgba(47,93,79,0.18)` : "0 0 0 6px rgba(47,93,79,0.08)" }}
+          className="flex h-40 w-40 items-center justify-center overflow-hidden rounded-full bg-navy-700 transition-shadow duration-100"
+          style={{ boxShadow: aiTalking ? `0 0 0 ${ring}px rgba(249,165,26,0.22)` : "0 0 0 6px rgba(255,255,255,0.06)" }}
           aria-hidden
         >
-          {voice === "female" ? "👩‍🏫" : "👨‍🏫"}
+          <Mascot mood={aiTalking ? "happy" : phase === "dropped" ? "surprise" : "confident"} size={140} className="mt-6" />
         </div>
-        <p className="mt-3 text-lg font-semibold text-brand-700" aria-live="polite">
+        <p className="mt-1 text-xs text-white/60">{voice === "female" ? "Cô giáo" : "Thầy giáo"} Gấu Trúc</p>
+        <p className="mt-2 text-lg font-semibold text-white" aria-live="polite">
           {phase === "connecting"
             ? "Đang gọi cho cô giáo…"
             : phase === "dropped"
@@ -469,7 +471,7 @@ export function LiveCall() {
             {[0.6, 1, 0.8, 1, 0.6].map((k, i) => (
               <span
                 key={i}
-                className="w-2 rounded-full bg-gold-300 transition-all duration-100"
+                className="w-2 rounded-full bg-yellow transition-all duration-100"
                 style={{ height: `${Math.max(4, Math.min(24, micPeak * 80 * k))}px` }}
               />
             ))}
@@ -480,12 +482,12 @@ export function LiveCall() {
       {error && <Notice tone={phase === "dropped" ? "warn" : "error"}>{error}</Notice>}
 
       {/* phụ đề */}
-      <div ref={listRef} className="flex max-h-[38vh] min-h-[120px] flex-col gap-2 overflow-y-auto rounded-3xl bg-white p-3 shadow-sm">
-        {!lines.length && <p className="text-center text-base text-muted">Lời nói sẽ hiện ở đây…</p>}
+      <div ref={listRef} className="flex max-h-[38vh] min-h-[120px] flex-col gap-2 overflow-y-auto rounded-3xl bg-white/[0.07] p-3">
+        {!lines.length && <p className="text-center text-base text-white/60">Lời nói sẽ hiện ở đây…</p>}
         {lines.map((l) => {
           const zh = convertScript(l.text, settings.script);
           return (
-            <div key={l.id} className={`max-w-[90%] rounded-2xl px-3 py-2 ${l.role === "ai" ? "self-start bg-brand-50" : "self-end bg-gold-100"}`}>
+            <div key={l.id} className={`max-w-[90%] rounded-2xl px-3 py-2 ${l.role === "ai" ? "self-start bg-white text-navy" : "self-end bg-yellow text-navy"}`}>
               <p className="text-xs text-muted">{l.role === "ai" ? "Cô giáo" : "Bạn"}</p>
               <p className="han text-xl leading-snug">{zh}</p>
               {showPinyin && hasChinese(l.text) && <p className="pinyin text-sm text-muted">{toPinyin(l.text)}</p>}
@@ -493,20 +495,20 @@ export function LiveCall() {
           );
         })}
       </div>
-      <label className="flex items-center gap-2 text-sm text-muted">
+      <label className="flex items-center gap-2 text-sm text-white/75">
         <input type="checkbox" checked={showPinyin} onChange={(e) => setShowPinyin(e.target.checked)} className="h-5 w-5" />
         Hiện pinyin
       </label>
 
       {phase === "live" && (
         <div className="grid grid-cols-3 gap-2">
-          <Button variant="secondary" className="min-h-[56px] text-base" onClick={() => ask(ASK.slow)}>
+          <Button variant="secondary" className="min-h-[56px] border-white/15 !bg-white/10 text-base !text-white" onClick={() => ask(ASK.slow)}>
             🐢 Nói chậm
           </Button>
-          <Button variant="secondary" className="min-h-[56px] text-base" onClick={() => ask(ASK.explain)}>
+          <Button variant="secondary" className="min-h-[56px] border-white/15 !bg-white/10 text-base !text-white" onClick={() => ask(ASK.explain)}>
             🇻🇳 Giải thích
           </Button>
-          <Button variant="secondary" className="min-h-[56px] text-base" onClick={() => ask(ASK.repeat)}>
+          <Button variant="secondary" className="min-h-[56px] border-white/15 !bg-white/10 text-base !text-white" onClick={() => ask(ASK.repeat)}>
             🔁 Nói lại
           </Button>
         </div>
@@ -520,14 +522,14 @@ export function LiveCall() {
         ) : (
           <Button
             variant="secondary"
-            className="min-h-[60px] text-lg"
+            className="min-h-[60px] border-white/15 !bg-white/10 text-lg !text-white"
             disabled={phase !== "live"}
             onClick={() => setMuted(!muted)}
           >
             {muted ? "🎙️ Bật micro" : "🔇 Tắt micro"}
           </Button>
         )}
-        <Button variant="danger" className="min-h-[60px] text-lg" onClick={() => void endCall()}>
+        <Button className="min-h-[60px] text-lg" onClick={() => void endCall()}>
           ☎️ Kết thúc
         </Button>
       </div>

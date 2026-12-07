@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { Mascot } from "@/components/Mascot";
 import { useState } from "react";
 import { SCENARIOS } from "@/data/scenarios";
 import { PageTitle } from "@/components/ui";
@@ -73,15 +74,15 @@ export default function SpeakingHome() {
       )}
       <Link
         href="/luyen-noi/goi-dien"
-        className="mb-3 flex min-h-[88px] items-center gap-4 rounded-3xl bg-brand-600 p-5 text-white shadow-sm active:bg-brand-700"
+        className="relative mb-3 flex min-h-[150px] items-center overflow-hidden rounded-3xl bg-navy p-5 text-white shadow-md active:scale-[0.99]"
       >
-        <span className="text-4xl" aria-hidden>
-          📞
+        <span className="relative z-10 max-w-[62%]">
+          <span className="mb-2 inline-block rounded-full bg-yellow px-2.5 py-0.5 text-xs font-extrabold text-navy">✨ MỚI</span>
+          <span className="block text-xl font-extrabold leading-tight">Gọi điện với cô giáo</span>
+          <span className="mt-1 block text-sm text-white/80">Nói chuyện liên tục như gọi điện thật, cô giáo nghe và sửa lỗi ngay</span>
+          <span className="mt-3 inline-flex h-11 items-center gap-2 rounded-full bg-red px-4 text-sm font-bold">📞 Gọi ngay</span>
         </span>
-        <span>
-          <span className="block text-xl font-bold">Gọi điện với cô giáo</span>
-          <span className="block text-sm text-white/85">Nói chuyện liên tục như gọi điện thật, cô giáo nghe và sửa lỗi ngay</span>
-        </span>
+        <Mascot mood="confident" size={140} className="absolute -bottom-2 -right-3" />
       </Link>
       <ul className="grid grid-cols-1 gap-3">
         {MODES.map((m) => {

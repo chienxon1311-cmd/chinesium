@@ -49,7 +49,7 @@ export function DuoQuestion({
 
   return (
     <div className="flex flex-col gap-5">
-      <h2 className="text-2xl font-bold text-ink">{TITLE[q.type] ?? q.promptVi}</h2>
+      <h2 className="text-2xl font-extrabold text-navy">{TITLE[q.type] ?? q.promptVi}</h2>
 
       {q.kind === "choice" && q.stem && (
         <MascotSays mood={result === false ? "sad" : result ? "cheer" : "happy"} size={76}>
@@ -59,7 +59,7 @@ export function DuoQuestion({
                 type="button"
                 aria-label="Nghe lại"
                 onClick={() => sayZh(q.stem!.text, RATE_VALUE[settings.rate])}
-                className="btn3d flex h-16 w-16 items-center justify-center rounded-2xl border-[#2b6cb0] bg-[#4c8fd6] text-white"
+                className="btn3d flex h-16 w-16 items-center justify-center rounded-2xl border-red-dark bg-red text-white"
               >
                 <SpeakerIcon size={34} />
               </button>
@@ -67,7 +67,7 @@ export function DuoQuestion({
                 type="button"
                 aria-label="Nghe chậm"
                 onClick={() => sayZh(q.stem!.text, 0.55)}
-                className="btn3d flex h-12 w-12 items-center justify-center rounded-xl border-[#2b6cb0] bg-[#4c8fd6] text-2xl"
+                className="btn3d flex h-12 w-12 items-center justify-center rounded-xl border-yellow-dark bg-yellow text-2xl"
               >
                 🐢
               </button>
@@ -95,10 +95,10 @@ export function DuoQuestion({
             const show = locked && (i === q.answer || isSel);
             const tone = !locked
               ? isSel
-                ? "border-[#84b8e8] bg-[#e7f2fc] text-[#1c5a96]"
+                ? "border-navy-500 bg-[#eef1f7] text-navy"
                 : "border-cream-dark bg-white"
               : show && i === q.answer
-                ? "border-brand-500 bg-brand-50 text-brand-700"
+                ? "border-green bg-mint text-green-dark"
                 : show
                   ? "animate-shake border-danger-600 bg-danger-50 text-danger-600"
                   : "border-cream-dark bg-white opacity-50";
@@ -127,7 +127,7 @@ export function DuoQuestion({
           </MascotSays>
           <div
             className={`flex min-h-[124px] flex-wrap content-start items-start gap-2 border-y-2 py-3 ${
-              result === null ? "border-cream-dark" : result ? "border-brand-500" : "border-danger-600"
+              result === null ? "border-cream-dark" : result ? "border-green" : "border-danger-600"
             }`}
             style={{ backgroundImage: "linear-gradient(transparent 58px, var(--color-cream-dark) 58px, var(--color-cream-dark) 60px, transparent 60px)", backgroundSize: "100% 62px" }}
           >
