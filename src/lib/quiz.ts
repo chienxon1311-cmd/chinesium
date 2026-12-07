@@ -5,7 +5,7 @@ import type { VocabWord } from "@/data/vocab-types";
 import { getLevel, lessonWords } from "./hsk";
 import { ALL_WORDS } from "./learner";
 
-export type QuizType = "zh2vi" | "vi2zh" | "pinyin" | "cloze" | "order" | "grammar" | "translate" | "qa";
+export type QuizType = "listen" | "zh2vi" | "vi2zh" | "pinyin" | "cloze" | "order" | "grammar" | "translate" | "qa";
 
 export const QUIZ_TYPES: { type: QuizType; titleVi: string; descVi: string; icon: string }[] = [
   { type: "cloze", titleVi: "Điền từ vào câu", descVi: "Câu ví dụ bị che một từ, chọn từ đúng.", icon: "🧩" },
@@ -13,6 +13,7 @@ export const QUIZ_TYPES: { type: QuizType; titleVi: string; descVi: string; icon
   { type: "grammar", titleVi: "Chọn câu đúng ngữ pháp", descVi: "Một câu đúng, các câu kia sai trật tự từ.", icon: "✅" },
   { type: "translate", titleVi: "Dịch câu Việt → Trung", descVi: "Đọc câu tiếng Việt, chọn câu tiếng Trung.", icon: "🔁" },
   { type: "qa", titleVi: "Hỏi – đáp", descVi: "Chọn câu trả lời hợp với câu hỏi.", icon: "💬" },
+  { type: "listen", titleVi: "Nghe chọn chữ", descVi: "Nghe đọc một từ, chọn chữ Hán đúng.", icon: "👂" },
   { type: "zh2vi", titleVi: "Chữ Hán → nghĩa", descVi: "Nhìn từ, chọn nghĩa tiếng Việt.", icon: "👀" },
   { type: "vi2zh", titleVi: "Nghĩa → chữ Hán", descVi: "Đọc nghĩa, chọn đúng chữ Hán.", icon: "✍️" },
   { type: "pinyin", titleVi: "Chọn pinyin đúng", descVi: "Nhìn chữ, chọn cách đọc đúng thanh điệu.", icon: "🔤" },
@@ -23,8 +24,8 @@ export interface ChoiceQuestion {
   id: string;
   type: QuizType;
   promptVi: string;
-  /** Câu/chữ hiển thị lớn (có thể có chỗ trống ＿＿) */
-  stem?: { text: string; isZh: boolean; hint?: string };
+  /** Câu/chữ hiển thị lớn (có thể có chỗ trống ＿＿). audio: chỉ phát âm, không hiện chữ */
+  stem?: { text: string; isZh: boolean; hint?: string; audio?: boolean };
   options: { text: string; isZh: boolean }[];
   answer: number;
   explain: { zh?: string; vi?: string; noteVi?: string };
@@ -228,6 +229,32 @@ function grammarChoice(s: Sent, id: string, rnd: () => number): ChoiceQuestion |
   };
 }
 
+/** Câu hỏi về một từ: nghe chọn chữ, chữ → nghĩa, nghĩa → chữ, chọn pinyin */
+export function wordChoice(
+  type: "listen" | "zh2vi" | "vi2zh" | "pinyin",
+  w: VocabWord,
+  pool: VocabWord[],
+  rnd: () => number,
+): ChoiceQuestion {
+  const base = { kind: "choice" as const, id: `${type}:${w.id}`, type, wordId: w.id, explain: { zh: w.ex.zh, vi: w.ex.vi, noteVi: `${w.zh} (${w.py}): ${w.vi}` } };
+  if (type === "listen") {
+    const { opts, answer } = choice(w.zh, pick(pool, 3, rnd, (x) => x.zh === w.zh || x.py === w.py).map((x) => x.zh), rnd);
+    return { ...base, promptVi: "Nghe và chọn từ đúng", stem: { text: w.zh, isZh: true, audio: true }, options: opts.map((t) => ({ text: t, isZh: true })), answer };
+  }
+  if (type === "zh2vi") {
+    const { opts, answer } = choice(w.vi, pick(pool, 3, rnd, (x) => x.vi === w.vi).map((x) => x.vi), rnd);
+    return { ...base, promptVi: "Từ này nghĩa là gì?", stem: { text: w.zh, isZh: true }, options: opts.map((t) => ({ text: t, isZh: false })), answer };
+  }
+  if (type === "vi2zh") {
+    const { opts, answer } = choice(w.zh, pick(pool, 3, rnd, (x) => x.zh === w.zh).map((x) => x.zh), rnd);
+    return { ...base, promptVi: "Chữ Hán nào có nghĩa này?", stem: { text: w.vi, isZh: false }, options: opts.map((t) => ({ text: t, isZh: true })), answer };
+  }
+  const sameLen = pool.filter((x) => x.py !== w.py && x.py.split(" ").length === w.py.split(" ").length);
+  const wrong = [...pick(sameLen, 3, rnd), ...pick(pool, 3, rnd, (x) => x.py === w.py)].map((x) => x.py);
+  const { opts, answer } = choice(w.py, wrong, rnd);
+  return { ...base, explain: { ...base.explain, noteVi: `${w.zh} đọc là ${w.py}` }, promptVi: "Từ này đọc là gì?", stem: { text: w.zh, isZh: true, hint: w.vi }, options: opts.map((t) => ({ text: t, isZh: false })), answer };
+}
+
 /* ---------- tạo bộ đề ---------- */
 
 export function buildQuiz(level: number, lesson: HskLesson, types: QuizType[], count: number, rnd: () => number): Question[] {
@@ -241,6 +268,7 @@ export function buildQuiz(level: number, lesson: HskLesson, types: QuizType[], c
   const otherAnswers = levelLessons.filter((l) => l.n !== lesson.n).flatMap((l) => l.qa.map((q) => q.a));
 
   const byType: Record<QuizType, () => Question[]> = {
+    listen: () => shuffle(words, rnd).map((w) => wordChoice("listen", w, pool, rnd)),
     zh2vi: () =>
       shuffle(words, rnd).map((w) => {
         const { opts, answer } = choice(w.vi, pick(pool, 3, rnd, (x) => x.vi === w.vi).map((x) => x.vi), rnd);

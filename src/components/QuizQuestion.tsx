@@ -5,7 +5,7 @@ import { convertScript, toPinyin } from "@/lib/chinese";
 import type { Question } from "@/lib/quiz";
 import { useAppState } from "@/lib/store";
 import { Button } from "./ui";
-import { ZhBlock } from "./Zh";
+import { SpeakerButton, ZhBlock } from "./Zh";
 
 export function QuizQuestion({
   q,
@@ -45,7 +45,12 @@ export function QuizQuestion({
 
       {q.kind === "choice" && q.stem && (
         <div className="rounded-3xl bg-white p-5 text-center shadow-sm">
-          {q.stem.isZh ? (
+          {q.stem.audio ? (
+            <div className="flex justify-center gap-3">
+              <SpeakerButton text={q.stem.text} big label="Nghe" />
+              <SpeakerButton text={q.stem.text} big rate={0.55} label="Nghe chậm" />
+            </div>
+          ) : q.stem.isZh ? (
             <>
               <p className="han text-3xl leading-snug">{zh(q.stem.text)}</p>
               {settings.showPinyin && q.type !== "pinyin" && !q.stem.text.includes("＿") && (
@@ -55,7 +60,7 @@ export function QuizQuestion({
           ) : (
             <p className="text-xl font-medium">{q.stem.text}</p>
           )}
-          {q.stem.hint && <p className="mt-2 text-base text-muted">({q.stem.hint})</p>}
+          {q.stem.hint && !q.stem.audio && <p className="mt-2 text-base text-muted">({q.stem.hint})</p>}
         </div>
       )}
 

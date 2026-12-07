@@ -57,6 +57,29 @@ export default function SettingsPage() {
       </Card>
 
       <Card>
+        <h2 className="mb-3 text-lg font-semibold text-brand-800">Mục tiêu mỗi ngày</h2>
+        <Segmented<number>
+          value={settings.dailyGoal}
+          onChange={(v) => updateSettings({ dailyGoal: v })}
+          options={[
+            { value: 10, label: "10 XP" },
+            { value: 20, label: "20 XP" },
+            { value: 30, label: "30 XP" },
+            { value: 50, label: "50 XP" },
+          ]}
+        />
+        <p className="mt-2 text-sm text-muted">Mỗi phần học trên bản đồ được 10–15 XP (khoảng 5 phút).</p>
+        <div className="mt-2 divide-y divide-cream-dark">
+          <Toggle
+            checked={settings.sfx}
+            onChange={(v) => updateSettings({ sfx: v })}
+            label="Âm thanh đúng / sai"
+            description="Tiếng 'ting' khi đúng, tiếng trầm khi sai"
+          />
+        </div>
+      </Card>
+
+      <Card>
         <h2 className="mb-3 text-lg font-semibold text-brand-800">Chữ Hán</h2>
         <Segmented
           value={settings.script}

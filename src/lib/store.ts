@@ -18,6 +18,8 @@ export const DEFAULT_SETTINGS: Settings = {
   showVietnamese: true,
   autoListen: true,
   privacyAcknowledged: false,
+  dailyGoal: 20,
+  sfx: true,
 };
 
 export function defaultState(): AppState {
@@ -30,6 +32,10 @@ export function defaultState(): AppState {
     sentenceResults: [],
     activeDays: [],
     lessonsDone: [],
+    xp: 0,
+    xpDays: {},
+    pathDone: [],
+    pathLevel: 0,
   };
 }
 
@@ -190,6 +196,25 @@ export function addSentenceResult(r: Omit<SentenceResult, "at"> & { at?: number 
 
 export function markLessonDone(lessonId: string) {
   setState((s) => (s.lessonsDone.includes(lessonId) ? s : { ...s, lessonsDone: [...s.lessonsDone, lessonId] }));
+}
+
+/** Hoàn thành một nút trên bản đồ: cộng XP, ghi ngày học; nếu là nút cuối của bài thì đánh dấu xong bài */
+export function completePathNode(nodeKey: string, xp: number, lessonDoneKey?: string) {
+  setState((s) => {
+    const today = dayKey();
+    const xpDays: Record<string, number> = {};
+    // chỉ giữ 120 ngày gần nhất
+    for (const k of Object.keys(s.xpDays).sort().slice(-119)) xpDays[k] = s.xpDays[k];
+    xpDays[today] = (xpDays[today] ?? 0) + xp;
+    const pathDone = s.pathDone.includes(nodeKey) ? s.pathDone : [...s.pathDone, nodeKey];
+    const lessonsDone =
+      lessonDoneKey && !s.lessonsDone.includes(lessonDoneKey) ? [...s.lessonsDone, lessonDoneKey] : s.lessonsDone;
+    return touchToday({ ...s, xp: s.xp + xp, xpDays, pathDone, lessonsDone });
+  });
+}
+
+export function setPathLevel(level: number) {
+  setState((s) => ({ ...s, pathLevel: level }));
 }
 
 export function resetAll() {

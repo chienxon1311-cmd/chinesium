@@ -45,7 +45,10 @@ Nếu sợ người lạ có link dùng hết lượt miễn phí: trên Vercel 
 ## Giáo trình HSK
 
 - Mục **Giáo trình HSK**: đủ HSK 1–6 (146 bài) theo đúng thứ tự bài của *Giáo trình chuẩn HSK*. Mỗi bài có từ vựng (giản/phồn thể, pinyin, nghĩa, câu ví dụ), ngữ pháp, mẫu hỏi–đáp, **luyện nghe 4 dạng** (nghe từ chọn nghĩa, nghe câu chọn chữ, nghe hỏi chọn trả lời, nghe hội thoại ngắn) và **luyện nói với AI theo đúng bài**.
-- Trang chủ có sẵn ô **HSK 1–6** (tiến độ từng cấp) và nút **Học tiếp** tới bài chưa học.
+- **Trang chủ kiểu Duolingo**: bản đồ bài học zig-zag cho HSK 1–6 (chọn cấp ở hàng HSK 1…6). Mỗi bài là một chặng, chia thành các nút ~6 từ mới + nút 🏆 ôn cả bài; nút sau mở khoá khi xong nút trước (vẫn có thể "Vẫn học phần này").
+- **Màn học từng nút**: thẻ TỪ MỚI (câu mẫu tô sáng + ngữ pháp liên quan) → câu hỏi nghe/nghĩa/chữ → điền từ vào câu → mẫu ngữ pháp → sắp xếp câu → chọn pinyin. Nút KIỂM TRA ở đáy chuyển xanh/đỏ, có âm thanh (tắt được trong Cài đặt), câu sai được hỏi lại 1 lần cuối lượt.
+- **XP, chuỗi ngày, mục tiêu ngày** (10/20/30/50 XP, chỉnh trong Cài đặt); 🔥 chuỗi và ⚡ XP hôm nay ở thanh trên cùng; màn ăn mừng khi xong bài, xong mục tiêu.
+- Linh vật **Bé Trúc** (gấu trúc, vẽ riêng bằng SVG) đi cùng trên bản đồ và trong bài học.
 - Tab **📚 Học qua câu** (mặc định khi mở bài): học từng nhóm 4 từ — nghĩa → câu mẫu có tô sáng từ mới → ngữ pháp liên quan → điền từ vào câu → xem mẫu ngữ pháp → tự xếp câu theo mẫu.
 - Tab **🎯 Luyện tập**: 8 dạng bài (nhìn chữ chọn nghĩa, nghe nghĩa chọn chữ, chọn pinyin, điền từ vào câu, sắp xếp thành câu, chọn câu đúng ngữ pháp, dịch Việt → Trung, hỏi – đáp), mỗi lượt 10 câu, có giải thích và *Làm lại câu sai*.
 - **File MP3 của sách**: vào *Giáo trình HSK → File nghe của sách*, chọn cấp + loại sách, chọn các file MP3 trên điện thoại. Web tự xếp theo tên file (`03-2.mp3` → Bài 3, phần 2). File chỉ lưu trên điện thoại (IndexedDB), không tải lên mạng.

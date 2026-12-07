@@ -104,3 +104,116 @@ button {
 .flip-back {
   transform: rotateY(180deg);
 }
+
+/* ---------- Kiểu Duolingo: nút nổi 3D, bản đồ bài học, hiệu ứng ---------- */
+.btn3d {
+  border-bottom-width: 5px;
+  transition: transform 0.06s ease, border-bottom-width 0.06s ease;
+}
+.btn3d:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+.node3d {
+  box-shadow: 0 7px 0 var(--node-shadow, #244a3f);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.node3d:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 var(--node-shadow, #244a3f);
+}
+@keyframes node-ring {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.4;
+  }
+}
+.animate-node-ring {
+  animation: node-ring 1.8s ease-in-out infinite;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.animate-bob {
+  animation: bob 1.6s ease-in-out infinite;
+}
+@keyframes mascot-bounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  30% {
+    transform: translateY(-10px) rotate(-4deg);
+  }
+  60% {
+    transform: translateY(0) rotate(3deg);
+  }
+}
+.animate-mascot-bounce {
+  animation: mascot-bounce 0.9s ease-in-out infinite;
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.animate-sheet-up {
+  animation: sheet-up 0.22s ease-out;
+}
+@keyframes pop-in {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.animate-pop-in {
+  animation: pop-in 0.45s ease-out both;
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+.animate-shake {
+  animation: shake 0.35s ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-node-ring,
+  .animate-bob,
+  .animate-mascot-bounce,
+  .animate-sheet-up,
+  .animate-pop-in,
+  .animate-shake {
+    animation: none;
+  }
+}
