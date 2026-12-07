@@ -33,7 +33,7 @@ export function FlashcardDeck({
 
   if (!word) {
     return (
-      <div className="flex flex-col items-center gap-4 rounded-3xl bg-white p-8 text-center shadow-sm">
+      <div className="glass flex flex-col items-center gap-4 rounded-3xl p-8 text-center ">
         <p className="text-5xl">🎉</p>
         <p className="text-xl font-semibold text-brand-800">Hoàn thành!</p>
         <p className="text-base text-muted">

@@ -4,13 +4,13 @@
    Navy #0B1529 · Đỏ #D8383B · Vàng #F9A51A · Kem #FFF8EE · Xám #E7E9EE · Mint #D8F1E5
    Font: Be Vietnam Pro (giao diện, tiếng Việt) · Noto Sans SC (tiếng Trung) */
 @theme {
-  /* "brand" = đỏ chủ đạo (nút chính, điểm nhấn); brand-800 = navy cho tiêu đề */
-  --color-brand-50: #fdefed;
-  --color-brand-100: #fadcd8;
-  --color-brand-200: #f3b8b2;
-  --color-brand-500: #e24b4d;
-  --color-brand-600: #d8383b;
-  --color-brand-700: #b02a2d;
+  /* "brand" = navy/chàm chủ đạo (nút chính, liên kết). Đỏ chỉ dùng cho câu sai, lỗi và logo. */
+  --color-brand-50: #eef1fb;
+  --color-brand-100: #e0e5f7;
+  --color-brand-200: #c4cdef;
+  --color-brand-500: #4a5fa8;
+  --color-brand-600: #24366b;
+  --color-brand-700: #1a2850;
   --color-brand-800: #0b1529;
   --color-navy: #0b1529;
   --color-navy-700: #1d2b4a;
@@ -20,6 +20,7 @@
   --color-yellow: #f9a51a;
   --color-yellow-dark: #d9860a;
   --color-mint: #d8f1e5;
+  --color-lavender: #e4e2fb;
   --color-green: #2e9e6a;
   --color-green-dark: #1f7a4f;
   --color-gray: #e7e9ee;
@@ -121,14 +122,7 @@ button {
 }
 
 /* ---------- Kiểu Duolingo: nút nổi 3D, bản đồ bài học, hiệu ứng ---------- */
-.btn3d {
-  border-bottom-width: 5px;
-  transition: transform 0.06s ease, border-bottom-width 0.06s ease;
-}
-.btn3d:active:not(:disabled) {
-  transform: translateY(3px);
-  border-bottom-width: 2px;
-}
+
 .node3d {
   box-shadow: 0 7px 0 var(--node-shadow, #244a3f);
   transition: transform 0.08s ease, box-shadow 0.08s ease;
@@ -231,4 +225,92 @@ button {
   .animate-shake {
     animation: none;
   }
+}
+
+/* ---------- Ngôn ngữ kính mờ (glass) ---------- */
+body {
+  background:
+    radial-gradient(1200px 600px at -10% -10%, rgba(228, 226, 251, 0.9), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(253, 227, 225, 0.7), transparent 60%),
+    radial-gradient(900px 700px at 50% 110%, rgba(216, 241, 229, 0.8), transparent 60%),
+    #fbf8f3;
+  background-attachment: fixed;
+}
+.glass {
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 10px 30px rgba(36, 54, 107, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.glass-strong {
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 12px 32px rgba(36, 54, 107, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.glass-dark {
+  background: rgba(11, 21, 41, 0.55);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+/* nút chính: navy chuyển màu nhẹ, có ánh sáng mặt trên */
+.btn-primary {
+  background: linear-gradient(180deg, #34497f 0%, #24366b 55%, #1a2850 100%);
+  color: #fff;
+  border-color: #0b1529;
+  box-shadow:
+    0 8px 18px rgba(36, 54, 107, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.btn-primary:disabled {
+  background: #e7e9ee;
+  color: #8a90a0;
+  border-color: #d3d7df;
+  box-shadow: none;
+}
+.btn-success {
+  background: linear-gradient(180deg, #45b47f 0%, #2e9e6a 60%, #258a5b 100%);
+  color: #fff;
+  border-color: #1f7a4f;
+  box-shadow: 0 8px 18px rgba(46, 158, 106, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.btn-danger {
+  background: linear-gradient(180deg, #e85a5c 0%, #d8383b 60%, #c42f32 100%);
+  color: #fff;
+  border-color: #a92629;
+  box-shadow: 0 8px 18px rgba(216, 56, 59, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+/* ô icon kính */
+.icon-tile {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.45));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 8px 20px rgba(36, 54, 107, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* đặt sau .glass để giữ viền dưới nổi */
+.btn3d {
+  border-bottom-width: 4px;
+  transition: transform 0.08s ease, border-bottom-width 0.08s ease, box-shadow 0.15s ease;
+}
+.btn3d:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+.app-bg {
+  background:
+    radial-gradient(900px 500px at -10% -10%, rgba(228, 226, 251, 0.95), transparent 60%),
+    radial-gradient(700px 420px at 110% 15%, rgba(253, 227, 225, 0.7), transparent 60%),
+    radial-gradient(800px 600px at 50% 115%, rgba(216, 241, 229, 0.85), transparent 60%),
+    #fbf8f3;
 }

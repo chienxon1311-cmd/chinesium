@@ -3,7 +3,8 @@ import Link from "next/link";
 import { HSK_LEVEL_INFO } from "@/data/hsk-types";
 import { getLevel, lessonKey } from "@/lib/hsk";
 import { PageTitle } from "@/components/ui";
-import { BookStack } from "@/components/BookStack";
+import { BrandIcon, type BrandIconName } from "@/components/Brand";
+import { levelStarted } from "@/lib/path";
 import { levelTheme } from "@/lib/level-theme";
 import { useAppState, useHydrated } from "@/lib/store";
 
@@ -21,9 +22,11 @@ export default function CurriculumHome() {
         const pct = ready ? Math.round((done / data.lessons.length) * 100) : 0;
         const body = (
           <div className="flex items-center gap-4">
-            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl" style={{ background: t.soft }}>
-              <BookStack color={t.main} dark={t.dark} size={44} />
-            </span>
+            <BrandIcon
+              name={`hsk${info.level}` as BrandIconName}
+              size={58}
+              className={hydrated && levelStarted(state, info.level) ? "" : "opacity-55 grayscale"}
+            />
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xl font-extrabold text-navy">HSK {info.level}</span>
@@ -32,7 +35,7 @@ export default function CurriculumHome() {
               <p className="text-sm leading-snug text-muted">{info.noteVi}</p>
               {ready && (
                 <div className="mt-2 flex items-center gap-2">
-                  <span className="h-2 flex-1 overflow-hidden rounded-full bg-gray">
+                  <span className="h-2 flex-1 overflow-hidden rounded-full bg-[#e3e6ee]">
                     <span className="block h-full rounded-full" style={{ width: `${pct}%`, background: t.main }} />
                   </span>
                   <span className="text-xs font-bold" style={{ color: t.dark }}>
@@ -52,22 +55,23 @@ export default function CurriculumHome() {
           </div>
         );
         return ready ? (
-          <Link key={info.level} href={`/giao-trinh/cap?l=${info.level}`} className="btn3d block rounded-3xl border-2 border-cream-dark bg-white p-4">
+          <Link key={info.level} href={`/giao-trinh/cap?l=${info.level}`} className="glass block rounded-3xl p-4 active:scale-[0.99]">
             {body}
           </Link>
         ) : (
-          <div key={info.level} className="rounded-3xl bg-white/60 p-5 opacity-80 shadow-sm">
+          <div key={info.level} className="glass rounded-3xl /60 p-5 opacity-80 ">
             {body}
           </div>
         );
       })}
-      <Link href="/giao-trinh/file-nghe" className="mt-2 flex min-h-[64px] items-center justify-between rounded-2xl border border-gold-300 bg-gold-100 px-5 py-3">
-        <span className="text-base">
-          <b>🎵 File nghe của sách</b>
+      <Link href="/giao-trinh/file-nghe" className="glass mt-2 flex min-h-[64px] items-center gap-3 rounded-2xl px-4 py-3">
+        <BrandIcon name="listen" size={40} />
+        <span className="flex-1 text-base">
+          <b>File nghe của sách</b>
           <br />
           <span className="text-sm text-muted">Thêm MP3 giáo trình vào điện thoại để nghe trong từng bài</span>
         </span>
-        <span className="font-semibold text-red">→</span>
+        <span className="font-semibold text-brand-600">→</span>
       </Link>
     </div>
   );

@@ -1,6 +1,8 @@
 // Bản đồ bài học kiểu Duolingo: mỗi bài HSK là một "chặng", chia thành các nút nhỏ.
 // - Nút từ vựng: ~6 từ mới, học qua câu mẫu + bài tập.
-// - Nút cuối: ôn cả bài (đủ dạng bài, có ngữ pháp, sắp xếp câu, hỏi–đáp).
+// - Nút luyện nghe: nghe từ, nghe câu, nghe hỏi–đáp, nghe hội thoại.
+// - Nút luyện tập: điền từ, sắp xếp câu, ngữ pháp, dịch, hỏi–đáp.
+// - Nút cuối: ôn cả bài (trộn tất cả các dạng).
 import type { HskLesson } from "@/data/hsk-types";
 import type { VocabWord } from "@/data/vocab-types";
 import { getLevel, lessonKey, lessonWords } from "./hsk";
@@ -8,7 +10,7 @@ import type { AppState } from "./types";
 
 export const GROUP_SIZE = 6;
 
-export type PathNodeKind = "words" | "review";
+export type PathNodeKind = "words" | "listen" | "practice" | "review";
 
 export interface PathNode {
   key: string; // "L-N-p"
@@ -52,17 +54,19 @@ export function lessonNodes(level: number, lesson: HskLesson, startIndex = 0): P
       isLast: false,
     });
   }
-  nodes.push({
-    key: nodeKey(level, lesson.n, nodes.length),
-    level,
-    n: lesson.n,
-    part: nodes.length,
-    kind: "review",
-    index: startIndex + nodes.length,
-    words,
-    lessonKey: lessonKey(level, lesson.n),
-    isLast: true,
-  });
+  for (const kind of ["listen", "practice", "review"] as const) {
+    nodes.push({
+      key: nodeKey(level, lesson.n, nodes.length),
+      level,
+      n: lesson.n,
+      part: nodes.length,
+      kind,
+      index: startIndex + nodes.length,
+      words,
+      lessonKey: lessonKey(level, lesson.n),
+      isLast: kind === "review",
+    });
+  }
   return nodes;
 }
 
@@ -84,17 +88,27 @@ export function findNode(level: number, n: number, part: number): PathNode | und
 }
 
 /** Nút đã xong: đã làm xong nút, hoặc cả bài đã được đánh dấu học xong (cách học cũ) */
-export function isNodeDone(state: Pick<AppState, "pathDone" | "lessonsDone">, node: PathNode) {
+export function isNodeDone(state: Pick<AppState, "pathDone" | "lessonsDone">, node: Pick<PathNode, "key" | "lessonKey">) {
   return state.pathDone.includes(node.key) || state.lessonsDone.includes(node.lessonKey);
 }
 
-/** Chỉ số nút "đang học" (nút chưa xong đầu tiên) trong cấp; -1 nếu đã xong hết */
+/** Số phần từ mới của một bài (để ghi "Phần 1/3") */
+export function wordParts(nodes: PathNode[]) {
+  return nodes.filter((x) => x.kind === "words").length;
+}
+
+/** Chỉ số nút "nên học tiếp" (nút chưa xong đầu tiên) trong cấp; -1 nếu đã xong hết */
 export function currentIndex(state: Pick<AppState, "pathDone" | "lessonsDone">, units: PathUnit[]) {
   for (const u of units) for (const nd of u.nodes) if (!isNodeDone(state, nd)) return nd.index;
   return -1;
 }
 
 /** Cấp nên mở mặc định: cấp đã chọn, nếu chưa chọn thì cấp cao nhất đang học dở */
+/** Cấp đã có tiến độ (đã xong ít nhất một phần) */
+export function levelStarted(state: Pick<AppState, "pathDone" | "lessonsDone">, level: number) {
+  return state.pathDone.some((k) => k.startsWith(`${level}-`)) || state.lessonsDone.some((k) => k.startsWith(`hsk${level}-`));
+}
+
 export function defaultLevel(state: Pick<AppState, "pathLevel" | "pathDone" | "lessonsDone">) {
   if (state.pathLevel >= 1 && state.pathLevel <= 6) return state.pathLevel;
   let lv = 1;
@@ -106,8 +120,4 @@ export function defaultLevel(state: Pick<AppState, "pathLevel" | "pathDone" | "l
   return lv;
 }
 
-/** XP nhận được cho một nút */
-export function nodeXp(node: PathNode, redo: boolean, perfect: boolean) {
-  if (redo) return 5;
-  return (node.kind === "review" ? 15 : 10) + (perfect ? 5 : 0);
-}
+

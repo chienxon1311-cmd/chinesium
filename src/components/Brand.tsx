@@ -13,6 +13,7 @@ export function LogoMark({ size = 36 }: { size?: number }) {
 }
 
 export type BrandIconName =
+  // chức năng chính
   | "home"
   | "course"
   | "lesson"
@@ -24,9 +25,45 @@ export type BrandIconName =
   | "write"
   | "review"
   | "test"
-  | "trophy";
+  | "trophy"
+  // cấp HSK
+  | "hsk1"
+  | "hsk2"
+  | "hsk3"
+  | "hsk4"
+  | "hsk5"
+  | "hsk6"
+  // chủ đề
+  | "t-family"
+  | "t-food"
+  | "t-shopping"
+  | "t-travel"
+  | "t-time"
+  | "t-life"
+  | "t-study"
+  // minh hoạ
+  | "i-video"
+  | "i-books"
+  | "i-target"
+  | "i-idea"
+  // tiện ích & trạng thái
+  | "u-play"
+  | "u-pause"
+  | "u-volume"
+  | "u-mute"
+  | "u-repeat"
+  | "u-star"
+  | "u-bookmark"
+  | "u-correct"
+  | "u-wrong"
+  | "u-info"
+  | "u-help"
+  | "u-lock"
+  | "u-unlock"
+  | "u-fire"
+  | "u-bolt";
 
-/** Icon màu (bản to, có nền tròn kem) */
+/** Icon 3D trong bộ icon v2 (nền trong suốt, giữ tỉ lệ trong ô vuông) */
 export function BrandIcon({ name, size = 48, className = "" }: { name: BrandIconName; size?: number; className?: string }) {
   return (
     <Image
@@ -34,11 +71,34 @@ export function BrandIcon({ name, size = 48, className = "" }: { name: BrandIcon
       alt=""
       aria-hidden
       width={size}
-      height={Math.round(size * 0.8)}
+      height={size}
       unoptimized
       draggable={false}
       className={`select-none object-contain ${className}`}
+      style={{ width: size, height: size }}
     />
+  );
+}
+
+/** Icon đặt trong ô kính bo tròn */
+export function IconTile({
+  name,
+  size = 60,
+  tint,
+  className = "",
+}: {
+  name: BrandIconName;
+  size?: number;
+  tint?: string;
+  className?: string;
+}) {
+  return (
+    <span
+      className={`icon-tile inline-flex shrink-0 items-center justify-center rounded-[28%] ${className}`}
+      style={{ width: size, height: size, background: tint ? `linear-gradient(160deg, rgba(255,255,255,0.92), ${tint})` : undefined }}
+    >
+      <BrandIcon name={name} size={Math.round(size * 0.68)} />
+    </span>
   );
 }
 

@@ -5,23 +5,25 @@ import { Suspense, useState } from "react";
 import { getLesson, getLevel, lessonKey, lessonWords } from "@/lib/hsk";
 import { BookAudio } from "@/components/BookAudio";
 import { FlashcardDeck } from "@/components/FlashcardDeck";
-import { ContextLearning } from "@/components/ContextLearning";
-import { ListeningPractice } from "@/components/ListeningPractice";
+import { BrandIcon, type BrandIconName } from "@/components/Brand";
+import { Mascot } from "@/components/Mascot";
 import { QuizPractice } from "@/components/QuizPractice";
+import { lessonNodes, isNodeDone, wordParts } from "@/lib/path";
+import { levelTheme } from "@/lib/level-theme";
 import { WordRow } from "@/components/WordRow";
 import { Button, LinkButton } from "@/components/ui";
 import { ZhBlock } from "@/components/Zh";
 import { markLessonDone, useAppState, useHydrated } from "@/lib/store";
 
 type Tab = "context" | "words" | "grammar" | "quiz" | "listen" | "book" | "speak";
-const TABS: { id: Tab; label: string }[] = [
-  { id: "context", label: "📚 Học qua câu" },
-  { id: "words", label: "Từ vựng" },
-  { id: "grammar", label: "Ngữ pháp" },
-  { id: "quiz", label: "🎯 Luyện tập" },
-  { id: "listen", label: "Nghe" },
-  { id: "book", label: "MP3 sách" },
-  { id: "speak", label: "Nói" },
+const TABS: { id: Tab; label: string; icon: BrandIconName }[] = [
+  { id: "context", label: "Học", icon: "lesson" },
+  { id: "quiz", label: "Luyện tập", icon: "i-target" },
+  { id: "words", label: "Từ vựng", icon: "vocab" },
+  { id: "grammar", label: "Ngữ pháp", icon: "grammar" },
+  { id: "listen", label: "Nghe", icon: "listen" },
+  { id: "speak", label: "Nói", icon: "speak" },
+  { id: "book", label: "MP3 sách", icon: "u-play" },
 ];
 
 function LessonView() {
@@ -59,23 +61,30 @@ function LessonView() {
 
   return (
     <div>
-      <Link href={`/giao-trinh/cap?l=${level}`} className="mb-1 inline-block min-h-[44px] py-2 font-medium text-brand-700">
-        ← HSK {level}
-      </Link>
-      <p className="text-sm text-muted">
-        HSK {level} · Bài {n} · {lesson.topicVi}
-      </p>
-      <ZhBlock zh={lesson.titleZh} zhTrad={lesson.titleTrad} vi={lesson.titleVi} size="lg" showPinyin showVi className="mb-3" />
+      <div className="glass-strong mb-3 mt-1 flex items-center gap-3 rounded-3xl p-3">
+        <Link href={`/giao-trinh/cap?l=${level}`} aria-label={`Về HSK ${level}`} className="shrink-0">
+          <BrandIcon name={`hsk${level}` as BrandIconName} size={48} />
+        </Link>
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-bold uppercase tracking-wide" style={{ color: levelTheme(level).dark }}>
+            Bài {n} · {lesson.topicVi}
+          </p>
+          <ZhBlock zh={lesson.titleZh} zhTrad={lesson.titleTrad} vi={lesson.titleVi} size="md" showPinyin showVi />
+        </div>
+      </div>
 
-      <div className="sticky top-[57px] z-10 -mx-4 mb-4 overflow-x-auto bg-cream/95 px-4 py-2 backdrop-blur">
-        <div className="flex gap-1.5">
+      <div className="sticky top-[60px] z-10 -mx-4 mb-3 overflow-x-auto px-4 py-1.5">
+        <div className="glass-strong flex w-max gap-1 rounded-2xl p-1">
           {TABS.map((t) => (
             <button
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`min-h-[44px] shrink-0 rounded-full px-3 text-base font-medium ${tab === t.id ? "bg-brand-600 text-white" : "bg-white text-brand-700"}`}
+              className={`flex min-h-[42px] shrink-0 items-center gap-1 rounded-xl px-2.5 text-sm font-bold ${
+                tab === t.id ? "bg-white text-navy shadow-[0_4px_12px_rgba(36,54,107,0.14)]" : "text-muted"
+              }`}
             >
+              <BrandIcon name={t.icon} size={22} className={tab === t.id ? "" : "opacity-60 grayscale-[0.5]"} />
               {t.label}
             </button>
           ))}
@@ -87,7 +96,7 @@ function LessonView() {
           <Button className="min-h-[60px] text-lg" onClick={() => setCards(words.map((w) => w.id))}>
             📇 Học {words.length} từ bằng thẻ
           </Button>
-          <ul className="divide-y divide-cream-dark rounded-2xl bg-white shadow-sm">
+          <ul className="glass divide-y divide-cream-dark rounded-2xl ">
             {words.map((w) => (
               <li key={w.id}>
                 <WordRow word={w} onClick={() => setCards([w.id])} />
@@ -100,7 +109,7 @@ function LessonView() {
       {tab === "grammar" && (
         <div className="flex flex-col gap-3">
           {lesson.grammar.map((g, i) => (
-            <div key={i} className="rounded-3xl bg-white p-5 shadow-sm">
+            <div key={i} className="glass rounded-3xl p-5 ">
               <p className="text-lg font-semibold text-brand-800">
                 {i + 1}. {g.titleVi}
               </p>
@@ -112,7 +121,7 @@ function LessonView() {
               </div>
             </div>
           ))}
-          <div className="rounded-3xl bg-white p-5 shadow-sm">
+          <div className="glass rounded-3xl p-5 ">
             <p className="mb-2 text-lg font-semibold text-brand-800">Mẫu hỏi – đáp của bài</p>
             <div className="flex flex-col gap-4">
               {lesson.qa.map((q, i) => (
@@ -129,17 +138,17 @@ function LessonView() {
         </div>
       )}
 
-      {tab === "context" && <ContextLearning key={`${level}-${n}`} level={level} lesson={lesson} onDone={() => setTab("quiz")} />}
+      {tab === "context" && <LessonParts level={level} n={n} />}
 
-      {tab === "quiz" && <QuizPractice key={`${level}-${n}`} level={level} lesson={lesson} />}
+      {tab === "quiz" && <QuizPractice key={`${level}-${n}`} level={level} n={n} />}
 
-      {tab === "listen" && <ListeningPractice level={level} lesson={n} />}
+      {tab === "listen" && <LessonParts level={level} n={n} only="listen" />}
 
       {tab === "book" && <BookAudio level={level} lesson={n} />}
 
       {tab === "speak" && (
         <div className="flex flex-col gap-3">
-          <div className="rounded-3xl bg-white p-5 shadow-sm">
+          <div className="glass rounded-3xl p-5 ">
             <p className="text-base">
               Cô giáo AI sẽ trò chuyện với bạn bằng <b>từ vựng và mẫu câu của bài {n}</b>, hỏi từng câu ngắn để bạn tự trả lời.
             </p>
@@ -162,7 +171,7 @@ function LessonView() {
       <div className="mt-6 flex flex-col gap-2">
         {!done && hydrated && (
           <Button variant="secondary" onClick={() => markLessonDone(lessonKey(level, n))}>
-            ✓ Đánh dấu đã học xong bài này
+            Đánh dấu đã học xong bài này
           </Button>
         )}
         {next && (
@@ -180,5 +189,53 @@ export default function Page() {
     <Suspense fallback={<p className="p-6 text-center text-muted">Đang tải…</p>}>
       <LessonView />
     </Suspense>
+  );
+}
+
+/** Các phần học của bài (giống trên bản đồ): bấm là vào màn học toàn màn hình */
+function LessonParts({ level, n, only }: { level: number; n: number; only?: "listen" }) {
+  const state = useAppState();
+  const lesson = getLesson(level, n)!;
+  const nodes = lessonNodes(level, lesson).filter((x) => !only || x.kind === only);
+  const parts = wordParts(lessonNodes(level, lesson));
+  const t = levelTheme(level);
+  const ICON: Record<string, BrandIconName> = { words: "vocab", listen: "listen", practice: "write", review: "trophy" };
+  const TITLE: Record<string, string> = { listen: "Luyện nghe", practice: "Luyện tập câu", review: "Ôn cả bài" };
+  const DESC: Record<string, string> = {
+    listen: "Nghe từ · nghe câu · nghe hỏi–đáp · nghe hội thoại",
+    practice: "Điền từ · sắp xếp câu · ngữ pháp · dịch",
+    review: "Trộn tất cả các dạng",
+  };
+  return (
+    <div className="flex flex-col gap-2">
+      {!only && (
+        <div className="mb-1 flex items-center gap-2">
+          <Mascot mood="study" size={58} />
+          <p className="text-sm text-muted">Học từ mới qua câu mẫu + ngữ pháp, rồi luyện nghe, luyện câu và ôn cả bài. Không cần học theo thứ tự.</p>
+        </div>
+      )}
+      {nodes.map((nd) => {
+        const done = isNodeDone(state, nd);
+        return (
+          <Link
+            key={nd.key}
+            href={`/hoc?l=${level}&b=${n}&p=${nd.part}`}
+            className="glass flex min-h-[68px] items-center gap-3 rounded-2xl px-3 py-2 active:scale-[0.99]"
+            style={done ? { background: `linear-gradient(120deg, ${t.soft}, rgba(255,255,255,0.7))` } : undefined}
+          >
+            <BrandIcon name={ICON[nd.kind]} size={40} className={done ? "" : "opacity-60 grayscale"} />
+            <span className="min-w-0 flex-1">
+              <span className="block font-bold text-navy">{nd.kind === "words" ? `Phần ${nd.part + 1}/${parts}: Từ mới` : TITLE[nd.kind]}</span>
+              <span className={`block truncate text-sm text-muted ${nd.kind === "words" ? "han" : ""}`}>
+                {nd.kind === "words" ? nd.words.map((w) => w.zh).join("、") : DESC[nd.kind]}
+              </span>
+            </span>
+            <span className="text-sm font-bold" style={{ color: done ? t.dark : "#8a90a0" }}>
+              {done ? "Đã học" : "Học →"}
+            </span>
+          </Link>
+        );
+      })}
+    </div>
   );
 }

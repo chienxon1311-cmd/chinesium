@@ -379,7 +379,7 @@ export function LiveCall() {
         </div>
         {error && <Notice tone="error">{error}</Notice>}
 
-        <div className="rounded-3xl bg-white p-5 shadow-sm">
+        <div className="glass rounded-3xl p-5 ">
           <p className="mb-2 text-base font-semibold">Chủ đề</p>
           {hskLesson ? (
             <p className="text-lg">{topicLabel}</p>

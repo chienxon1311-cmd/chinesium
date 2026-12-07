@@ -512,7 +512,7 @@ export function SpeakingSession() {
             {hskLesson ? `${hskLesson.titleZh} · ${hskLesson.titleVi} — ${modeInfo.title}` : scenario ? scenario.descVi : modeInfo.desc}
           </p>
         </div>
-        <div className="mb-4 rounded-2xl bg-white p-4 text-base shadow-sm">
+        <div className="glass mb-4 rounded-2xl p-4 text-base ">
           <p className="mb-2 font-semibold text-brand-800">Cách học:</p>
           <ol className="list-decimal space-y-1 pl-5 text-ink">
             <li>Cô giáo AI nói trước bằng tiếng Trung.</li>
@@ -623,13 +623,13 @@ export function SpeakingSession() {
             ),
           )}
           {phase === "thinking" && (
-            <div className="flex items-center gap-2 self-start rounded-2xl bg-white px-4 py-3 text-muted shadow-sm">
+            <div className="glass flex items-center gap-2 self-start rounded-2xl px-4 py-3 text-muted ">
               <Spinner className="text-brand-500" /> Đang suy nghĩ…
             </div>
           )}
           {hintBox && <HintCard box={hintBox} />}
           {phase === "ending" && (
-            <div className="flex items-center gap-2 self-center rounded-2xl bg-white px-4 py-3 text-muted shadow-sm">
+            <div className="glass flex items-center gap-2 self-center rounded-2xl px-4 py-3 text-muted ">
               <Spinner className="text-brand-500" /> Đang tạo báo cáo buổi học…
             </div>
           )}
@@ -849,7 +849,7 @@ function AiBubble({
   return (
     <div className="w-full self-start">
       {turn.feedbackVi && <p className="mb-1 px-1 text-base italic text-brand-600">{turn.feedbackVi}</p>}
-      <div className={`rounded-3xl rounded-tl-md bg-white p-4 shadow-sm ${latest ? "ring-2 ring-brand-200" : ""}`}>
+      <div className={`glass rounded-3xl rounded-tl-md p-4 ${latest ? "ring-2 ring-brand-200" : ""}`}>
         <ZhBlock zh={turn.zh} vi={turn.vi} size={latest ? "lg" : "md"} showPinyin={showPinyin} showVi={showVi} />
       </div>
       {latest && (turn.hints?.length || turn.pattern) ? (
@@ -900,7 +900,7 @@ function LearnerBubble({
 function CorrectionCard({ turn }: { turn: SessionTurn }) {
   const c = turn.correction!;
   return (
-    <div className="mt-2 w-full rounded-2xl border border-cream-dark bg-white p-4 text-left shadow-sm">
+    <div className="glass mt-2 w-full rounded-2xl border border-cream-dark p-4 text-left ">
       <p className="text-sm text-muted">Bạn đã nói:</p>
       <p className="han mb-2 text-lg text-muted line-through decoration-danger-600/50">{c.original}</p>
       <p className="text-sm font-semibold text-brand-700">Nên nói:</p>
@@ -949,7 +949,7 @@ function HintCard({
 function HintChip({ h }: { h: HintKeyword }) {
   const { settings } = useAppState();
   return (
-    <div className="flex items-center gap-2 rounded-xl bg-white py-1 pr-1 pl-3 shadow-sm">
+    <div className="glass flex items-center gap-2 rounded-xl py-1 pr-1 pl-3 ">
       <div>
         <p className="han text-lg leading-tight">{convertScript(h.zh, settings.script)}</p>
         <p className="pinyin text-sm leading-tight">{toPinyin(h.zh)}</p>

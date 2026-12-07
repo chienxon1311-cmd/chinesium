@@ -1,15 +1,14 @@
 "use client";
 import Link from "next/link";
 import { useMemo } from "react";
-import { BrandIcon, CloudPattern, WavePattern, type BrandIconName } from "@/components/Brand";
-import { BookStack } from "@/components/BookStack";
+import { BrandIcon, CloudPattern, IconTile, type BrandIconName } from "@/components/Brand";
 import { LearningPath } from "@/components/LearningPath";
 import { Mascot } from "@/components/Mascot";
 import { HSK_LEVELS } from "@/data/hsk";
 import { lessonKey } from "@/lib/hsk";
 import { countDue } from "@/lib/learner";
 import { levelTheme } from "@/lib/level-theme";
-import { currentIndex, defaultLevel, levelUnits } from "@/lib/path";
+import { currentIndex, defaultLevel, levelStarted, levelUnits } from "@/lib/path";
 import { dayKey } from "@/lib/srs";
 import { setPathLevel, useAppState, useHydrated } from "@/lib/store";
 
@@ -19,11 +18,10 @@ export default function Home() {
   const name = state.settings.learnerName;
   const dueCount = hydrated ? countDue(state) : 0;
   const level = defaultLevel(state);
-  const xpToday = hydrated ? (state.xpDays[dayKey()] ?? 0) : 0;
+  const doneToday = hydrated ? (state.doneDays?.[dayKey()] ?? 0) : 0;
   const goal = state.settings.dailyGoal;
-  const reached = xpToday >= goal;
+  const reached = doneToday >= goal;
 
-  // phần đang học của cấp đang chọn (cho nút "Học tiếp")
   const units = useMemo(() => levelUnits(level), [level]);
   const cur = currentIndex(state, units);
   const curNode = units.flatMap((u) => u.nodes).find((nd) => nd.index === cur);
@@ -33,56 +31,59 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-5">
       {/* Hero */}
-      <section className="relative mt-1 overflow-hidden rounded-[28px] border border-cream-dark bg-gradient-to-br from-[#fff3e3] via-[#fff8ee] to-[#fde9e4] px-5 pb-5 pt-5">
-        <CloudPattern className="absolute -right-4 top-3 w-32 opacity-60" />
-        <WavePattern className="absolute -bottom-1 right-24 w-28 opacity-60" />
-        <div className="relative z-10 pr-[112px]">
-          <p className="text-sm font-semibold text-red">
+      <section className="glass-strong relative mt-1 overflow-hidden rounded-[28px] px-5 pb-5 pt-5">
+        <span className="pointer-events-none absolute -right-10 -top-12 h-48 w-48 rounded-full bg-[#e4e2fb] blur-2xl" />
+        <span className="pointer-events-none absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-[#fde3e1] blur-2xl" />
+        <CloudPattern className="absolute -right-2 top-3 w-28 opacity-50" color="#c9c3f2" />
+        <div className="relative z-10 pr-[118px]">
+          <p className="text-sm font-semibold text-brand-500">
             {hydrated ? greeting() : "Xin chào"}
             {name ? `, ${name}` : ""}!
           </p>
           <h1 className="mt-1 text-[1.3rem] font-extrabold leading-tight text-navy">Học tiếng Trung từ cơ bản đến nâng cao</h1>
-          <p className="mt-1.5 text-sm leading-snug text-muted">Lộ trình HSK 1–6, luyện nghe – nói – đọc – viết cùng bạn đồng hành dễ thương!</p>
+          <p className="mt-1.5 text-sm leading-snug text-muted">Lộ trình HSK 1–6, luyện nghe – nói – đọc – viết cùng bạn gấu trúc!</p>
         </div>
-        <Mascot mood="main" size={132} className="absolute -right-1 bottom-14 z-10" />
+        <Mascot mood="main" size={128} className="absolute -right-1 bottom-[68px] z-10" />
         {hydrated && curNode && curLesson ? (
           <Link
             href={`/hoc?l=${curNode.level}&b=${curNode.n}&p=${curNode.part}`}
-            className="btn3d relative z-10 mt-4 flex min-h-[56px] items-center justify-between gap-2 rounded-2xl border-red-dark bg-red px-4 text-white"
+            className="btn3d btn-primary relative z-10 mt-4 flex min-h-[56px] items-center justify-between gap-2 rounded-2xl px-4"
           >
             <span className="min-w-0">
               <span className="block text-base font-extrabold">{started ? "Học tiếp" : "Bắt đầu học ngay"}</span>
-              <span className="block truncate text-xs text-white/85">
+              <span className="block truncate text-xs text-white/80">
                 HSK {curNode.level} · Bài {curNode.n}: {curLesson.titleVi}
               </span>
             </span>
             <span className="text-2xl">→</span>
           </Link>
         ) : (
-          <Link
-            href="/giao-trinh"
-            className="btn3d relative z-10 mt-4 flex min-h-[56px] items-center justify-center rounded-2xl border-red-dark bg-red text-base font-extrabold text-white"
-          >
+          <Link href="/giao-trinh" className="btn3d btn-primary relative z-10 mt-4 flex min-h-[56px] items-center justify-center rounded-2xl text-base font-extrabold">
             Bắt đầu học ngay →
           </Link>
         )}
       </section>
 
-      {/* Mục tiêu hôm nay */}
-      <section className="flex items-center gap-3 rounded-3xl border border-cream-dark bg-white p-4 shadow-[0_2px_8px_rgba(11,21,41,0.05)]">
-        <Mascot mood={reached ? "cheer" : xpToday > 0 ? "confident" : "study"} size={64} className="shrink-0" />
+      {/* Mục tiêu hôm nay (tính bằng số phần học) */}
+      <section className="glass flex items-center gap-3 rounded-3xl p-3.5">
+        <Mascot mood={reached ? "trophy" : doneToday > 0 ? "confident" : "study"} size={66} className="shrink-0" />
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between gap-2">
             <p className="font-bold text-navy">Mục tiêu hôm nay</p>
-            <p className="text-sm font-bold text-red">
-              {xpToday}/{goal} XP
+            <p className="text-sm font-bold text-brand-600">
+              {Math.min(doneToday, goal)}/{goal} phần
             </p>
           </div>
-          <div className="mt-1.5 h-3 overflow-hidden rounded-full bg-gray">
-            <div className="h-full rounded-full bg-red transition-all" style={{ width: `${Math.min(100, (xpToday / goal) * 100)}%` }} />
+          <div className="mt-1.5 flex gap-1.5">
+            {Array.from({ length: goal }, (_, i) => (
+              <span
+                key={i}
+                className={`h-2.5 flex-1 rounded-full ${i < doneToday ? "bg-gradient-to-r from-[#45b47f] to-[#2e9e6a]" : "bg-[#e3e6ee]"}`}
+              />
+            ))}
           </div>
           <p className="mt-1 text-sm text-muted">
-            {reached ? "Đạt mục tiêu rồi, giỏi quá! 🎉" : xpToday > 0 ? `Còn ${goal - xpToday} XP nữa thôi, cố lên!` : "Học một phần nhỏ, chỉ khoảng 5 phút."}
+            {reached ? "Đạt mục tiêu rồi, giỏi quá! 🎉" : doneToday > 0 ? `Còn ${goal - doneToday} phần nữa thôi, cố lên!` : "Học một phần nhỏ, chỉ khoảng 5 phút."}
           </p>
         </div>
       </section>
@@ -103,7 +104,7 @@ export default function Home() {
       <section>
         <div className="mb-2 flex items-baseline justify-between">
           <h2 className="text-lg font-extrabold text-navy">Lộ trình HSK</h2>
-          <Link href="/giao-trinh" className="text-sm font-bold text-red">
+          <Link href="/giao-trinh" className="text-sm font-bold text-brand-600">
             Xem tất cả →
           </Link>
         </div>
@@ -126,12 +127,10 @@ function greeting() {
 function Shortcut({ href, icon, label, badge = 0 }: { href: string; icon: BrandIconName; label: string; badge?: number }) {
   return (
     <Link href={href} className="relative flex flex-col items-center gap-1 active:scale-95">
-      <span className="flex h-[62px] w-[62px] items-center justify-center">
-        <BrandIcon name={icon} size={62} />
-      </span>
+      <IconTile name={icon} size={62} />
       <span className="text-center text-xs font-semibold leading-tight text-navy">{label}</span>
       {badge > 0 && (
-        <span className="absolute right-1 top-0 min-w-[22px] rounded-full bg-red px-1.5 text-center text-xs font-bold leading-[22px] text-white ring-2 ring-cream">
+        <span className="absolute right-0 top-0 min-w-[22px] rounded-full bg-brand-600 px-1.5 text-center text-xs font-bold leading-[22px] text-white ring-2 ring-white">
           {badge > 99 ? "99+" : badge}
         </span>
       )}
@@ -139,6 +138,7 @@ function Shortcut({ href, icon, label, badge = 0 }: { href: string; icon: BrandI
   );
 }
 
+/** Huy hiệu HSK 1–6: cấp chưa học → không màu; cấp đang chọn có viền */
 function LevelPicker({ level }: { level: number }) {
   const state = useAppState();
   return (
@@ -146,6 +146,7 @@ function LevelPicker({ level }: { level: number }) {
       {HSK_LEVELS.map((lv) => {
         const t = levelTheme(lv.level);
         const done = lv.lessons.filter((l) => state.lessonsDone.includes(lessonKey(lv.level, l.n))).length;
+        const started = levelStarted(state, lv.level);
         const on = lv.level === level;
         return (
           <button
@@ -153,12 +154,11 @@ function LevelPicker({ level }: { level: number }) {
             type="button"
             onClick={() => setPathLevel(lv.level)}
             aria-pressed={on}
-            className="btn3d flex min-w-0 flex-col items-center gap-0.5 rounded-2xl border-2 px-2 pb-2 pt-2.5"
-            style={{ background: t.soft, borderColor: on ? t.main : "transparent", borderBottomColor: on ? t.dark : `${t.main}33` }}
+            className={`glass relative flex min-w-0 flex-col items-center gap-0.5 rounded-2xl px-2 pb-2 pt-2.5 transition ${on ? "ring-2 ring-offset-2 ring-offset-transparent" : ""}`}
+            style={on ? ({ ["--tw-ring-color" as string]: started ? t.main : "#9aa1b1" } as React.CSSProperties) : undefined}
           >
-            <BookStack color={t.main} dark={t.dark} size={34} />
-            <span className="text-base font-extrabold text-navy">HSK {lv.level}</span>
-            <span className="h-1.5 w-full overflow-hidden rounded-full bg-white/80">
+            <BrandIcon name={`hsk${lv.level}` as BrandIconName} size={46} className={started ? "" : "opacity-55 grayscale"} />
+            <span className="h-1.5 w-full overflow-hidden rounded-full bg-[#e3e6ee]">
               <span className="block h-full rounded-full" style={{ width: `${(done / lv.lessons.length) * 100}%`, background: t.main }} />
             </span>
             <span className="text-[0.7rem] font-medium text-muted">

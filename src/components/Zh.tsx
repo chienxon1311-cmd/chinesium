@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { convertScript, toPinyin } from "@/lib/chinese";
 import { sayZh, RATE_VALUE } from "@/lib/speech";
+import { BrandIcon } from "./Brand";
 import { useAppState } from "@/lib/store";
 
 const SIZE = {
@@ -78,11 +79,11 @@ export function SpeakerButton({
         await sayZh(text, rate ?? RATE_VALUE[settings.rate]);
         setPlaying(false);
       }}
-      className={`flex shrink-0 items-center justify-center rounded-full border border-brand-200 bg-white text-brand-600 shadow-sm active:scale-95 ${
+      className={`glass-strong flex shrink-0 items-center justify-center rounded-full active:scale-95 ${
         big ? "h-14 w-14" : "h-12 w-12"
-      } ${playing ? "bg-brand-50" : ""}`}
+      } ${playing ? "ring-2 ring-brand-200" : ""}`}
     >
-      <SpeakerIcon active={playing} />
+      <BrandIcon name="u-volume" size={big ? 30 : 26} className={playing ? "animate-pulse" : ""} />
     </button>
   );
 }

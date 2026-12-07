@@ -1,4 +1,6 @@
 "use client";
+import { BrandIcon } from "@/components/Brand";
+import { topicIcon } from "@/lib/icon-map";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { VOCAB } from "@/data/vocab";
@@ -49,7 +51,7 @@ export default function VocabHome() {
         </Link>
       )}
       {q.trim() ? (
-        <div className="rounded-2xl bg-white shadow-sm">
+        <div className="glass rounded-2xl ">
           {results.length ? (
             <ul className="divide-y divide-cream-dark">
               {results.map((w) => (
@@ -72,11 +74,9 @@ export default function VocabHome() {
               <li key={t.id}>
                 <Link
                   href={`/tu-vung/chu-de?id=${t.id}`}
-                  className="flex min-h-[128px] flex-col justify-between rounded-3xl bg-white p-4 shadow-sm active:bg-brand-50"
+                  className="glass flex min-h-[128px] flex-col justify-between rounded-3xl p-4 active:scale-[0.99]"
                 >
-                  <span className="text-3xl" aria-hidden>
-                    {t.icon}
-                  </span>
+                  <BrandIcon name={topicIcon(t.id)} size={44} />
                   <span>
                     <span className="block text-base font-semibold leading-tight text-brand-800">{t.titleVi}</span>
                     <span className="mt-1 block text-sm text-muted">

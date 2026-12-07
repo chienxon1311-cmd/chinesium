@@ -1,9 +1,9 @@
 // Tạo chuỗi bước cho một lượt học kiểu Duolingo từ một nút trên bản đồ.
 import type { HskGrammar } from "@/data/hsk-types";
 import type { VocabWord } from "@/data/vocab-types";
-import { getLesson, lessonWords } from "./hsk";
+import { buildListening, getLesson, lessonWords, type ListeningItem } from "./hsk";
 import type { PathNode } from "./path";
-import { buildQuiz, clozeFor, grammarForWord, orderFor, shuffle, wordChoice, type Question } from "./quiz";
+import { buildQuiz, clozeFor, grammarForWord, orderFor, shuffle, wordChoice, type ChoiceQuestion, type Question, type QuizType } from "./quiz";
 
 export type SessionStep =
   | { kind: "teach"; id: string; w: VocabWord; g?: HskGrammar }
@@ -18,9 +18,20 @@ export function buildSession(node: PathNode, redo: boolean, rnd: () => number = 
   const all = lessonWords(lesson);
   const pool = all.length >= 4 ? all : node.words;
 
-  if (node.kind === "review") {
-    const qs = buildQuiz(node.level, lesson, ["cloze", "order", "grammar", "listen", "translate", "qa", "zh2vi"], 14, rnd);
+  if (node.kind === "listen") {
+    return buildListening(node.level, node.n, ["word", "sentence", "qa", "dialogue"], 10, rnd).map((it) => {
+      const q = listeningQuestion(it);
+      return { kind: "q", id: q.id, q };
+    });
+  }
+  if (node.kind === "practice") {
+    const qs = buildQuiz(node.level, lesson, ["cloze", "order", "grammar", "translate", "qa"], 10, rnd);
     return qs.map((q) => ({ kind: "q", id: q.id, q }));
+  }
+  if (node.kind === "review") {
+    const listen = buildListening(node.level, node.n, ["sentence", "dialogue"], 3, rnd).map(listeningQuestion);
+    const qs = buildQuiz(node.level, lesson, ["cloze", "order", "grammar", "listen", "translate", "qa", "zh2vi"], 10, rnd);
+    return shuffle([...qs, ...listen], rnd).map((q) => ({ kind: "q", id: q.id, q }));
   }
 
   const steps: SessionStep[] = [];
@@ -70,3 +81,28 @@ export function buildSession(node: PathNode, redo: boolean, rnd: () => number = 
 
 export const PRAISE = ["Tuyệt vời!", "Giỏi quá!", "Chính xác!", "Hay lắm!", "Đúng rồi!", "Xuất sắc!"];
 export const COMFORT = ["Chưa đúng rồi", "Không sao, nhớ lại nhé", "Sai một chút thôi"];
+
+/** Đổi câu luyện nghe (giáo trình) thành câu hỏi chọn đáp án có phần nghe */
+export function listeningQuestion(it: ListeningItem): ChoiceQuestion {
+  return {
+    kind: "choice",
+    id: `ln:${it.id}`,
+    type: "listen",
+    promptVi: it.promptVi,
+    audio: it.audio,
+    options: it.options,
+    answer: it.answer,
+    explain: {
+      zh: it.reveal.map((r) => (r.who ? `${r.who}：${r.zh}` : r.zh)).join("\n"),
+      vi: it.reveal.map((r) => r.vi).filter(Boolean).join(" / "),
+    },
+    wordId: it.wordId,
+  };
+}
+
+/** Lượt luyện tập tự chọn dạng bài (từ tab Luyện tập trong trang bài) */
+export function buildPracticeSession(level: number, n: number, types: QuizType[], rnd: () => number = Math.random): SessionStep[] {
+  const lesson = getLesson(level, n);
+  if (!lesson) return [];
+  return buildQuiz(level, lesson, types, 10, rnd).map((q) => ({ kind: "q", id: q.id, q }));
+}

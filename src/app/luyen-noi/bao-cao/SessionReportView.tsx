@@ -205,7 +205,7 @@ export function SessionReportView() {
         </Card>
       )}
 
-      <details className="rounded-3xl bg-white p-5 shadow-sm">
+      <details className="glass rounded-3xl p-5 ">
         <summary className="cursor-pointer text-lg font-semibold text-brand-800">Xem lại toàn bộ hội thoại</summary>
         <ul className="mt-3 flex flex-col gap-2">
           {session.turns.map((t) => (
@@ -263,7 +263,7 @@ async function createReport(s: SpeakingSession): Promise<string | null> {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-white p-3 text-center shadow-sm">
+    <div className="glass rounded-2xl p-3 text-center ">
       <p className="text-2xl font-bold text-brand-700">{value}</p>
       <p className="text-sm text-muted">{label}</p>
     </div>

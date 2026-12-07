@@ -1,4 +1,6 @@
 "use client";
+import { topicIcon } from "@/lib/icon-map";
+import { BrandIcon } from "@/components/Brand";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -56,8 +58,8 @@ export function TopicView() {
       <Link href="/tu-vung" className="mb-1 inline-block min-h-[44px] py-2 font-medium text-brand-700">
         ← Tất cả chủ đề
       </Link>
-      <h1 className="text-2xl font-bold text-brand-800">
-        {topic.icon} {topic.titleVi}
+      <h1 className="flex items-center gap-2 text-2xl font-bold text-brand-800">
+        <BrandIcon name={topicIcon(topic.id)} size={40} /> {topic.titleVi}
       </h1>
       <p className="mb-4 text-base text-muted">{words.length} từ</p>
 
@@ -88,7 +90,7 @@ export function TopicView() {
           { value: "known", label: "Đã nhớ" },
         ]}
       />
-      <ul className="mt-3 divide-y divide-cream-dark rounded-2xl bg-white shadow-sm">
+      <ul className="glass mt-3 divide-y divide-cream-dark rounded-2xl ">
         {filtered.map((w) => (
           <li key={w.id}>
             <WordRow word={w} onClick={() => setStudying([w.id])} />

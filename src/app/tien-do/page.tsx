@@ -1,5 +1,7 @@
 "use client";
 // Trang tiến độ: mọi con số đều tính từ dữ liệu học thật trên máy, không tự tạo điểm số.
+import { topicIcon } from "@/lib/icon-map";
+import { BrandIcon } from "@/components/Brand";
 import { VOCAB } from "@/data/vocab";
 import { VOCAB_TOPICS } from "@/data/vocab-types";
 import { PATH } from "@/data/path";
@@ -66,8 +68,8 @@ export default function ProgressPage() {
         {topicsDone.length ? (
           <div className="flex flex-wrap gap-2">
             {topicsDone.map((t) => (
-              <span key={t.id} className="rounded-full bg-gold-100 px-3 py-1 text-base">
-                {t.icon} {t.titleVi}
+              <span key={t.id} className="glass-strong flex items-center gap-1.5 rounded-full py-1 pl-1.5 pr-3 text-base">
+                <BrandIcon name={topicIcon(t.id)} size={24} /> {t.titleVi}
               </span>
             ))}
           </div>
@@ -114,7 +116,7 @@ export default function ProgressPage() {
 
 function Big({ value, label }: { value: number; label: string }) {
   return (
-    <div className="rounded-3xl bg-white p-4 shadow-sm">
+    <div className="glass rounded-3xl p-4 ">
       <p className="text-3xl font-bold text-brand-700">{value}</p>
       <p className="text-sm text-muted">{label}</p>
     </div>

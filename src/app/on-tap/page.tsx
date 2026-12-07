@@ -1,4 +1,6 @@
 "use client";
+import { topicIcon } from "@/lib/icon-map";
+import { BrandIcon } from "@/components/Brand";
 import { useState } from "react";
 import { VOCAB } from "@/data/vocab";
 import { VOCAB_TOPICS } from "@/data/vocab-types";
@@ -123,8 +125,8 @@ export default function ReviewPage() {
             {weakTopics.map(({ t, n }) => (
               <li key={t.id}>
                 <LinkButton href={`/tu-vung/chu-de?id=${t.id}`} variant="secondary" className="w-full justify-between">
-                  <span>
-                    {t.icon} {t.titleVi}
+                  <span className="flex items-center gap-2">
+                    <BrandIcon name={topicIcon(t.id)} size={28} /> {t.titleVi}
                   </span>
                   <span className="text-sm text-danger-600">{n} từ cần ôn</span>
                 </LinkButton>

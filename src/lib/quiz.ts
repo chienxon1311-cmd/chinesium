@@ -30,6 +30,8 @@ export interface ChoiceQuestion {
   answer: number;
   explain: { zh?: string; vi?: string; noteVi?: string };
   wordId?: string;
+  /** Câu nghe: các câu sẽ đọc lên (hội thoại A/B), câu hỏi nằm ở promptVi */
+  audio?: { zh: string; who?: "A" | "B" }[];
 }
 
 export interface OrderQuestion {

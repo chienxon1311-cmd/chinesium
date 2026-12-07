@@ -4,10 +4,10 @@ import type { ReactNode } from "react";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 const VARIANT: Record<Variant, string> = {
-  primary: "btn3d border-red-dark bg-red text-white disabled:border-gray disabled:bg-gray disabled:text-muted",
-  secondary: "btn3d border-2 border-cream-dark bg-white text-navy disabled:opacity-50",
-  ghost: "text-red active:bg-brand-50 disabled:opacity-50",
-  danger: "btn3d border-2 border-danger-600/30 bg-white text-danger-600",
+  primary: "btn3d btn-primary",
+  secondary: "btn3d glass-strong !border-b-[#d6dbe8] text-navy disabled:opacity-50",
+  ghost: "text-brand-600 active:bg-brand-50 disabled:opacity-50",
+  danger: "btn3d glass-strong !border-b-[#efc4c4] text-danger-600",
 };
 
 export function Button({
@@ -49,7 +49,7 @@ export function LinkButton({
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-3xl border border-cream-dark bg-white p-5 shadow-[0_2px_8px_rgba(11,21,41,0.05)] ${className}`}>{children}</div>;
+  return <div className={`glass rounded-3xl p-5 ${className}`}>{children}</div>;
 }
 
 export function PageTitle({ title, subtitle }: { title: string; subtitle?: string }) {
@@ -73,8 +73,8 @@ export function Notice({
   const t = {
     info: "bg-[#eef1f7] text-navy border-gray",
     warn: "bg-gold-100 text-ink border-gold-300",
-    error: "bg-danger-50 text-danger-600 border-danger-600/20",
-    success: "bg-mint text-green-dark border-green/20",
+    error: "bg-[#fde3e1] text-danger-600 border-danger-600/25",
+    success: "bg-[#dcf4e7] text-green-dark border-green/30",
   }[tone];
   return (
     <div role={tone === "error" ? "alert" : undefined} className={`rounded-2xl border px-4 py-3 text-base ${t} ${className}`}>
@@ -114,7 +114,7 @@ export function Toggle({
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={`relative h-8 w-14 shrink-0 rounded-full transition ${checked ? "bg-red" : "bg-gray"}`}
+        className={`relative h-8 w-14 shrink-0 rounded-full transition ${checked ? "bg-brand-600" : "bg-[#d9dde6]"}`}
       >
         <span className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all ${checked ? "left-7" : "left-1"}`} />
       </button>
@@ -132,14 +132,14 @@ export function Segmented<T extends string | number>({
   onChange: (v: T) => void;
 }) {
   return (
-    <div className="flex gap-1 rounded-2xl bg-gray p-1">
+    <div className="flex gap-1 rounded-2xl bg-[#e9ecf3]/80 p-1">
       {options.map((o) => (
         <button
           key={String(o.value)}
           type="button"
           onClick={() => onChange(o.value)}
           className={`min-h-[48px] flex-1 rounded-xl px-2 text-base font-medium ${
-            value === o.value ? "bg-white font-bold text-red shadow-sm" : "text-muted"
+            value === o.value ? "bg-white font-bold text-brand-600 shadow-[0_4px_12px_rgba(36,54,107,0.12)]" : "text-muted"
           }`}
           aria-pressed={value === o.value}
         >

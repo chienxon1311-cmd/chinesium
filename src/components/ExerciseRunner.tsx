@@ -71,7 +71,7 @@ export function ExerciseRunner({ ex, onNext }: { ex: Exercise; onNext: () => voi
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="rounded-3xl bg-white p-5 shadow-sm">
+      <div className="glass rounded-3xl p-5 ">
         <p className="text-sm text-muted">Đề bài</p>
         <p className="text-xl font-semibold text-brand-800">{ex.promptVi}</p>
         {ex.hintWords && ex.hintWords.length > 0 && (
@@ -170,7 +170,7 @@ function Reorder({ ex, onCheck }: { ex: ReorderEx; onCheck: (text: string) => vo
             type="button"
             disabled={picked.includes(i)}
             onClick={() => setPicked((p) => [...p, i])}
-            className="han min-h-[56px] rounded-xl border border-brand-200 bg-white px-4 text-2xl shadow-sm disabled:opacity-25"
+            className="glass han min-h-[56px] rounded-xl border border-brand-200 px-4 text-2xl disabled:opacity-25"
           >
             {convertScript(t, settings.script)}
           </button>
@@ -198,14 +198,14 @@ function Choice({
   return (
     <div className="flex flex-col gap-3">
       {sentence && (
-        <p className="han rounded-2xl bg-white p-4 text-center text-3xl shadow-sm">{convertScript(sentence, settings.script)}</p>
+        <p className="glass han rounded-2xl p-4 text-center text-3xl ">{convertScript(sentence, settings.script)}</p>
       )}
       {options.map((o) => (
         <button
           key={o}
           type="button"
           onClick={() => onPick(o)}
-          className="han min-h-[64px] rounded-2xl border border-brand-200 bg-white px-4 text-left text-2xl shadow-sm active:bg-brand-50"
+          className="glass han min-h-[64px] rounded-2xl border border-brand-200 px-4 text-left text-2xl active:bg-brand-50"
         >
           {convertScript(o, settings.script)}
         </button>
@@ -270,7 +270,7 @@ function Speak({ checking, onResult }: { checking: boolean; onResult: (t: string
 
   return (
     <div className="flex flex-col items-center gap-3">
-      <div className="min-h-[3rem] w-full rounded-2xl bg-white p-3 text-center shadow-sm">
+      <div className="glass min-h-[3rem] w-full rounded-2xl p-3 text-center ">
         <span className="han text-2xl">{partial || (state === "listening" ? "…" : "")}</span>
       </div>
       {err && <Notice tone="error">{err}</Notice>}
@@ -337,18 +337,18 @@ function Result({ ex, outcome }: { ex: Exercise; outcome: Outcome }) {
     <div className="flex flex-col gap-3">
       {correct === true && (
         <Notice tone="success">
-          ✓ <b>Chính xác!</b> {ai?.explanationVi ?? "Làm tốt lắm!"}
+          <b>Chính xác!</b> {ai?.explanationVi ?? "Làm tốt lắm!"}
         </Notice>
       )}
       {correct === false && (
         <Notice tone="error">
-          ✗ <b>Chưa đúng.</b> {ai?.explanationVi ?? "Xem đáp án và giải thích bên dưới nhé."}
+          <b>Chưa đúng.</b> {ai?.explanationVi ?? "Xem đáp án và giải thích bên dưới nhé."}
         </Notice>
       )}
       {correct === null && <Notice tone="warn">{aiError} Hãy tự so sánh câu của bạn với đáp án mẫu.</Notice>}
 
       {learner && (
-        <div className="rounded-2xl bg-white p-4 shadow-sm">
+        <div className="glass rounded-2xl p-4 ">
           <p className="text-sm text-muted">Câu của bạn</p>
           <p className="han text-2xl">{convertScript(learner, settings.script)}</p>
           {ai?.learnerMeaningVi && <p className="text-base text-muted">Nghĩa: {ai.learnerMeaningVi}</p>}
@@ -361,7 +361,7 @@ function Result({ ex, outcome }: { ex: Exercise; outcome: Outcome }) {
         </div>
       )}
 
-      <div className="rounded-2xl bg-white p-4 shadow-sm">
+      <div className="glass rounded-2xl p-4 ">
         <p className="text-sm font-semibold text-brand-700">{ex.type === "make" ? "Câu mẫu tham khảo" : "Đáp án đúng"}</p>
         <ZhBlock
           zh={ex.type === "fill" ? ex.sentence.replace("＿＿", ex.answerZh) : ex.answerZh}

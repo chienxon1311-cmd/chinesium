@@ -1,4 +1,6 @@
 "use client";
+import { BrandIcon } from "@/components/Brand";
+import { topicIcon, modeIcon } from "@/lib/icon-map";
 import Link from "next/link";
 import { Mascot } from "@/components/Mascot";
 import { useState } from "react";
@@ -32,7 +34,7 @@ export default function SpeakingHome() {
         {mode === "guided" && (
           <Link
             href={`/luyen-noi/buoi-hoc?mode=guided`}
-            className="mb-3 flex min-h-[64px] items-center gap-3 rounded-2xl bg-white p-4 shadow-sm active:bg-brand-50"
+            className="glass mb-3 flex min-h-[64px] items-center gap-3 rounded-2xl p-4 active:bg-brand-50"
           >
             <span className="text-2xl">🌱</span>
             <span className="text-lg font-semibold">Chủ đề đời sống hằng ngày</span>
@@ -43,11 +45,9 @@ export default function SpeakingHome() {
             <li key={s.id}>
               <Link
                 href={`/luyen-noi/buoi-hoc?mode=${mode}&topic=${s.id}`}
-                className="flex min-h-[72px] items-center gap-3 rounded-2xl bg-white p-4 shadow-sm active:bg-brand-50"
+                className="glass flex min-h-[72px] items-center gap-3 rounded-2xl p-4 active:scale-[0.99]"
               >
-                <span className="text-3xl" aria-hidden>
-                  {s.icon}
-                </span>
+                <BrandIcon name={topicIcon(s.id)} size={42} />
                 <span>
                   <span className="block text-lg font-semibold">{s.titleVi}</span>
                   <span className="block text-sm text-muted">{s.descVi}</span>
@@ -74,23 +74,21 @@ export default function SpeakingHome() {
       )}
       <Link
         href="/luyen-noi/goi-dien"
-        className="relative mb-3 flex min-h-[150px] items-center overflow-hidden rounded-3xl bg-navy p-5 text-white shadow-md active:scale-[0.99]"
+        className="relative mb-3 flex min-h-[150px] items-center overflow-hidden rounded-3xl bg-gradient-to-br from-[#24366b] via-[#1a2850] to-[#0b1529] p-5 text-white shadow-[0_14px_30px_rgba(11,21,41,0.3)] active:scale-[0.99]"
       >
         <span className="relative z-10 max-w-[62%]">
           <span className="mb-2 inline-block rounded-full bg-yellow px-2.5 py-0.5 text-xs font-extrabold text-navy">✨ MỚI</span>
           <span className="block text-xl font-extrabold leading-tight">Gọi điện với cô giáo</span>
           <span className="mt-1 block text-sm text-white/80">Nói chuyện liên tục như gọi điện thật, cô giáo nghe và sửa lỗi ngay</span>
-          <span className="mt-3 inline-flex h-11 items-center gap-2 rounded-full bg-red px-4 text-sm font-bold">📞 Gọi ngay</span>
+          <span className="mt-3 inline-flex h-11 items-center gap-2 rounded-full bg-white/90 px-4 text-sm font-bold text-navy">Gọi ngay →</span>
         </span>
-        <Mascot mood="confident" size={140} className="absolute -bottom-2 -right-3" />
+        <Mascot mood="speak" size={150} className="absolute -bottom-2 -right-3" />
       </Link>
       <ul className="grid grid-cols-1 gap-3">
         {MODES.map((m) => {
           const content = (
             <>
-              <span className="text-3xl" aria-hidden>
-                {m.icon}
-              </span>
+              <BrandIcon name={modeIcon(m.id)} size={46} />
               <span>
                 <span className="block text-lg font-semibold text-brand-800">{m.title}</span>
                 <span className="block text-base text-muted">{m.desc}</span>
@@ -98,7 +96,7 @@ export default function SpeakingHome() {
             </>
           );
           const cls =
-            "flex min-h-[88px] w-full items-center gap-4 rounded-3xl bg-white p-5 text-left shadow-sm active:bg-brand-50";
+            "glass flex min-h-[88px] w-full items-center gap-4 rounded-3xl p-5 text-left active:scale-[0.99]";
           return (
             <li key={m.id}>
               {m.id === "scenario" || m.id === "guided" ? (
@@ -132,7 +130,7 @@ function RecentSessions() {
   return (
     <section className="mt-8">
       <h2 className="mb-2 text-lg font-semibold text-brand-800">Các buổi gần đây</h2>
-      <ul className="divide-y divide-cream-dark rounded-2xl bg-white shadow-sm">
+      <ul className="glass divide-y divide-cream-dark rounded-2xl ">
         {done.map((s) => (
           <li key={s.id}>
             <Link href={`/luyen-noi/bao-cao?id=${s.id}`} className="flex min-h-[60px] items-center justify-between px-4 py-3">

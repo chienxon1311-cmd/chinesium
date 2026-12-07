@@ -1,16 +1,20 @@
 "use client";
-// Bản đồ bài học kiểu Duolingo: đường zig-zag các nút tròn, chia chặng theo từng bài HSK.
+// Bản đồ bài học: đường zig-zag các nút tròn, chia chặng theo từng bài HSK.
+// Không khoá bài: học vượt thoải mái. Nút/bài chưa học → không màu (xám); đã học → màu của cấp.
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { convertScript } from "@/lib/chinese";
-import { currentIndex, isNodeDone, levelUnits, nodeXp, type PathNode } from "@/lib/path";
+import { levelTheme, type LevelTheme } from "@/lib/level-theme";
+import { currentIndex, isNodeDone, levelUnits, wordParts, type PathNode } from "@/lib/path";
 import { playSfx, unlockSfx } from "@/lib/sfx";
 import { setPathLevel, useAppState } from "@/lib/store";
-import { BrandIcon } from "./Brand";
-import { levelTheme, NAVY_THEME } from "@/lib/level-theme";
-import { Mascot } from "./Mascot";
+import { BrandIcon, type BrandIconName } from "./Brand";
+import { Mascot, type MascotMood } from "./Mascot";
 
 const OFFSETS = [0, 46, 70, 46, 0, -46, -70, -46];
+const KIND_ICON: Record<PathNode["kind"], BrandIconName | null> = { words: null, listen: "listen", practice: "write", review: "trophy" };
+const KIND_LABEL: Record<PathNode["kind"], string> = { words: "Từ mới", listen: "Luyện nghe", practice: "Luyện tập câu", review: "Ôn cả bài" };
+const MOODS: MascotMood[] = ["happy", "study", "confident", "listen", "speak"];
 
 export function LearningPath({ level }: { level: number }) {
   const state = useAppState();
@@ -18,8 +22,8 @@ export function LearningPath({ level }: { level: number }) {
   const cur = currentIndex(state, units);
   const [open, setOpen] = useState<string | null>(null);
   const curRef = useRef<HTMLDivElement>(null);
+  const t = levelTheme(level);
 
-  // cuộn tới nút đang học (khi đã học qua vài nút)
   useEffect(() => {
     if (cur > 0) curRef.current?.scrollIntoView({ block: "center" });
   }, [level, cur]);
@@ -27,70 +31,69 @@ export function LearningPath({ level }: { level: number }) {
   return (
     <div className="flex flex-col gap-2 pb-6" onPointerDown={unlockSfx}>
       {units.map((u, ui) => {
-        const t = ui % 2 === 0 ? levelTheme(level) : NAVY_THEME;
-        const color = { bg: t.main, shadow: t.dark };
-        const parts = u.nodes.length - 1;
+        const doneCount = u.nodes.filter((nd) => isNodeDone(state, nd)).length;
+        const started = doneCount > 0;
+        const parts = wordParts(u.nodes);
         return (
           <section key={u.lesson.n} className="flex flex-col">
-            {/* băng tên chặng */}
+            {/* băng tên bài: chưa học → không màu */}
             <div
-              className="mt-4 flex items-center gap-3 rounded-2xl px-4 py-3 text-white"
-              style={{ background: color.bg, boxShadow: `0 5px 0 ${color.shadow}` }}
+              className="glass-strong mt-4 flex items-center gap-3 overflow-hidden rounded-2xl py-2.5 pl-2.5 pr-3"
+              style={started ? { background: `linear-gradient(120deg, ${t.soft}f2, rgba(255,255,255,0.82))` } : undefined}
             >
+              <span
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold text-white"
+                style={{ background: started ? `linear-gradient(160deg, ${t.main}, ${t.dark})` : "linear-gradient(160deg,#c9ced8,#aab1bf)" }}
+              >
+                {u.lesson.n}
+              </span>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-extrabold uppercase tracking-wider opacity-85">
-                  HSK {level} · Bài {u.lesson.n}
+                <p className="text-[0.7rem] font-extrabold uppercase tracking-wider" style={{ color: started ? t.dark : "#8a90a0" }}>
+                  HSK {level} · Bài {u.lesson.n} · {doneCount}/{u.nodes.length}
                 </p>
-                <p className="text-lg font-bold leading-snug">{u.lesson.titleVi}</p>
-                <p className="han text-base opacity-90">{convertScript(u.lesson.titleZh, state.settings.script)}</p>
+                <p className="truncate text-base font-bold leading-snug text-navy">{u.lesson.titleVi}</p>
+                <p className="han truncate text-sm text-muted">{convertScript(u.lesson.titleZh, state.settings.script)}</p>
               </div>
               <Link
                 href={`/giao-trinh/bai?l=${level}&b=${u.lesson.n}`}
-                className="flex shrink-0 flex-col items-center rounded-xl border-2 border-white/40 px-2.5 py-1.5 text-xs font-bold active:bg-white/20"
+                className="icon-tile flex shrink-0 flex-col items-center rounded-xl px-2 py-1 text-[0.65rem] font-bold text-navy"
               >
-                <span className="text-xl">📖</span>
+                <BrandIcon name="lesson" size={26} />
                 Sách
               </Link>
             </div>
 
-            {/* các nút */}
             <div className="relative flex flex-col items-center gap-9 pb-2 pt-12">
               {u.nodes.map((nd, k) => {
                 const done = isNodeDone(state, nd);
                 const isCur = nd.index === cur;
-                const locked = !done && !isCur && (cur === -1 ? false : nd.index > cur);
                 const off = OFFSETS[k % OFFSETS.length];
                 return (
                   <div key={nd.key} ref={isCur ? curRef : undefined} className="flex w-full flex-col items-center">
                     <div className="relative" style={{ transform: `translateX(${off}px)` }}>
                       {isCur && (
-                        <span className="animate-bob absolute -top-11 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border-2 border-cream-dark bg-white px-3 py-1.5 text-sm font-extrabold" style={{ color: color.bg }}>
-                          {done ? "ÔN LẠI" : "BẮT ĐẦU"}
-                          <span className="absolute -bottom-[7px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b-2 border-r-2 border-cream-dark bg-white" />
+                        <span className="glass-strong animate-bob absolute -top-11 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-xl px-3 py-1.5 text-sm font-extrabold text-brand-600">
+                          {cur === 0 && !started ? "BẮT ĐẦU" : "HỌC TIẾP"}
+                          <span className="absolute -bottom-[6px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-white/90" />
                         </span>
                       )}
-                      {isCur && (
-                        <span className="animate-node-ring absolute -inset-2.5 rounded-full border-[6px]" style={{ borderColor: `${color.bg}55` }} />
-                      )}
+                      {isCur && <span className="animate-node-ring absolute -inset-2.5 rounded-full border-[5px]" style={{ borderColor: `${t.main}55` }} />}
                       <NodeButton
                         nd={nd}
                         done={done}
-                        locked={locked}
-                        color={color}
+                        t={t}
                         onClick={() => {
                           playSfx("tap");
                           setOpen(open === nd.key ? null : nd.key);
                         }}
                       />
                       {isCur && (
-                        <div className={`pointer-events-none absolute top-0 ${off >= 0 ? "-left-28" : "-right-28"}`}>
-                          <Mascot mood={ui % 3 === 0 ? "happy" : ui % 3 === 1 ? "study" : "confident"} size={88} className="animate-bob" />
+                        <div className={`pointer-events-none absolute -top-3 ${off >= 0 ? "-left-[120px]" : "-right-[120px]"}`}>
+                          <Mascot mood={MOODS[ui % MOODS.length]} size={100} className="animate-bob" />
                         </div>
                       )}
                     </div>
-                    {open === nd.key && (
-                      <NodePopover nd={nd} parts={parts} done={done} locked={locked} color={color} onClose={() => setOpen(null)} />
-                    )}
+                    {open === nd.key && <NodePopover nd={nd} parts={parts} done={done} t={t} onClose={() => setOpen(null)} />}
                   </div>
                 );
               })}
@@ -100,9 +103,9 @@ export function LearningPath({ level }: { level: number }) {
       })}
 
       {units.length > 0 && (
-        <div className="mt-6 flex flex-col items-center gap-3 rounded-3xl border-2 border-cream-dark bg-white p-6 text-center">
-          <BrandIcon name="trophy" size={90} />
-          <p className="text-xl font-bold text-brand-800">{cur === -1 ? `Đã hoàn thành HSK ${level}!` : `Đích đến: hoàn thành HSK ${level}`}</p>
+        <div className="glass-strong mt-6 flex flex-col items-center gap-3 rounded-3xl p-6 text-center">
+          <Mascot mood="trophy" size={120} className={cur === -1 ? "" : "opacity-60 grayscale"} />
+          <p className="text-xl font-bold text-navy">{cur === -1 ? `Đã hoàn thành HSK ${level}!` : `Đích đến: hoàn thành HSK ${level}`}</p>
           {level < 6 && (
             <button
               type="button"
@@ -110,9 +113,9 @@ export function LearningPath({ level }: { level: number }) {
                 setPathLevel(level + 1);
                 window.scrollTo({ top: 0 });
               }}
-              className="btn3d min-h-[52px] rounded-2xl border-red-dark bg-red px-6 font-extrabold text-white"
+              className="btn3d btn-primary min-h-[52px] rounded-2xl px-6 font-extrabold"
             >
-              SANG HSK {level + 1} →
+              Sang HSK {level + 1} →
             </button>
           )}
         </div>
@@ -121,42 +124,35 @@ export function LearningPath({ level }: { level: number }) {
   );
 }
 
-function NodeButton({
-  nd,
-  done,
-  locked,
-  color,
-  onClick,
-}: {
-  nd: PathNode;
-  done: boolean;
-  locked: boolean;
-  color: { bg: string; shadow: string };
-  onClick: () => void;
-}) {
-  const bg = locked ? "#e7e9ee" : done ? "#f9a51a" : color.bg;
-  const shadow = locked ? "#c5cad5" : done ? "#d9860a" : color.shadow;
-  const size = nd.kind === "review" ? 82 : 72;
+function NodeButton({ nd, done, t, onClick }: { nd: PathNode; done: boolean; t: LevelTheme; onClick: () => void }) {
+  const icon = KIND_ICON[nd.kind];
+  const big = nd.kind === "review";
+  const size = big ? 82 : 72;
+  const style = done
+    ? {
+        width: size,
+        height: size * 0.9,
+        background: `radial-gradient(circle at 35% 25%, rgba(255,255,255,0.45), transparent 45%), linear-gradient(160deg, ${t.main}, ${t.dark})`,
+        ["--node-shadow" as string]: t.dark,
+      }
+    : {
+        width: size,
+        height: size * 0.9,
+        background: "radial-gradient(circle at 35% 25%, rgba(255,255,255,0.9), transparent 50%), linear-gradient(160deg, #eef0f4, #d9dde6)",
+        ["--node-shadow" as string]: "#c3c8d3",
+      };
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-label={`${nd.kind === "review" ? "Ôn cả bài" : `Phần ${nd.part + 1}`} – bài ${nd.n}${done ? " (đã xong)" : locked ? " (chưa mở)" : ""}`}
+      aria-label={`${KIND_LABEL[nd.kind]}${nd.kind === "words" ? ` ${nd.part + 1}` : ""} – bài ${nd.n}${done ? " (đã học)" : ""}`}
       className="node3d relative flex items-center justify-center rounded-full"
-      style={{ width: size, height: size * 0.9, background: bg, ["--node-shadow" as string]: shadow }}
+      style={style}
     >
-      {nd.kind === "review" ? (
-        <span className={`text-4xl ${locked ? "opacity-40 grayscale" : ""}`}>🏆</span>
-      ) : locked ? (
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="#9aa1b1" aria-hidden>
-          <path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z" />
-        </svg>
-      ) : done ? (
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="M5 12.5l4.5 4.5L19 7.5" />
-        </svg>
+      {icon ? (
+        <BrandIcon name={icon} size={big ? 50 : 42} className={done ? "drop-shadow" : "opacity-60 grayscale"} />
       ) : (
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="#fff" aria-hidden>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill={done ? "#fff" : "#aab1bf"} aria-hidden>
           <path d="M12 2.8l2.8 5.7 6.3.9-4.55 4.43 1.07 6.27L12 17.1l-5.62 2.96 1.07-6.27L2.9 9.4l6.3-.9z" />
         </svg>
       )}
@@ -164,57 +160,33 @@ function NodeButton({
   );
 }
 
-function NodePopover({
-  nd,
-  parts,
-  done,
-  locked,
-  color,
-  onClose,
-}: {
-  nd: PathNode;
-  parts: number;
-  done: boolean;
-  locked: boolean;
-  color: { bg: string; shadow: string };
-  onClose: () => void;
-}) {
+function NodePopover({ nd, parts, done, t, onClose }: { nd: PathNode; parts: number; done: boolean; t: LevelTheme; onClose: () => void }) {
   const { settings } = useAppState();
   const href = `/hoc?l=${nd.level}&b=${nd.n}&p=${nd.part}`;
-  const title = nd.kind === "review" ? "Ôn tập cả bài 🏆" : `Phần ${nd.part + 1}/${parts}: Từ mới`;
+  const title = nd.kind === "words" ? `Phần ${nd.part + 1}/${parts}: Từ mới` : KIND_LABEL[nd.kind];
   const sub =
-    nd.kind === "review"
-      ? "Điền từ, sắp xếp câu, ngữ pháp, nghe, dịch, hỏi – đáp"
-      : nd.words.map((w) => convertScript(w.zh, settings.script)).join("、");
-  const xp = nodeXp(nd, done, false);
+    nd.kind === "words"
+      ? nd.words.map((w) => convertScript(w.zh, settings.script)).join("、")
+      : nd.kind === "listen"
+        ? "Nghe từ, nghe câu, nghe hỏi – đáp, nghe hội thoại"
+        : nd.kind === "practice"
+          ? "Điền từ, sắp xếp câu, ngữ pháp, dịch, hỏi – đáp"
+          : "Trộn tất cả các dạng: nghe, từ, câu, ngữ pháp";
   return (
     <div className="relative mt-5 w-full">
-      <span
-        className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45"
-        style={{ background: locked ? "#e7e9ee" : color.bg }}
-      />
-      <div className="relative rounded-2xl p-4" style={{ background: locked ? "#e7e9ee" : color.bg, color: locked ? "#5e6577" : "#fff" }}>
-        <button type="button" onClick={onClose} aria-label="Đóng" className="absolute right-2 top-1 h-9 w-9 text-2xl opacity-70">
+      <span className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 bg-white/90" />
+      <div className="glass-strong relative rounded-2xl p-4" style={{ borderTop: `4px solid ${done ? t.main : "#c9ced8"}` }}>
+        <button type="button" onClick={onClose} aria-label="Đóng" className="absolute right-2 top-1 h-9 w-9 text-2xl text-muted">
           ×
         </button>
-        <p className="pr-8 text-lg font-bold">{title}</p>
-        <p className={`mt-1 text-base ${nd.kind === "words" ? "han" : ""} opacity-90`}>{sub}</p>
-        {locked ? (
-          <>
-            <p className="mt-3 text-base">🔒 Học xong các phần phía trên để mở khoá.</p>
-            <Link href={href} className="mt-2 inline-block text-base font-bold text-red underline">
-              Vẫn học phần này →
-            </Link>
-          </>
-        ) : (
-          <Link
-            href={href}
-            className="btn3d mt-3 flex min-h-[52px] items-center justify-center rounded-2xl border-black/10 bg-white text-lg font-extrabold"
-            style={{ color: color.bg }}
-          >
-            {done ? `ÔN LẠI +${xp} XP` : `BẮT ĐẦU +${xp} XP`}
-          </Link>
-        )}
+        <p className="flex items-center gap-2 pr-8 text-lg font-bold text-navy">
+          {KIND_ICON[nd.kind] && <BrandIcon name={KIND_ICON[nd.kind]!} size={28} />}
+          {title}
+        </p>
+        <p className={`mt-1 text-base text-muted ${nd.kind === "words" ? "han" : ""}`}>{sub}</p>
+        <Link href={href} className="btn3d btn-primary mt-3 flex min-h-[52px] items-center justify-center rounded-2xl text-lg font-extrabold">
+          {done ? "HỌC LẠI" : "BẮT ĐẦU"}
+        </Link>
       </div>
     </div>
   );

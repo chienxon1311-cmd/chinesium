@@ -25,7 +25,7 @@ export default function PathPage() {
             {stage.lessons.map((l) => {
               const done = hydrated && state.lessonsDone.includes(l.id);
               return (
-                <li key={l.id} className={`rounded-3xl bg-white p-4 shadow-sm ${done ? "ring-2 ring-gold-300" : ""}`}>
+                <li key={l.id} className={`glass rounded-3xl p-4 ${done ? "ring-2 ring-gold-300" : ""}`}>
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="text-lg font-semibold">{l.titleVi}</p>

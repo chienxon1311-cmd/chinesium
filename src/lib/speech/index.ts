@@ -42,3 +42,22 @@ export async function sayZh(text: string, rate: SpeechRate | number = "slow") {
 }
 
 export type { SpeechRecognizer, SpeechSynthesizer };
+
+/** Đọc lần lượt nhiều câu (hội thoại: A giọng trầm, B giọng cao). Trả về false nếu bị dừng/lỗi. */
+let seqId = 0;
+export async function saySeq(lines: { zh: string; who?: "A" | "B" }[], rate: SpeechRate | number = "slow") {
+  const synth = getSynthesizer();
+  if (!synth.isSupported()) return false;
+  const my = ++seqId;
+  const r = typeof rate === "number" ? rate : RATE_VALUE[rate];
+  for (const a of lines) {
+    if (seqId !== my) return false;
+    try {
+      await synth.speak(a.zh, { rate: r, lang: "zh-CN", pitch: a.who === "B" ? 1.35 : a.who === "A" ? 0.85 : 1 });
+    } catch {
+      return false;
+    }
+    if (lines.length > 1) await new Promise((res) => setTimeout(res, 350));
+  }
+  return true;
+}

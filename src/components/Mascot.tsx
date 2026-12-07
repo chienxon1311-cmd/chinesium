@@ -7,23 +7,29 @@ export type MascotMood =
   | "think" // Suy nghĩ
   | "study" // Học bài
   | "cheer" // Hoàn thành (ăn mừng)
-  | "sad" // Khích lệ (ôm trái tim) — dùng khi trả lời sai
+  | "sad" // Thích thú / khích lệ (ôm trái tim) — dùng khi trả lời sai
   | "surprise" // Ngạc nhiên
   | "sleep" // Nghỉ ngơi
   | "wave" // Vẫy chào
-  | "main"; // Dáng đứng cả người, ôm sách
+  | "main" // Dáng đứng cả người, ôm sách
+  | "listen" // Luyện nghe (tai nghe + laptop)
+  | "speak" // Luyện nói (loa)
+  | "trophy"; // Đạt thành tích
 
 const FILE: Record<MascotMood, { src: string; w: number; h: number }> = {
-  happy: { src: "happy", w: 313, h: 300 },
-  wave: { src: "happy", w: 313, h: 300 },
-  confident: { src: "confident", w: 312, h: 300 },
-  think: { src: "think", w: 270, h: 300 },
-  study: { src: "study", w: 299, h: 300 },
-  cheer: { src: "celebrate", w: 332, h: 300 },
-  sad: { src: "heart", w: 313, h: 300 },
-  surprise: { src: "surprise", w: 309, h: 300 },
-  sleep: { src: "sleep", w: 324, h: 300 },
-  main: { src: "main", w: 363, h: 520 },
+  happy: { src: "happy", w: 388, h: 300 },
+  wave: { src: "happy", w: 388, h: 300 },
+  confident: { src: "confident", w: 389, h: 300 },
+  think: { src: "think", w: 330, h: 300 },
+  study: { src: "study", w: 358, h: 300 },
+  cheer: { src: "cheer", w: 365, h: 300 },
+  sad: { src: "heart", w: 300, h: 300 },
+  surprise: { src: "surprise", w: 316, h: 300 },
+  sleep: { src: "sleep", w: 422, h: 300 },
+  main: { src: "main", w: 450, h: 520 },
+  listen: { src: "listen", w: 336, h: 300 },
+  speak: { src: "speak", w: 340, h: 300 },
+  trophy: { src: "trophy", w: 353, h: 300 },
 };
 
 export function Mascot({ mood = "happy", size = 96, className = "" }: { mood?: MascotMood; size?: number; className?: string }) {
@@ -56,8 +62,8 @@ export function MascotSays({
   return (
     <div className="flex items-end gap-2">
       <Mascot mood={mood} size={size} className="shrink-0" />
-      <div className="relative mb-5 flex-1 rounded-2xl border-2 border-cream-dark bg-white px-4 py-3 text-base font-medium text-ink shadow-[0_2px_0_var(--color-cream-dark)]">
-        <span className="absolute -left-[9px] bottom-4 h-4 w-4 rotate-45 border-b-2 border-l-2 border-cream-dark bg-white" />
+      <div className="glass-strong relative mb-4 flex-1 rounded-2xl px-4 py-3 text-base font-medium text-ink">
+        <span className="absolute -left-[7px] bottom-4 h-3.5 w-3.5 rotate-45 border-b border-l border-white bg-white/90" />
         {children}
       </div>
     </div>

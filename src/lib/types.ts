@@ -15,7 +15,7 @@ export interface Settings {
   showVietnamese: boolean;
   autoListen: boolean;
   privacyAcknowledged: boolean;
-  /** Mục tiêu XP mỗi ngày (kiểu Duolingo) */
+  /** Mục tiêu mỗi ngày: số phần học trên bản đồ */
   dailyGoal: number;
   /** Âm thanh đúng/sai khi làm bài */
   sfx: boolean;
@@ -130,10 +130,8 @@ export interface AppState {
   sentenceResults: SentenceResult[];
   activeDays: string[]; // YYYY-MM-DD theo giờ máy
   lessonsDone: string[];
-  /** Tổng điểm kinh nghiệm */
-  xp: number;
-  /** XP theo ngày (YYYY-MM-DD → XP) */
-  xpDays: Record<string, number>;
+  /** Số phần học đã xong theo ngày (YYYY-MM-DD → số phần) */
+  doneDays: Record<string, number>;
   /** Các nút đã xong trên bản đồ bài học: "L-N-p" */
   pathDone: string[];
   /** Cấp HSK đang xem trên bản đồ */

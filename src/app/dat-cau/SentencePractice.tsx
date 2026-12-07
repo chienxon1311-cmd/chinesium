@@ -1,4 +1,6 @@
 "use client";
+import { BrandIcon } from "@/components/Brand";
+import { exerciseIcon } from "@/lib/icon-map";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { EXERCISES, EXERCISE_TYPES, makeExerciseFor, type Exercise, type ExerciseType } from "@/data/exercises";
@@ -51,8 +53,8 @@ export function SentencePractice() {
           ← Chọn dạng bài khác
         </button>
         <div className="mb-3 flex items-center justify-between">
-          <h1 className="text-xl font-bold text-brand-800">
-            {info.icon} {info.titleVi}
+          <h1 className="flex items-center gap-2 text-xl font-bold text-brand-800">
+            <BrandIcon name={exerciseIcon(info.type)} size={34} /> {info.titleVi}
           </h1>
           <span className="text-base text-muted">
             {Math.min(idx + 1, list.length)}/{list.length}
@@ -61,7 +63,7 @@ export function SentencePractice() {
         {ex ? (
           <ExerciseRunner key={ex.id} ex={ex} onNext={() => setIdx((i) => i + 1)} />
         ) : (
-          <div className="rounded-3xl bg-white p-8 text-center shadow-sm">
+          <div className="glass rounded-3xl p-8 text-center ">
             <p className="text-5xl">🎉</p>
             <p className="mt-2 text-xl font-semibold text-brand-800">Bạn đã làm hết các bài!</p>
             <Button className="mt-4 w-full" onClick={() => setIdx(0)}>
@@ -85,11 +87,9 @@ export function SentencePractice() {
             <button
               type="button"
               onClick={() => setType(t.type)}
-              className="flex min-h-[80px] w-full items-center gap-4 rounded-3xl bg-white p-4 text-left shadow-sm active:bg-brand-50"
+              className="glass flex min-h-[80px] w-full items-center gap-4 rounded-3xl p-4 text-left active:scale-[0.99]"
             >
-              <span className="text-3xl" aria-hidden>
-                {t.icon}
-              </span>
+              <BrandIcon name={exerciseIcon(t.type)} size={46} />
               <span>
                 <span className="block text-lg font-semibold text-brand-800">{t.titleVi}</span>
                 <span className="block text-base text-muted">

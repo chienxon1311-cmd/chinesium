@@ -50,7 +50,7 @@ export default function PinyinLesson() {
       <h2 className="text-lg font-semibold text-brand-800">Nghe và nhắc lại</h2>
       <ul className="flex flex-col gap-3">
         {TONES.map((t) => (
-          <li key={t.zh} className="flex items-center gap-4 rounded-3xl bg-white p-4 shadow-sm">
+          <li key={t.zh} className="glass flex items-center gap-4 rounded-3xl p-4 ">
             <div className="w-16 text-center">
               <p className="han text-4xl">{t.zh}</p>
               <p className="pinyin text-xl">{t.mark}</p>
@@ -67,7 +67,7 @@ export default function PinyinLesson() {
       <h2 className="text-lg font-semibold text-brand-800">Biến điệu thường gặp</h2>
       <ul className="flex flex-col gap-3">
         {PAIRS.map((p) => (
-          <li key={p.zh} className="flex items-center gap-4 rounded-3xl bg-white p-4 shadow-sm">
+          <li key={p.zh} className="glass flex items-center gap-4 rounded-3xl p-4 ">
             <div className="flex-1">
               <p className="han text-3xl">{p.zh}</p>
               <p className="pinyin text-lg">{p.py}</p>

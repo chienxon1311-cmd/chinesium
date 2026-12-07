@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LogoMark } from "./Brand";
+import { BrandIcon, LogoMark } from "./Brand";
 import { streakDays } from "@/lib/learner";
 import { dayKey } from "@/lib/srs";
 import { useAppState, useHydrated } from "@/lib/store";
@@ -11,11 +11,10 @@ export function TopBar() {
   const state = useAppState();
   const hydrated = useHydrated();
   const streak = hydrated ? streakDays(state.activeDays) : 0;
-  const today = hydrated ? (state.xpDays[dayKey()] ?? 0) : 0;
   const studiedToday = hydrated && state.activeDays.includes(dayKey());
   if (path.startsWith("/luyen-noi/buoi-hoc") || path.startsWith("/luyen-noi/goi-dien") || path.startsWith("/hoc")) return null;
   return (
-    <header className="sticky top-0 z-20 border-b border-cream-dark bg-white/90 backdrop-blur">
+    <header className="glass sticky top-0 z-20 !rounded-none !border-x-0 !border-t-0">
       <div className="mx-auto flex max-w-xl items-center justify-between px-4 py-2">
         <Link href="/" className="flex items-center gap-2">
           <LogoMark size={34} />
@@ -24,16 +23,18 @@ export function TopBar() {
         <div className="flex items-center gap-1">
           <Link
             href="/tien-do"
-            aria-label={`Chuỗi ${streak} ngày, hôm nay ${today} XP. Xem tiến độ`}
-            className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-1 py-2 text-sm font-extrabold ${path === "/tien-do" ? "bg-brand-100" : ""}`}
+            aria-label={`Chuỗi ${streak} ngày học liên tục. Xem tiến độ`}
+            className={`glass-strong flex items-center gap-1 whitespace-nowrap rounded-full py-1 pl-1.5 pr-3 text-base font-extrabold ${
+              studiedToday ? "text-yellow-dark" : "text-muted"
+            }`}
           >
-            <span className={`whitespace-nowrap rounded-full px-2 py-1 ${studiedToday ? "bg-gold-100 text-yellow-dark" : "bg-gray text-muted grayscale"}`}>🔥 {streak}</span>
-            <span className="whitespace-nowrap rounded-full bg-brand-50 px-2 py-1 text-red">⚡ {today}</span>
+            <BrandIcon name="u-fire" size={24} className={studiedToday ? "" : "opacity-50 grayscale"} />
+            {streak}
           </Link>
           <Link
             href="/cai-dat"
             aria-label="Cài đặt"
-            className={`flex h-11 w-11 items-center justify-center rounded-full ${path === "/cai-dat" ? "bg-brand-50" : ""} text-navy`}
+            className={`ml-1 flex h-11 w-11 items-center justify-center rounded-full ${path === "/cai-dat" ? "glass-strong" : ""} text-navy`}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
               <circle cx="12" cy="12" r="3" />

@@ -1,12 +1,13 @@
 "use client";
-// Thân câu hỏi kiểu Duolingo (chọn đáp án hoặc ghép câu). Nút Kiểm tra / Tiếp tục nằm ở thanh dưới của LessonSession.
-import { useEffect } from "react";
+// Thân câu hỏi (chọn đáp án / ghép câu / nghe). Nút Kiểm tra / Tiếp tục nằm ở thanh dưới của LessonSession.
+// Quy ước màu: đang chọn → viền chàm; sau khi kiểm tra: đáp án đúng → xanh lá, đáp án chọn sai → đỏ. Không dùng icon ✓/✗.
+import { useEffect, useState } from "react";
 import { convertScript, toPinyin } from "@/lib/chinese";
 import type { Question } from "@/lib/quiz";
-import { RATE_VALUE, sayZh } from "@/lib/speech";
+import { RATE_VALUE, saySeq, sayZh } from "@/lib/speech";
 import { useAppState } from "@/lib/store";
-import { MascotSays } from "./Mascot";
-import { SpeakerIcon } from "./Zh";
+import { BrandIcon } from "./Brand";
+import { Mascot, MascotSays } from "./Mascot";
 
 const TITLE: Record<string, string> = {
   listen: "Nghe và chọn từ đúng",
@@ -38,70 +39,85 @@ export function DuoQuestion({
   const { settings } = useAppState();
   const zh = (t: string) => convertScript(t, settings.script);
   const locked = result !== null;
-  const audioText = q.kind === "choice" && q.stem?.audio ? q.stem.text : null;
+  const [playing, setPlaying] = useState(false);
+  const lines = q.kind === "choice" ? (q.audio ?? (q.stem?.audio ? [{ zh: q.stem.text }] : null)) : null;
+  const linesKey = lines?.map((l) => `${l.who ?? ""}:${l.zh}`).join("|") ?? "";
+
+  async function play(slow = false) {
+    if (!lines) return;
+    setPlaying(true);
+    await saySeq(lines, slow ? 0.55 : RATE_VALUE[settings.rate]);
+    setPlaying(false);
+  }
 
   // câu nghe: tự đọc khi mở câu hỏi
   useEffect(() => {
-    if (audioText) void sayZh(audioText, RATE_VALUE[settings.rate]);
-  }, [audioText, settings.rate]);
+    if (!linesKey) return;
+    const seq = linesKey.split("|").map((x) => {
+      const [who, ...rest] = x.split(":");
+      return { zh: rest.join(":"), who: (who || undefined) as "A" | "B" | undefined };
+    });
+    void saySeq(seq, RATE_VALUE[settings.rate]);
+  }, [linesKey, settings.rate]);
 
+  const mood = result === false ? "sad" : result ? "cheer" : q.kind === "order" ? "think" : lines ? "listen" : "happy";
   const short = q.kind === "choice" && q.options.every((o) => [...o.text].length <= 6);
+  const title = q.kind === "choice" && q.audio ? q.promptVi : (TITLE[q.type] ?? q.promptVi);
 
   return (
-    <div className="flex flex-col gap-5">
-      <h2 className="text-2xl font-extrabold text-navy">{TITLE[q.type] ?? q.promptVi}</h2>
+    <div className="flex flex-col gap-3.5">
+      <h2 className="text-xl font-extrabold leading-snug text-navy">{title}</h2>
 
-      {q.kind === "choice" && q.stem && (
-        <MascotSays mood={result === false ? "sad" : result ? "cheer" : "happy"} size={76}>
-          {q.stem.audio ? (
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                aria-label="Nghe lại"
-                onClick={() => sayZh(q.stem!.text, RATE_VALUE[settings.rate])}
-                className="btn3d flex h-16 w-16 items-center justify-center rounded-2xl border-red-dark bg-red text-white"
-              >
-                <SpeakerIcon size={34} />
-              </button>
-              <button
-                type="button"
-                aria-label="Nghe chậm"
-                onClick={() => sayZh(q.stem!.text, 0.55)}
-                className="btn3d flex h-12 w-12 items-center justify-center rounded-xl border-yellow-dark bg-yellow text-2xl"
-              >
-                🐢
-              </button>
-            </div>
-          ) : q.stem.isZh ? (
+      {lines ? (
+        <div className="flex items-center gap-3">
+          <Mascot mood={mood} size={82} className="shrink-0" />
+          <div className="glass-strong flex flex-1 items-center gap-3 rounded-2xl p-3">
+            <button
+              type="button"
+              aria-label="Nghe lại"
+              onClick={() => play()}
+              className={`btn3d btn-primary flex h-14 w-14 items-center justify-center rounded-2xl ${playing ? "opacity-80" : ""}`}
+            >
+              <BrandIcon name="u-volume" size={30} className="brightness-0 invert" />
+            </button>
+            <button
+              type="button"
+              aria-label="Nghe chậm"
+              onClick={() => play(true)}
+              className="btn3d glass-strong flex h-12 items-center gap-1 rounded-2xl !border-b-[#e7d3a8] px-3 text-sm font-bold text-gold-600"
+            >
+              🐢 Chậm
+            </button>
+            {q.kind === "choice" && q.audio && q.audio.length > 1 && <span className="text-sm text-muted">{q.audio.length} câu</span>}
+          </div>
+        </div>
+      ) : q.kind === "choice" && q.stem ? (
+        <MascotSays mood={mood} size={70}>
+          {q.stem.isZh ? (
             <button type="button" className="text-left" onClick={() => !q.stem!.text.includes("＿") && sayZh(q.stem!.text, RATE_VALUE[settings.rate])}>
-              <span className={`han block leading-snug ${[...q.stem.text].length <= 4 ? "text-4xl" : "text-2xl"}`}>
-                {zh(q.stem.text)}
-              </span>
-              {settings.showPinyin && q.type !== "pinyin" && !q.stem.text.includes("＿") && (
-                <span className="pinyin mt-1 block text-base text-muted">{toPinyin(q.stem.text)}</span>
-              )}
+              <span className={`han block leading-snug ${[...q.stem.text].length <= 4 ? "text-4xl" : "text-2xl"}`}>{zh(q.stem.text)}</span>
+              {settings.showPinyin && q.type !== "pinyin" && !q.stem.text.includes("＿") && <span className="pinyin block text-base">{toPinyin(q.stem.text)}</span>}
             </button>
           ) : (
-            <span className="text-xl">{q.stem.text}</span>
+            <span className="text-lg leading-snug">{q.stem.text}</span>
           )}
-          {q.stem.hint && !q.stem.audio && <span className="mt-1 block text-base text-muted">{q.stem.hint}</span>}
+          {q.stem.hint && <span className="mt-0.5 block text-sm text-muted">{q.stem.hint}</span>}
         </MascotSays>
-      )}
+      ) : null}
 
       {q.kind === "choice" && (
-        <div className={short ? "grid grid-cols-2 gap-3" : "flex flex-col gap-3"}>
+        <div className={short ? "grid grid-cols-2 gap-2.5" : "flex flex-col gap-2.5"}>
           {q.options.map((o, i) => {
             const isSel = sel === i;
-            const show = locked && (i === q.answer || isSel);
             const tone = !locked
               ? isSel
-                ? "border-navy-500 bg-[#eef1f7] text-navy"
-                : "border-cream-dark bg-white"
-              : show && i === q.answer
-                ? "border-green bg-mint text-green-dark"
-                : show
-                  ? "animate-shake border-danger-600 bg-danger-50 text-danger-600"
-                  : "border-cream-dark bg-white opacity-50";
+                ? "border-brand-500 bg-brand-50/90 text-navy ring-2 ring-brand-200"
+                : "border-[#e1e5ef] bg-white/90 text-ink shadow-[0_4px_14px_rgba(36,54,107,0.07)]"
+              : i === q.answer
+                ? "border-green bg-[#dcf4e7] text-green-dark ring-2 ring-green/30"
+                : isSel
+                  ? "animate-shake border-danger-600 bg-[#fde3e1] text-danger-600 ring-2 ring-danger-600/20"
+                  : "border-white/70 bg-white/45 text-ink opacity-55";
             return (
               <button
                 key={i}
@@ -109,11 +125,11 @@ export function DuoQuestion({
                 disabled={locked}
                 onClick={() => {
                   onSelect(i);
-                  if (o.isZh && q.type !== "listen") void sayZh(o.text, RATE_VALUE[settings.rate]);
+                  if (o.isZh && !lines) void sayZh(o.text, RATE_VALUE[settings.rate]);
                 }}
-                className={`btn3d min-h-[64px] rounded-2xl border-2 px-4 py-2 ${short ? "text-center" : "text-left"} ${tone}`}
+                className={`btn3d min-h-[54px] rounded-2xl border-2 px-4 py-1.5 backdrop-blur ${short ? "text-center" : "text-left"} ${tone}`}
               >
-                <span className={o.isZh ? "han text-2xl" : "text-lg font-medium"}>{o.isZh ? zh(o.text) : o.text}</span>
+                <span className={o.isZh ? "han text-2xl leading-snug" : "text-lg font-medium leading-snug"}>{o.isZh ? zh(o.text) : o.text}</span>
               </button>
             );
           })}
@@ -122,22 +138,22 @@ export function DuoQuestion({
 
       {q.kind === "order" && (
         <>
-          <MascotSays size={76} mood={result === false ? "sad" : result ? "cheer" : "think"}>
-            <span className="text-xl">{q.hintVi}</span>
+          <MascotSays size={70} mood={mood}>
+            <span className="text-lg leading-snug">{q.hintVi}</span>
           </MascotSays>
           <div
-            className={`flex min-h-[124px] flex-wrap content-start items-start gap-2 border-y-2 py-3 ${
-              result === null ? "border-cream-dark" : result ? "border-green" : "border-danger-600"
+            className={`glass flex min-h-[112px] flex-wrap content-start items-start gap-2 rounded-2xl border-2 p-2.5 ${
+              result === null ? "!border-white/80" : result ? "!border-green bg-[#dcf4e7]/80" : "!border-danger-600 bg-[#fde3e1]/80"
             }`}
-            style={{ backgroundImage: "linear-gradient(transparent 58px, var(--color-cream-dark) 58px, var(--color-cream-dark) 60px, transparent 60px)", backgroundSize: "100% 62px" }}
           >
+            {!built.length && <span className="p-1.5 text-base text-muted">Chạm các mảnh bên dưới theo thứ tự…</span>}
             {built.map((i, k) => (
               <button
                 key={`${i}-${k}`}
                 type="button"
                 disabled={locked}
                 onClick={() => onBuilt(built.filter((_, j) => j !== k))}
-                className="btn3d han min-h-[52px] rounded-xl border-2 border-cream-dark bg-white px-3 text-2xl"
+                className="btn3d han min-h-[48px] rounded-xl border-2 border-white bg-white px-3 text-2xl !border-b-[#d6dbe8]"
               >
                 {zh(q.pieces[i])}
               </button>
@@ -147,7 +163,7 @@ export function DuoQuestion({
           <div className="flex flex-wrap justify-center gap-2" data-pool="">
             {q.pieces.map((p, i) =>
               built.includes(i) ? (
-                <span key={i} className="han min-h-[52px] rounded-xl bg-cream-dark px-3 text-2xl text-transparent">
+                <span key={i} className="han min-h-[48px] rounded-xl bg-[#e7e9ee]/70 px-3 text-2xl text-transparent">
                   {p}
                 </span>
               ) : (
@@ -159,7 +175,7 @@ export function DuoQuestion({
                     onBuilt([...built, i]);
                     void sayZh(p, RATE_VALUE[settings.rate]);
                   }}
-                  className="btn3d han min-h-[52px] rounded-xl border-2 border-cream-dark bg-white px-3 text-2xl"
+                  className="btn3d han min-h-[48px] rounded-xl border-2 border-[#e1e5ef] bg-white px-3 text-2xl !border-b-[#cfd5e3] shadow-[0_4px_12px_rgba(36,54,107,0.07)]"
                 >
                   {zh(p)}
                 </button>

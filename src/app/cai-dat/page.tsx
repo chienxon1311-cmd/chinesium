@@ -62,13 +62,13 @@ export default function SettingsPage() {
           value={settings.dailyGoal}
           onChange={(v) => updateSettings({ dailyGoal: v })}
           options={[
-            { value: 10, label: "10 XP" },
-            { value: 20, label: "20 XP" },
-            { value: 30, label: "30 XP" },
-            { value: 50, label: "50 XP" },
+            { value: 1, label: "1 phần" },
+            { value: 2, label: "2 phần" },
+            { value: 3, label: "3 phần" },
+            { value: 5, label: "5 phần" },
           ]}
         />
-        <p className="mt-2 text-sm text-muted">Mỗi phần học trên bản đồ được 10–15 XP (khoảng 5 phút).</p>
+        <p className="mt-2 text-sm text-muted">Mỗi phần học trên bản đồ mất khoảng 5 phút.</p>
         <div className="mt-2 divide-y divide-cream-dark">
           <Toggle
             checked={settings.sfx}
