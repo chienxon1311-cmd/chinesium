@@ -92,7 +92,7 @@ export default function ReviewPage() {
           </div>
           <p className="mt-3 text-sm text-muted">Khi luyện nói, AI sẽ chủ động hỏi những câu có các từ này để bạn dùng lại.</p>
           <LinkButton href="/luyen-noi/buoi-hoc?mode=free" variant="secondary" className="mt-3 w-full">
-            🎙️ Luyện nói với các từ này
+            <BrandIcon name="speak" size={26} /> Luyện nói với các từ này
           </LinkButton>
         </Card>
       )}
@@ -108,9 +108,9 @@ export default function ReviewPage() {
                 </p>
                 <p className="han text-lg text-muted line-through decoration-danger-600/50">{m.original}</p>
                 <ZhBlock zh={m.correctedZh} size="md" showPinyin showVi={false} />
-                <p className="mt-1 text-base">💡 {m.explanationVi}</p>
+                <p className="mt-1 text-base">{m.explanationVi}</p>
                 <Button variant="ghost" className="mt-1 min-h-[44px] px-2" onClick={() => resolveMistake(m.id)}>
-                  ✓ Đã hiểu, ẩn lỗi này
+                  Đã hiểu, ẩn lỗi này
                 </Button>
               </li>
             ))}

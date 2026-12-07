@@ -10,6 +10,7 @@ import { countDue } from "@/lib/learner";
 import { levelTheme } from "@/lib/level-theme";
 import { currentIndex, defaultLevel, levelStarted, levelUnits } from "@/lib/path";
 import { dayKey } from "@/lib/srs";
+import { HAND } from "@/lib/hand-phrases";
 import { setPathLevel, useAppState, useHydrated } from "@/lib/store";
 
 export default function Home() {
@@ -31,23 +32,24 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-5">
       {/* Hero */}
-      <section className="glass-strong relative mt-1 overflow-hidden rounded-[28px] px-5 pb-5 pt-5">
-        <span className="pointer-events-none absolute -right-10 -top-12 h-48 w-48 rounded-full bg-[#e4e2fb] blur-2xl" />
-        <span className="pointer-events-none absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-[#fde3e1] blur-2xl" />
-        <CloudPattern className="absolute -right-2 top-3 w-28 opacity-50" color="#c9c3f2" />
+      <section className="card-gradient relative mt-1 overflow-hidden rounded-[28px] px-5 pb-5 pt-5">
+        <span className="pointer-events-none absolute -right-10 -top-12 h-48 w-48 rounded-full bg-[#cfe5ff] blur-2xl" />
+        <span className="pointer-events-none absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-[#efe9fd] blur-2xl" />
+        <CloudPattern className="absolute right-20 top-2 w-24 opacity-70" color="#ffffff" />
         <div className="relative z-10 pr-[118px]">
-          <p className="text-sm font-semibold text-brand-500">
+          <p className="text-base font-bold text-brand-500">
             {hydrated ? greeting() : "Xin chào"}
             {name ? `, ${name}` : ""}!
           </p>
           <h1 className="mt-1 text-[1.3rem] font-extrabold leading-tight text-navy">Học tiếng Trung từ cơ bản đến nâng cao</h1>
-          <p className="mt-1.5 text-sm leading-snug text-muted">Lộ trình HSK 1–6, luyện nghe – nói – đọc – viết cùng bạn gấu trúc!</p>
+          <p className="mt-1.5 text-sm leading-snug text-muted">Lộ trình HSK 1–6, luyện nghe – nói – đọc – viết cùng Trúc Trúc!</p>
+          <p className="han-hand mt-1 whitespace-nowrap text-base text-brand-600">{HAND.hello}</p>
         </div>
         <Mascot mood="main" size={128} className="absolute -right-1 bottom-[68px] z-10" />
         {hydrated && curNode && curLesson ? (
           <Link
             href={`/hoc?l=${curNode.level}&b=${curNode.n}&p=${curNode.part}`}
-            className="btn3d btn-primary relative z-10 mt-4 flex min-h-[56px] items-center justify-between gap-2 rounded-2xl px-4"
+            className="btn3d btn-primary relative z-10 mt-4 flex min-h-[58px] items-center justify-between gap-2 rounded-[20px] px-5"
           >
             <span className="min-w-0">
               <span className="block text-base font-extrabold">{started ? "Học tiếp" : "Bắt đầu học ngay"}</span>
@@ -70,20 +72,26 @@ export default function Home() {
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between gap-2">
             <p className="font-bold text-navy">Mục tiêu hôm nay</p>
-            <p className="text-sm font-bold text-brand-600">
+            <p className="text-sm font-bold text-brand-500">
               {Math.min(doneToday, goal)}/{goal} phần
             </p>
           </div>
-          <div className="mt-1.5 flex gap-1.5">
-            {Array.from({ length: goal }, (_, i) => (
-              <span
-                key={i}
-                className={`h-2.5 flex-1 rounded-full ${i < doneToday ? "bg-gradient-to-r from-[#45b47f] to-[#2e9e6a]" : "bg-[#e3e6ee]"}`}
-              />
-            ))}
+          <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-[#e9edf3]">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#a6efd6] to-[#55c8a2] transition-all"
+              style={{ width: `${Math.min(100, (doneToday / goal) * 100)}%` }}
+            />
           </div>
           <p className="mt-1 text-sm text-muted">
-            {reached ? "Đạt mục tiêu rồi, giỏi quá! 🎉" : doneToday > 0 ? `Còn ${goal - doneToday} phần nữa thôi, cố lên!` : "Học một phần nhỏ, chỉ khoảng 5 phút."}
+            {reached ? (
+              <>
+                Đạt mục tiêu rồi, giỏi quá! <span className="han-hand text-base text-green-dark">{HAND.great}</span>
+              </>
+            ) : doneToday > 0 ? (
+              `Còn ${goal - doneToday} phần nữa thôi, cố lên!`
+            ) : (
+              "Học một phần nhỏ, chỉ khoảng 5 phút."
+            )}
           </p>
         </div>
       </section>
@@ -130,7 +138,7 @@ function Shortcut({ href, icon, label, badge = 0 }: { href: string; icon: BrandI
       <IconTile name={icon} size={62} />
       <span className="text-center text-xs font-semibold leading-tight text-navy">{label}</span>
       {badge > 0 && (
-        <span className="absolute right-0 top-0 min-w-[22px] rounded-full bg-brand-600 px-1.5 text-center text-xs font-bold leading-[22px] text-white ring-2 ring-white">
+        <span className="absolute right-1 -top-1 min-w-[22px] rounded-full bg-brand-500 px-1.5 text-center text-xs font-bold leading-[22px] text-white ring-2 ring-white">
           {badge > 99 ? "99+" : badge}
         </span>
       )}

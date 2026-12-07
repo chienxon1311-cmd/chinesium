@@ -18,7 +18,7 @@ import { markLessonDone, useAppState, useHydrated } from "@/lib/store";
 type Tab = "context" | "words" | "grammar" | "quiz" | "listen" | "book" | "speak";
 const TABS: { id: Tab; label: string; icon: BrandIconName }[] = [
   { id: "context", label: "Học", icon: "lesson" },
-  { id: "quiz", label: "Luyện tập", icon: "i-target" },
+  { id: "quiz", label: "Luyện tập", icon: "u-star" },
   { id: "words", label: "Từ vựng", icon: "vocab" },
   { id: "grammar", label: "Ngữ pháp", icon: "grammar" },
   { id: "listen", label: "Nghe", icon: "listen" },
@@ -81,7 +81,7 @@ function LessonView() {
               type="button"
               onClick={() => setTab(t.id)}
               className={`flex min-h-[42px] shrink-0 items-center gap-1 rounded-xl px-2.5 text-sm font-bold ${
-                tab === t.id ? "bg-white text-navy shadow-[0_4px_12px_rgba(36,54,107,0.14)]" : "text-muted"
+                tab === t.id ? "bg-white text-navy shadow-[0_4px_12px_rgba(15,23,42,0.14)]" : "text-muted"
               }`}
             >
               <BrandIcon name={t.icon} size={22} className={tab === t.id ? "" : "opacity-60 grayscale-[0.5]"} />
@@ -94,7 +94,7 @@ function LessonView() {
       {tab === "words" && (
         <div className="flex flex-col gap-3">
           <Button className="min-h-[60px] text-lg" onClick={() => setCards(words.map((w) => w.id))}>
-            📇 Học {words.length} từ bằng thẻ
+            <BrandIcon name="vocab" size={28} /> Học {words.length} từ bằng thẻ
           </Button>
           <ul className="glass divide-y divide-cream-dark rounded-2xl ">
             {words.map((w) => (
@@ -133,7 +133,7 @@ function LessonView() {
             </div>
           </div>
           <LinkButton href={`/dat-cau`} variant="secondary">
-            ✏️ Luyện đặt câu
+            <BrandIcon name="write" size={26} /> Luyện đặt câu
           </LinkButton>
         </div>
       )}
@@ -154,16 +154,16 @@ function LessonView() {
             </p>
           </div>
           <LinkButton href={`/luyen-noi/buoi-hoc?mode=guided&hsk=${level}-${n}`} className="min-h-[60px] text-lg">
-            🎙️ Luyện nói có hướng dẫn
+            <BrandIcon name="speak" size={28} /> Luyện nói có hướng dẫn
           </LinkButton>
           <LinkButton href={`/luyen-noi/goi-dien?hsk=${level}-${n}`} variant="secondary" className="min-h-[60px] text-lg">
-            📞 Gọi điện với cô giáo theo bài này
+            <BrandIcon name="listen" size={28} /> Gọi điện với cô giáo theo bài này
           </LinkButton>
           <LinkButton href={`/luyen-noi/buoi-hoc?mode=free&hsk=${level}-${n}`} variant="secondary">
-            💬 Trò chuyện tự do theo bài
+            <BrandIcon name="t-family" size={26} /> Trò chuyện tự do theo bài
           </LinkButton>
           <LinkButton href={`/luyen-noi/buoi-hoc?mode=reflex&hsk=${level}-${n}`} variant="secondary">
-            ⚡ Phản xạ nhanh theo bài
+            <BrandIcon name="u-bolt" size={26} /> Phản xạ nhanh theo bài
           </LinkButton>
         </div>
       )}

@@ -91,7 +91,7 @@ export default function PinyinLesson() {
           router.push("/lo-trinh");
         }}
       >
-        ✓ Đã học xong, quay lại lộ trình
+        Đã học xong, quay lại lộ trình
       </Button>
     </div>
   );

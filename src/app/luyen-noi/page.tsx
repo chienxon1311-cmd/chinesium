@@ -36,7 +36,7 @@ export default function SpeakingHome() {
             href={`/luyen-noi/buoi-hoc?mode=guided`}
             className="glass mb-3 flex min-h-[64px] items-center gap-3 rounded-2xl p-4 active:bg-brand-50"
           >
-            <span className="text-2xl">🌱</span>
+            <BrandIcon name="t-life" size={40} />
             <span className="text-lg font-semibold">Chủ đề đời sống hằng ngày</span>
           </Link>
         )}
@@ -74,13 +74,13 @@ export default function SpeakingHome() {
       )}
       <Link
         href="/luyen-noi/goi-dien"
-        className="relative mb-3 flex min-h-[150px] items-center overflow-hidden rounded-3xl bg-gradient-to-br from-[#24366b] via-[#1a2850] to-[#0b1529] p-5 text-white shadow-[0_14px_30px_rgba(11,21,41,0.3)] active:scale-[0.99]"
+        className="call-bg relative mb-3 flex min-h-[156px] items-center overflow-hidden rounded-3xl border border-white/90 p-5 shadow-[0_8px_24px_rgba(15,23,42,0.08)] active:scale-[0.99]"
       >
         <span className="relative z-10 max-w-[62%]">
-          <span className="mb-2 inline-block rounded-full bg-yellow px-2.5 py-0.5 text-xs font-extrabold text-navy">✨ MỚI</span>
-          <span className="block text-xl font-extrabold leading-tight">Gọi điện với cô giáo</span>
-          <span className="mt-1 block text-sm text-white/80">Nói chuyện liên tục như gọi điện thật, cô giáo nghe và sửa lỗi ngay</span>
-          <span className="mt-3 inline-flex h-11 items-center gap-2 rounded-full bg-white/90 px-4 text-sm font-bold text-navy">Gọi ngay →</span>
+          <span className="mb-2 inline-block rounded-full bg-mint-soft px-2.5 py-0.5 text-xs font-extrabold text-green-dark">MỚI</span>
+          <span className="block text-xl font-extrabold leading-tight text-navy">Luyện giao tiếp</span>
+          <span className="mt-1 block text-sm text-muted">Gọi điện với cô giáo Trúc Trúc: cứ nói, cô nghe và sửa lỗi ngay</span>
+          <span className="btn-primary mt-3 inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-bold">Gọi ngay →</span>
         </span>
         <Mascot mood="speak" size={150} className="absolute -bottom-2 -right-3" />
       </Link>
@@ -135,7 +135,10 @@ function RecentSessions() {
           <li key={s.id}>
             <Link href={`/luyen-noi/bao-cao?id=${s.id}`} className="flex min-h-[60px] items-center justify-between px-4 py-3">
               <span>
-                <span className="block font-medium">{s.live ? "📞 " : ""}{sessionTitle(s.mode, s.topicId)}</span>
+                <span className="block font-medium">
+                  {s.live ? "Gọi điện – " : ""}
+                  {sessionTitle(s.mode, s.topicId)}
+                </span>
                 <span className="block text-sm text-muted">
                   {new Date(s.startedAt).toLocaleDateString("vi-VN")} · {s.turns.filter((t) => t.role === "learner").length} lượt
                   nói

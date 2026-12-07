@@ -84,9 +84,15 @@ export function DuoQuestion({
               type="button"
               aria-label="Nghe chậm"
               onClick={() => play(true)}
-              className="btn3d glass-strong flex h-12 items-center gap-1 rounded-2xl !border-b-[#e7d3a8] px-3 text-sm font-bold text-gold-600"
+              className="btn3d glass-strong flex h-12 items-center gap-1 rounded-2xl !border-b-[#bfe8d8] px-3 text-sm font-bold text-green-dark"
             >
-              🐢 Chậm
+              <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden>
+                <ellipse cx="15" cy="17" rx="9" ry="7" fill="#55c8a2" />
+                <circle cx="26" cy="15" r="3.4" fill="#7fdcbc" />
+                <rect x="8" y="22" width="3.4" height="4" rx="1.6" fill="#7fdcbc" />
+                <rect x="18" y="22" width="3.4" height="4" rx="1.6" fill="#7fdcbc" />
+              </svg>
+              Chậm
             </button>
             {q.kind === "choice" && q.audio && q.audio.length > 1 && <span className="text-sm text-muted">{q.audio.length} câu</span>}
           </div>
@@ -112,11 +118,11 @@ export function DuoQuestion({
             const tone = !locked
               ? isSel
                 ? "border-brand-500 bg-brand-50/90 text-navy ring-2 ring-brand-200"
-                : "border-[#e1e5ef] bg-white/90 text-ink shadow-[0_4px_14px_rgba(36,54,107,0.07)]"
+                : "border-[#e1e5ef] bg-white/90 text-ink shadow-[0_4px_14px_rgba(15,23,42,0.07)]"
               : i === q.answer
-                ? "border-green bg-[#dcf4e7] text-green-dark ring-2 ring-green/30"
+                ? "border-green bg-[#ddf6ec] text-green-dark ring-2 ring-green/30"
                 : isSel
-                  ? "animate-shake border-danger-600 bg-[#fde3e1] text-danger-600 ring-2 ring-danger-600/20"
+                  ? "animate-shake border-danger-600 bg-[#feecee] text-danger-600 ring-2 ring-danger-600/20"
                   : "border-white/70 bg-white/45 text-ink opacity-55";
             return (
               <button
@@ -143,7 +149,7 @@ export function DuoQuestion({
           </MascotSays>
           <div
             className={`glass flex min-h-[112px] flex-wrap content-start items-start gap-2 rounded-2xl border-2 p-2.5 ${
-              result === null ? "!border-white/80" : result ? "!border-green bg-[#dcf4e7]/80" : "!border-danger-600 bg-[#fde3e1]/80"
+              result === null ? "!border-white/80" : result ? "!border-green bg-[#ddf6ec]/80" : "!border-danger-600 bg-[#feecee]/80"
             }`}
           >
             {!built.length && <span className="p-1.5 text-base text-muted">Chạm các mảnh bên dưới theo thứ tự…</span>}
@@ -175,7 +181,7 @@ export function DuoQuestion({
                     onBuilt([...built, i]);
                     void sayZh(p, RATE_VALUE[settings.rate]);
                   }}
-                  className="btn3d han min-h-[48px] rounded-xl border-2 border-[#e1e5ef] bg-white px-3 text-2xl !border-b-[#cfd5e3] shadow-[0_4px_12px_rgba(36,54,107,0.07)]"
+                  className="btn3d han min-h-[48px] rounded-xl border-2 border-[#e1e5ef] bg-white px-3 text-2xl !border-b-[#cfd5e3] shadow-[0_4px_12px_rgba(15,23,42,0.07)]"
                 >
                   {zh(p)}
                 </button>

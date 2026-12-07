@@ -124,39 +124,49 @@ export function LearningPath({ level }: { level: number }) {
   );
 }
 
+/** Nút phẳng (flat) kiểu Duolingo: một màu trơn, viền đáy đậm hơn, icon trắng phẳng */
 function NodeButton({ nd, done, t, onClick }: { nd: PathNode; done: boolean; t: LevelTheme; onClick: () => void }) {
-  const icon = KIND_ICON[nd.kind];
-  const big = nd.kind === "review";
-  const size = big ? 82 : 72;
-  const style = done
-    ? {
-        width: size,
-        height: size * 0.9,
-        background: `radial-gradient(circle at 35% 25%, rgba(255,255,255,0.45), transparent 45%), linear-gradient(160deg, ${t.main}, ${t.dark})`,
-        ["--node-shadow" as string]: t.dark,
-      }
-    : {
-        width: size,
-        height: size * 0.9,
-        background: "radial-gradient(circle at 35% 25%, rgba(255,255,255,0.9), transparent 50%), linear-gradient(160deg, #eef0f4, #d9dde6)",
-        ["--node-shadow" as string]: "#c3c8d3",
-      };
+  const size = nd.kind === "review" ? 80 : 72;
+  const glyph = done ? "#ffffff" : "#aeb6c4";
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={`${KIND_LABEL[nd.kind]}${nd.kind === "words" ? ` ${nd.part + 1}` : ""} – bài ${nd.n}${done ? " (đã học)" : ""}`}
       className="node3d relative flex items-center justify-center rounded-full"
-      style={style}
+      style={{ width: size, height: size * 0.88, background: done ? t.main : "#e4e8ef", ["--node-shadow" as string]: done ? t.dark : "#c8ced9" }}
     >
-      {icon ? (
-        <BrandIcon name={icon} size={big ? 50 : 42} className={done ? "drop-shadow" : "opacity-60 grayscale"} />
-      ) : (
-        <svg width="34" height="34" viewBox="0 0 24 24" fill={done ? "#fff" : "#aab1bf"} aria-hidden>
-          <path d="M12 2.8l2.8 5.7 6.3.9-4.55 4.43 1.07 6.27L12 17.1l-5.62 2.96 1.07-6.27L2.9 9.4l6.3-.9z" />
-        </svg>
-      )}
+      {/* vệt sáng nhỏ phía trên, giữ cảm giác phẳng */}
+      <span className="pointer-events-none absolute left-[22%] top-[14%] h-[14%] w-[22%] rounded-full bg-white/35" />
+      <NodeGlyph kind={nd.kind} color={glyph} />
     </button>
+  );
+}
+
+function NodeGlyph({ kind, color }: { kind: PathNode["kind"]; color: string }) {
+  const p = { width: 34, height: 34, viewBox: "0 0 24 24", "aria-hidden": true } as const;
+  if (kind === "words")
+    return (
+      <svg {...p} fill={color}>
+        <path d="M3 5.2c0-.6.5-1 1-1 2.8 0 5 .7 7 2.2v13.2c-2-1.4-4.2-2-7-2-.5 0-1-.5-1-1zM21 5.2c0-.6-.5-1-1-1-2.8 0-5 .7-7 2.2v13.2c2-1.4 4.2-2 7-2 .5 0 1-.5 1-1z" />
+      </svg>
+    );
+  if (kind === "listen")
+    return (
+      <svg {...p} fill={color}>
+        <path d="M12 3a8.5 8.5 0 0 0-8.5 8.5V17a3 3 0 0 0 3 3H8a1 1 0 0 0 1-1v-5.5a1 1 0 0 0-1-1H5.6v-1A6.4 6.4 0 0 1 12 5.1a6.4 6.4 0 0 1 6.4 6.4v1H16a1 1 0 0 0-1 1V19a1 1 0 0 0 1 1h1.5a3 3 0 0 0 3-3v-5.5A8.5 8.5 0 0 0 12 3z" />
+      </svg>
+    );
+  if (kind === "practice")
+    return (
+      <svg {...p} fill={color}>
+        <path d="M15.8 3.6a2 2 0 0 1 2.8 0l1.8 1.8a2 2 0 0 1 0 2.8L9.6 19 4 20.4a.5.5 0 0 1-.6-.6L4.9 14.3z" />
+      </svg>
+    );
+  return (
+    <svg {...p} fill={color}>
+      <path d="M7 3h10v2h3a1 1 0 0 1 1 1v1.5a4.5 4.5 0 0 1-4.3 4.5A5 5 0 0 1 13 14.9V17h3a1 1 0 0 1 1 1v2H7v-2a1 1 0 0 1 1-1h3v-2.1A5 5 0 0 1 7.3 12 4.5 4.5 0 0 1 3 7.5V6a1 1 0 0 1 1-1h3zm0 4H5v.5A2.5 2.5 0 0 0 7 10zm10 0v3a2.5 2.5 0 0 0 2-2.5V7z" />
+    </svg>
   );
 }
 

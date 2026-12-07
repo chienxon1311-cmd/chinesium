@@ -1,5 +1,6 @@
 "use client";
 // Nghe file MP3 của giáo trình (do người dùng tự thêm vào điện thoại)
+import { BrandIcon } from "@/components/Brand";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { getAudioBlob, listAudio, type AudioMeta } from "@/lib/audio-store";
@@ -35,7 +36,7 @@ export function BookAudio({ level, lesson }: { level: number; lesson: number }) 
           Chưa có file MP3 của bài {lesson} trên điện thoại này. Thêm file nghe của sách <b>một lần</b>, web sẽ tự xếp vào đúng bài.
         </p>
         <LinkButton href={`/giao-trinh/file-nghe?l=${level}`} className="w-full">
-          🎵 Thêm file nghe HSK {level}
+          <BrandIcon name="listen" size={26} /> Thêm file nghe HSK {level}
         </LinkButton>
       </div>
     );

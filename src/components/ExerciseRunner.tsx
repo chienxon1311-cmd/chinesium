@@ -379,7 +379,7 @@ function Result({ ex, outcome }: { ex: Exercise; outcome: Outcome }) {
       </div>
 
       <div className="rounded-2xl bg-cream-dark/60 p-4">
-        <p className="text-sm font-semibold text-brand-800">📘 Giải thích ngữ pháp</p>
+        <p className="text-sm font-semibold text-brand-800">Giải thích ngữ pháp</p>
         <p className="text-base">{ex.grammarVi}</p>
       </div>
     </div>

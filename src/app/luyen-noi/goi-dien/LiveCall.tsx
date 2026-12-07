@@ -13,7 +13,9 @@ import { LiveAudio } from "@/lib/live/audio";
 import { getState, recordWeakWords, recordWordsUsed, saveSession, uid, useAppState } from "@/lib/store";
 import type { TutorContext } from "@/lib/tutor-contract";
 import type { SessionTurn, SpeakingSession } from "@/lib/types";
+import { BrandIcon, type BrandIconName } from "@/components/Brand";
 import { Mascot } from "@/components/Mascot";
+import { topicIcon } from "@/lib/icon-map";
 import { Button, Notice, Segmented, Spinner, Toggle } from "@/components/ui";
 
 type Phase = "setup" | "connecting" | "live" | "dropped" | "ending";
@@ -361,50 +363,64 @@ export function LiveCall() {
   const topicLabel = hskLesson
     ? `HSK ${hskLevel} – Bài ${hskLesson.n}: ${hskLesson.titleZh} (${hskLesson.titleVi})`
     : scenario
-      ? `${scenario.icon} ${scenario.titleVi}`
-      : "💬 Trò chuyện tự do";
+      ? scenario.titleVi
+      : "Trò chuyện tự do";
+  const teacher = voice === "female" ? "Cô giáo" : "Thầy giáo";
 
   /* ---------- giao diện ---------- */
   if (phase === "setup") {
     return (
       <div className="flex flex-col gap-4">
         <div>
-          <button type="button" onClick={() => router.push("/luyen-noi")} className="min-h-[44px] text-base font-medium text-brand-700">
-            ← Quay lại
+          <button type="button" onClick={() => router.push("/luyen-noi")} className="flex min-h-[44px] items-center gap-1 text-base font-semibold text-brand-600">
+            <ChevronLeft /> Quay lại
           </button>
-          <h1 className="text-2xl font-bold text-brand-700">📞 Gọi điện với cô giáo</h1>
-          <p className="mt-1 text-base text-muted">
-            Nói chuyện liên tục như gọi điện thật: {address} cứ nói, cô giáo nghe, trả lời và sửa lỗi ngay. Không cần bấm nút từng câu.
+          <div className="mt-1 flex items-center gap-3">
+            <Mascot mood="speak" size={74} />
+            <div>
+              <h1 className="text-2xl font-extrabold text-navy">Luyện giao tiếp</h1>
+              <p className="han-hand text-lg text-brand-600">我们来聊天吧！</p>
+            </div>
+          </div>
+          <p className="mt-2 text-base text-muted">
+            Nói chuyện liên tục như gọi điện thật với cô giáo Trúc Trúc: {address} cứ nói, cô nghe, trả lời và sửa lỗi ngay. Không cần bấm nút từng câu.
           </p>
         </div>
         {error && <Notice tone="error">{error}</Notice>}
 
-        <div className="glass rounded-3xl p-5 ">
-          <p className="mb-2 text-base font-semibold">Chủ đề</p>
+        <div className="glass rounded-3xl p-5">
+          <p className="mb-2 text-base font-semibold text-navy">Chủ đề</p>
           {hskLesson ? (
-            <p className="text-lg">{topicLabel}</p>
+            <div className="flex items-center gap-2">
+              <BrandIcon name={`hsk${hskLevel}` as BrandIconName} size={36} />
+              <p className="text-lg">{topicLabel}</p>
+            </div>
           ) : (
-            <select
-              value={topic}
-              onChange={(e) => setTopic(e.target.value)}
-              className="min-h-[52px] w-full rounded-2xl border border-cream-dark bg-cream px-3 text-lg"
-            >
-              <option value="free">💬 Trò chuyện tự do</option>
-              {SCENARIOS.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.icon} {s.titleVi}
-                </option>
-              ))}
-            </select>
+            <div className="glass-strong flex items-center gap-2 rounded-2xl pl-2">
+              <BrandIcon name={topicIcon(topic)} size={34} />
+              <select
+                value={topic}
+                onChange={(e) => setTopic(e.target.value)}
+                className="min-h-[52px] w-full appearance-none bg-transparent pr-8 text-lg outline-none"
+              >
+                <option value="free">Trò chuyện tự do</option>
+                {SCENARIOS.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.titleVi}
+                  </option>
+                ))}
+              </select>
+              <span className="pointer-events-none -ml-8 pr-3 text-muted">▾</span>
+            </div>
           )}
-          <p className="mb-2 mt-4 text-base font-semibold">Cấp độ</p>
+          <p className="mb-2 mt-4 text-base font-semibold text-navy">Cấp độ</p>
           <Segmented value={level} options={LEVEL_OPTIONS} onChange={setLevel} />
-          <p className="mb-2 mt-4 text-base font-semibold">Giọng cô giáo</p>
+          <p className="mb-2 mt-4 text-base font-semibold text-navy">Giọng cô giáo</p>
           <Segmented
             value={voice}
             options={[
-              { value: "female", label: "👩 Giọng nữ" },
-              { value: "male", label: "👨 Giọng nam" },
+              { value: "female", label: "Giọng nữ" },
+              { value: "male", label: "Giọng nam" },
             ]}
             onChange={setVoice}
           />
@@ -418,11 +434,14 @@ export function LiveCall() {
           </div>
         </div>
 
-        <Notice>
-          🎧 Nên đeo tai nghe và ngồi chỗ yên tĩnh. Lần đầu, iPhone sẽ hỏi quyền dùng micro: chọn <b>Cho phép</b>.
-        </Notice>
-        <Button className="min-h-[64px] text-xl" onClick={() => void startCall()}>
-          📞 Bắt đầu gọi
+        <div className="glass flex items-center gap-3 rounded-2xl px-4 py-3 text-base">
+          <BrandIcon name="listen" size={36} />
+          <p>
+            Nên đeo tai nghe và ngồi chỗ yên tĩnh. Lần đầu, iPhone sẽ hỏi quyền dùng micro: chọn <b>Cho phép</b>.
+          </p>
+        </div>
+        <Button className="min-h-[64px] rounded-full text-xl" onClick={() => void startCall()}>
+          <PhoneIcon /> Bắt đầu gọi
         </Button>
       </div>
     );
@@ -437,102 +456,214 @@ export function LiveCall() {
     );
   }
 
-  const ring = Math.round(8 + aiLevel * 40);
+  const talking = phase === "live" && aiTalking;
+  const listening = phase === "live" && !aiTalking && !muted;
+  // độ to dùng cho vòng tròn + sóng âm: tiếng cô giáo khi cô nói, tiếng micro khi mình nói
+  const amp = talking ? Math.min(1, aiLevel * 2.2) : listening ? Math.min(1, micPeak * 3) : 0;
+  const R = 104;
+  const C = 2 * Math.PI * R;
+  const status =
+    phase === "connecting"
+      ? `Đang gọi cho ${teacher.toLowerCase()}…`
+      : phase === "dropped"
+        ? "Cuộc gọi đã ngắt"
+        : talking
+          ? `${teacher} đang nói…`
+          : muted
+            ? "Micro đang tắt"
+            : `Mời ${address} nói…`;
+  const shown = lines.slice(-3);
+
   return (
-    <div className="-mx-4 -mb-32 -mt-3 flex min-h-[100dvh] flex-col gap-3 bg-navy px-4 pb-8 pt-[max(16px,env(safe-area-inset-top))] text-white">
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-semibold text-white/80">✨ {topicLabel}</span>
-        <span className="rounded-full bg-yellow px-3 py-1 font-mono text-base font-bold text-navy">{mmss}</span>
-      </div>
-
-      {/* nhân vật cô giáo */}
-      <div className="flex flex-col items-center py-2">
-        <div
-          className="flex h-40 w-40 items-center justify-center overflow-hidden rounded-full bg-navy-700 transition-shadow duration-100"
-          style={{ boxShadow: aiTalking ? `0 0 0 ${ring}px rgba(249,165,26,0.22)` : "0 0 0 6px rgba(255,255,255,0.06)" }}
-          aria-hidden
-        >
-          <Mascot mood={aiTalking ? "happy" : phase === "dropped" ? "surprise" : "confident"} size={140} className="mt-6" />
-        </div>
-        <p className="mt-1 text-xs text-white/60">{voice === "female" ? "Cô giáo" : "Thầy giáo"} Gấu Trúc</p>
-        <p className="mt-2 text-lg font-semibold text-white" aria-live="polite">
-          {phase === "connecting"
-            ? "Đang gọi cho cô giáo…"
-            : phase === "dropped"
-              ? "Cuộc gọi đã ngắt"
-              : aiTalking
-                ? "Cô giáo đang nói…"
-                : muted
-                  ? "Micro đang tắt"
-                  : `Mời ${address} nói`}
-        </p>
-        {phase === "live" && !aiTalking && !muted && (
-          <div className="mt-2 flex h-6 items-end gap-1" aria-hidden>
-            {[0.6, 1, 0.8, 1, 0.6].map((k, i) => (
-              <span
-                key={i}
-                className="w-2 rounded-full bg-yellow transition-all duration-100"
-                style={{ height: `${Math.max(4, Math.min(24, micPeak * 80 * k))}px` }}
-              />
-            ))}
+    <div className="call-bg fixed inset-0 z-40 flex flex-col overflow-hidden">
+      <div className="mx-auto flex w-full max-w-xl flex-1 flex-col px-4 pb-[max(14px,env(safe-area-inset-bottom))] pt-[max(12px,env(safe-area-inset-top))]">
+        {/* thanh trên */}
+        <div className="flex items-center gap-3">
+          <button type="button" aria-label="Kết thúc và quay lại" onClick={() => void endCall()} className="glass-strong flex h-11 w-11 items-center justify-center rounded-full text-navy">
+            <ChevronLeft />
+          </button>
+          <div className="min-w-0 flex-1">
+            <p className="flex items-center gap-1.5 text-lg font-extrabold text-navy">
+              <Sparkle /> Luyện giao tiếp
+            </p>
+            <p className="truncate text-xs text-muted">{topicLabel}</p>
           </div>
-        )}
-      </div>
-
-      {error && <Notice tone={phase === "dropped" ? "warn" : "error"}>{error}</Notice>}
-
-      {/* phụ đề */}
-      <div ref={listRef} className="flex max-h-[38vh] min-h-[120px] flex-col gap-2 overflow-y-auto rounded-3xl bg-white/[0.07] p-3">
-        {!lines.length && <p className="text-center text-base text-white/60">Lời nói sẽ hiện ở đây…</p>}
-        {lines.map((l) => {
-          const zh = convertScript(l.text, settings.script);
-          return (
-            <div key={l.id} className={`max-w-[90%] rounded-2xl px-3 py-2 ${l.role === "ai" ? "self-start bg-white text-navy" : "self-end bg-yellow text-navy"}`}>
-              <p className="text-xs text-muted">{l.role === "ai" ? "Cô giáo" : "Bạn"}</p>
-              <p className="han text-xl leading-snug">{zh}</p>
-              {showPinyin && hasChinese(l.text) && <p className="pinyin text-sm text-muted">{toPinyin(l.text)}</p>}
-            </div>
-          );
-        })}
-      </div>
-      <label className="flex items-center gap-2 text-sm text-white/75">
-        <input type="checkbox" checked={showPinyin} onChange={(e) => setShowPinyin(e.target.checked)} className="h-5 w-5" />
-        Hiện pinyin
-      </label>
-
-      {phase === "live" && (
-        <div className="grid grid-cols-3 gap-2">
-          <Button variant="secondary" className="min-h-[56px] border-white/15 !bg-white/10 text-base !text-white" onClick={() => ask(ASK.slow)}>
-            🐢 Nói chậm
-          </Button>
-          <Button variant="secondary" className="min-h-[56px] border-white/15 !bg-white/10 text-base !text-white" onClick={() => ask(ASK.explain)}>
-            🇻🇳 Giải thích
-          </Button>
-          <Button variant="secondary" className="min-h-[56px] border-white/15 !bg-white/10 text-base !text-white" onClick={() => ask(ASK.repeat)}>
-            🔁 Nói lại
-          </Button>
+          <span className="rounded-full bg-mint-soft px-3 py-1 font-mono text-base font-bold text-green-dark">{mmss}</span>
         </div>
-      )}
 
-      <div className="grid grid-cols-2 gap-2">
-        {phase === "dropped" ? (
-          <Button className="min-h-[60px] text-lg" onClick={() => void startCall(true)}>
-            📞 Gọi lại
-          </Button>
-        ) : (
-          <Button
-            variant="secondary"
-            className="min-h-[60px] border-white/15 !bg-white/10 text-lg !text-white"
-            disabled={phase !== "live"}
-            onClick={() => setMuted(!muted)}
-          >
-            {muted ? "🎙️ Bật micro" : "🔇 Tắt micro"}
+        {/* cô giáo Trúc Trúc */}
+        <div className="flex flex-col items-center pt-3">
+          <div className="relative flex items-center justify-center">
+            <Waves amp={amp} side="left" />
+            <div className="relative h-[232px] w-[232px]">
+              <svg viewBox="0 0 232 232" className="absolute inset-0 -rotate-90" aria-hidden>
+                <circle cx="116" cy="116" r={R} fill="none" stroke="rgba(85,200,162,0.18)" strokeWidth="10" />
+                <circle
+                  cx="116"
+                  cy="116"
+                  r={R}
+                  fill="none"
+                  stroke="#55c8a2"
+                  strokeWidth="10"
+                  strokeLinecap="round"
+                  strokeDasharray={C}
+                  strokeDashoffset={C * (1 - (phase === "live" ? 0.55 + amp * 0.45 : 0.25))}
+                  style={{ transition: "stroke-dashoffset 120ms linear" }}
+                />
+              </svg>
+              <div className="absolute inset-[18px] flex items-end justify-center overflow-hidden rounded-full bg-gradient-to-b from-white to-[#eaf4ff] shadow-[inset_0_2px_10px_rgba(79,127,214,0.15)]">
+                <Mascot mood={talking ? "happy" : phase === "dropped" ? "surprise" : listening ? "listen" : "confident"} size={178} className="-mb-1" />
+              </div>
+            </div>
+            <Waves amp={amp} side="right" />
+          </div>
+          <p className="mt-2 text-sm font-medium text-muted">{teacher} Trúc Trúc</p>
+          <p className="text-xl font-extrabold text-navy" aria-live="polite">
+            {status}
+          </p>
+        </div>
+
+        {error && (
+          <Notice tone={phase === "dropped" ? "warn" : "error"} className="mt-3">
+            {error}
+          </Notice>
+        )}
+
+        {/* phụ đề */}
+        <div ref={listRef} className="glass-strong mt-3 flex max-h-[30vh] min-h-[110px] flex-col gap-2.5 overflow-y-auto rounded-3xl p-4">
+          {!shown.length && <p className="my-auto text-center text-base text-muted">Lời nói sẽ hiện ở đây…</p>}
+          {shown.map((l) => (
+            <div key={l.id} className={l.role === "ai" ? "" : "self-end text-right"}>
+              <p className="text-xs font-semibold text-muted">{l.role === "ai" ? teacher : "Bạn"}</p>
+              <p className={`han text-xl leading-snug ${l.role === "ai" ? "text-navy" : "text-brand-600"}`}>{convertScript(l.text, settings.script)}</p>
+              {showPinyin && hasChinese(l.text) && <p className="pinyin text-sm">{toPinyin(l.text)}</p>}
+            </div>
+          ))}
+        </div>
+        <label className="mt-2 flex items-center gap-2 text-sm font-medium text-navy">
+          <input type="checkbox" checked={showPinyin} onChange={(e) => setShowPinyin(e.target.checked)} className="h-5 w-5 accent-[#55c8a2]" />
+          Hiện pinyin
+        </label>
+
+        <div className="flex-1" />
+
+        {phase === "dropped" && (
+          <Button className="mb-3 min-h-[56px] rounded-full text-lg" onClick={() => void startCall(true)}>
+            <PhoneIcon /> Gọi lại
           </Button>
         )}
-        <Button className="min-h-[60px] text-lg" onClick={() => void endCall()}>
-          ☎️ Kết thúc
-        </Button>
+
+        {/* hàng nút tròn */}
+        <div className="grid grid-cols-5 items-end gap-1">
+          <RoundBtn label="Nói chậm" disabled={phase !== "live"} onClick={() => ask(ASK.slow)}>
+            <TurtleIcon />
+          </RoundBtn>
+          <RoundBtn label="Giải thích" disabled={phase !== "live"} onClick={() => ask(ASK.explain)}>
+            <BrandIcon name="u-help" size={30} />
+          </RoundBtn>
+          <RoundBtn label="Nói lại" disabled={phase !== "live"} onClick={() => ask(ASK.repeat)}>
+            <RepeatIcon />
+          </RoundBtn>
+          <RoundBtn label={muted ? "Bật micro" : "Tắt micro"} disabled={phase !== "live"} onClick={() => setMuted(!muted)} active={muted}>
+            <MicGlyph off={muted} />
+          </RoundBtn>
+          <button type="button" onClick={() => void endCall()} className="flex flex-col items-center gap-1">
+            <span className="flex h-[66px] w-[66px] items-center justify-center rounded-full bg-gradient-to-b from-[#7fdcbc] to-[#3fb58d] text-white shadow-[0_10px_22px_rgba(85,200,162,0.45)] active:scale-95">
+              <PhoneIcon down />
+            </span>
+            <span className="text-xs font-semibold text-navy">Kết thúc</span>
+          </button>
+        </div>
       </div>
     </div>
+  );
+}
+
+/* ---------- các phần nhỏ của màn gọi ---------- */
+
+function RoundBtn({
+  label,
+  children,
+  onClick,
+  disabled,
+  active,
+}: {
+  label: string;
+  children: React.ReactNode;
+  onClick: () => void;
+  disabled?: boolean;
+  active?: boolean;
+}) {
+  return (
+    <button type="button" onClick={onClick} disabled={disabled} className="flex flex-col items-center gap-1 disabled:opacity-50">
+      <span className={`glass-strong flex h-14 w-14 items-center justify-center rounded-full active:scale-95 ${active ? "!bg-[#feecee]" : ""}`}>{children}</span>
+      <span className="whitespace-nowrap text-xs font-semibold text-navy">{label}</span>
+    </button>
+  );
+}
+
+function Waves({ amp, side }: { amp: number; side: "left" | "right" }) {
+  const base = side === "left" ? [0.35, 0.55, 0.8, 1, 0.7] : [0.7, 1, 0.8, 0.55, 0.35];
+  return (
+    <div className={`flex h-16 items-center gap-[5px] ${side === "left" ? "-mr-1" : "-ml-1"}`} aria-hidden>
+      {base.map((k, i) => (
+        <span
+          key={i}
+          className="w-[5px] rounded-full bg-gradient-to-b from-[#8ec8ff] to-[#4f7fd6] transition-all duration-100"
+          style={{ height: `${10 + Math.round(amp * 50 * k)}px`, opacity: 0.45 + amp * 0.55 }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function ChevronLeft() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="m15 5-7 7 7 7" />
+    </svg>
+  );
+}
+function Sparkle() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden>
+      <path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z" fill="#f7b844" />
+      <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" fill="#ff9bb3" />
+    </svg>
+  );
+}
+function PhoneIcon({ down = false }: { down?: boolean }) {
+  return (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden style={down ? { transform: "rotate(135deg)" } : undefined}>
+      <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" />
+    </svg>
+  );
+}
+function TurtleIcon() {
+  return (
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden>
+      <ellipse cx="15" cy="17" rx="9" ry="7" fill="#55c8a2" />
+      <path d="M10 15.5h10M12 12.5l1.5 3-1.5 3.5M18 12.5l-1.5 3 1.5 3.5" stroke="#2fa07c" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+      <circle cx="26" cy="15" r="3.4" fill="#7fdcbc" />
+      <circle cx="27" cy="14.3" r=".8" fill="#0b1529" />
+      <rect x="8" y="22" width="3.4" height="4" rx="1.6" fill="#7fdcbc" />
+      <rect x="18" y="22" width="3.4" height="4" rx="1.6" fill="#7fdcbc" />
+    </svg>
+  );
+}
+function RepeatIcon() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d2b4a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M4 9h12l-3-3M20 15H8l3 3" />
+    </svg>
+  );
+}
+function MicGlyph({ off }: { off: boolean }) {
+  return (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={off ? "#e03445" : "#1d2b4a"} strokeWidth="2" strokeLinecap="round" aria-hidden>
+      <rect x="8.6" y="2.8" width="6.8" height="11.6" rx="3.4" />
+      <path d="M5.2 11.2a6.8 6.8 0 0 0 13.6 0M12 18v3.2" />
+      {off && <path d="M4 4l16 16" />}
+    </svg>
   );
 }

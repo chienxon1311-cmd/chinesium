@@ -144,7 +144,7 @@ export default function SettingsPage() {
         {status === null ? (
           <p className="text-base text-muted">Đang kiểm tra…</p>
         ) : status.aiReady ? (
-          <Notice tone="success">✓ Đã kết nối: {status.providers.join(", ")}</Notice>
+          <Notice tone="success">Đã kết nối: {status.providers.join(", ")}</Notice>
         ) : (
           <Notice tone="error">Chưa kết nối AI (thiếu khoá API trên máy chủ).</Notice>
         )}

@@ -14,7 +14,7 @@ export default function PathPage() {
         subtitle="Đi từng bước từ đầu. Bạn có thể luyện nói với AI bất cứ lúc nào, không cần học hết bài."
       />
       <Link href="/giao-trinh" className="block rounded-3xl border border-gold-300 bg-gold-100 p-4">
-        <span className="block text-lg font-semibold text-brand-800">📚 Đang học Giáo trình chuẩn HSK?</span>
+        <span className="block text-lg font-semibold text-brand-800">Đang học Giáo trình chuẩn HSK?</span>
         <span className="block text-base">Mở phần Giáo trình HSK để học đúng theo từng bài của sách.</span>
       </Link>
       {PATH.map((stage) => (
@@ -29,17 +29,17 @@ export default function PathPage() {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="text-lg font-semibold">{l.titleVi}</p>
-                      <p className="text-base text-muted">🎯 {l.goalVi}</p>
+                      <p className="text-base text-muted">{l.goalVi}</p>
                     </div>
-                    {done && <span className="rounded-full bg-gold-100 px-2 py-1 text-sm text-gold-600">✓ Xong</span>}
+                    {done && <span className="rounded-full bg-gold-100 px-2 py-1 text-sm text-gold-600">Đã xong</span>}
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    {l.special === "pinyin" && <Chip href="/lo-trinh/pinyin">📘 Học Pinyin</Chip>}
-                    {l.vocabTopic && <Chip href={`/tu-vung/chu-de?id=${l.vocabTopic}`}>📖 Từ vựng</Chip>}
-                    {l.vocabTopic && <Chip href={`/dat-cau?topic=${l.vocabTopic}`}>✏️ Đặt câu</Chip>}
+                    {l.special === "pinyin" && <Chip href="/lo-trinh/pinyin">Học Pinyin</Chip>}
+                    {l.vocabTopic && <Chip href={`/tu-vung/chu-de?id=${l.vocabTopic}`}>Từ vựng</Chip>}
+                    {l.vocabTopic && <Chip href={`/dat-cau?topic=${l.vocabTopic}`}>Đặt câu</Chip>}
                     {l.speakMode && (
                       <Chip href={`/luyen-noi/buoi-hoc?mode=${l.speakMode}${l.scenario ? `&topic=${l.scenario}` : ""}`}>
-                        🎙️ Nói với AI
+                        Nói với AI
                       </Chip>
                     )}
                   </div>

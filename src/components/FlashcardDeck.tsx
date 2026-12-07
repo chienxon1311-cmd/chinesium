@@ -1,5 +1,6 @@
 "use client";
 // Thẻ từ vựng: chạm để lật, chọn "Đã nhớ" / "Chưa nhớ" (lưu tiến độ ôn tập ngắt quãng)
+import { Mascot } from "@/components/Mascot";
 import { useEffect, useState } from "react";
 import { getWord } from "@/lib/learner";
 import { rateWord, seeWord, useAppState } from "@/lib/store";
@@ -34,7 +35,7 @@ export function FlashcardDeck({
   if (!word) {
     return (
       <div className="glass flex flex-col items-center gap-4 rounded-3xl p-8 text-center ">
-        <p className="text-5xl">🎉</p>
+        <Mascot mood="cheer" size={130} className="mx-auto" />
         <p className="text-xl font-semibold text-brand-800">Hoàn thành!</p>
         <p className="text-base text-muted">
           Đã nhớ: <b>{stats.remembered}</b> · Chưa nhớ: <b>{stats.forgot}</b>

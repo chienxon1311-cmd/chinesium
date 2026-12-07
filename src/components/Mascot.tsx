@@ -1,4 +1,4 @@
-// Gấu trúc đội nón lá — linh vật của 中文小课堂 (bộ sticker trong public/brand/panda).
+// Trúc Trúc (竹竹) — linh vật gấu trúc đội nón lá của 中文小课堂 (bộ sticker trong public/brand/panda).
 import Image from "next/image";
 
 export type MascotMood =
@@ -12,24 +12,26 @@ export type MascotMood =
   | "sleep" // Nghỉ ngơi
   | "wave" // Vẫy chào
   | "main" // Dáng đứng cả người, ôm sách
-  | "listen" // Luyện nghe (tai nghe + laptop)
+  | "listen" // Luyện nghe (tai nghe)
+  | "laptop" // Học online (laptop)
   | "speak" // Luyện nói (loa)
   | "trophy"; // Đạt thành tích
 
 const FILE: Record<MascotMood, { src: string; w: number; h: number }> = {
-  happy: { src: "happy", w: 388, h: 300 },
-  wave: { src: "happy", w: 388, h: 300 },
-  confident: { src: "confident", w: 389, h: 300 },
-  think: { src: "think", w: 330, h: 300 },
-  study: { src: "study", w: 358, h: 300 },
-  cheer: { src: "cheer", w: 365, h: 300 },
-  sad: { src: "heart", w: 300, h: 300 },
-  surprise: { src: "surprise", w: 316, h: 300 },
-  sleep: { src: "sleep", w: 422, h: 300 },
-  main: { src: "main", w: 450, h: 520 },
-  listen: { src: "listen", w: 336, h: 300 },
-  speak: { src: "speak", w: 340, h: 300 },
-  trophy: { src: "trophy", w: 353, h: 300 },
+  happy: { src: "happy", w: 355, h: 300 },
+  wave: { src: "happy", w: 355, h: 300 },
+  confident: { src: "confident", w: 362, h: 300 },
+  think: { src: "think", w: 325, h: 300 },
+  study: { src: "study", w: 353, h: 300 },
+  cheer: { src: "cheer", w: 388, h: 300 },
+  sad: { src: "heart", w: 310, h: 300 },
+  surprise: { src: "surprise", w: 325, h: 300 },
+  sleep: { src: "sleep", w: 415, h: 300 },
+  main: { src: "main", w: 379, h: 520 },
+  listen: { src: "listen", w: 348, h: 300 },
+  laptop: { src: "laptop", w: 349, h: 300 },
+  speak: { src: "speak", w: 381, h: 300 },
+  trophy: { src: "trophy", w: 417, h: 300 },
 };
 
 export function Mascot({ mood = "happy", size = 96, className = "" }: { mood?: MascotMood; size?: number; className?: string }) {
@@ -49,7 +51,7 @@ export function Mascot({ mood = "happy", size = 96, className = "" }: { mood?: M
   );
 }
 
-/** Gấu trúc kèm bong bóng lời nói */
+/** Trúc Trúc kèm bong bóng lời nói */
 export function MascotSays({
   children,
   mood = "happy",

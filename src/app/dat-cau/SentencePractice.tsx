@@ -1,4 +1,5 @@
 "use client";
+import { Mascot } from "@/components/Mascot";
 import { BrandIcon } from "@/components/Brand";
 import { exerciseIcon } from "@/lib/icon-map";
 import { useSearchParams } from "next/navigation";
@@ -64,7 +65,7 @@ export function SentencePractice() {
           <ExerciseRunner key={ex.id} ex={ex} onNext={() => setIdx((i) => i + 1)} />
         ) : (
           <div className="glass rounded-3xl p-8 text-center ">
-            <p className="text-5xl">🎉</p>
+            <Mascot mood="cheer" size={130} className="mx-auto" />
             <p className="mt-2 text-xl font-semibold text-brand-800">Bạn đã làm hết các bài!</p>
             <Button className="mt-4 w-full" onClick={() => setIdx(0)}>
               Làm lại từ đầu

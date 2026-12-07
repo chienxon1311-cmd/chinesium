@@ -66,7 +66,7 @@ export function SystemCheck({ compact = false }: { compact?: boolean }) {
     if (compact || !ai || ai === "loading") return null;
     return (
       <Notice tone="success" className="mb-4">
-        ✓ AI đã kết nối{ai.providers.length ? ` (${ai.providers.join(", ")})` : ""}. Máy này hỗ trợ nhận giọng nói và có giọng đọc
+        AI đã kết nối{ai.providers.length ? ` (${ai.providers.join(", ")})` : ""}. Máy này hỗ trợ nhận giọng nói và có giọng đọc
         tiếng Trung.
       </Notice>
     );

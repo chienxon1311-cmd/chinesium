@@ -8,7 +8,7 @@ const TOPIC: Record<string, BrandIconName> = {
   "self-intro": "t-family",
   numbers: "test",
   time: "t-time",
-  weather: "t-time",
+  weather: "t-weather",
   family: "t-family",
   friends: "t-family",
   colors: "write",
@@ -25,13 +25,13 @@ const TOPIC: Record<string, BrandIconName> = {
   free: "speak",
 };
 
-const MODE: Record<string, BrandIconName> = { free: "speak", scenario: "i-video", guided: "i-books", reflex: "u-bolt" };
+const MODE: Record<string, BrandIconName> = { free: "speak", scenario: "t-life", guided: "course", reflex: "u-bolt" };
 
 const EXERCISE: Record<string, BrandIconName> = {
   reorder: "test",
   fill: "lesson",
   structure: "grammar",
-  translate: "i-idea",
+  translate: "t-study",
   make: "write",
   speak: "speak",
 };

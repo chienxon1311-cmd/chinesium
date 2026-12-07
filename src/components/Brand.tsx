@@ -39,13 +39,9 @@ export type BrandIconName =
   | "t-shopping"
   | "t-travel"
   | "t-time"
+  | "t-weather"
   | "t-life"
   | "t-study"
-  // minh hoạ
-  | "i-video"
-  | "i-books"
-  | "i-target"
-  | "i-idea"
   // tiện ích & trạng thái
   | "u-play"
   | "u-pause"

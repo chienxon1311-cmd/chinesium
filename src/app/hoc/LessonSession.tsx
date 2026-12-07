@@ -19,6 +19,7 @@ import { COMFORT, PRAISE, buildPracticeSession, buildSession, type SessionStep }
 import { playSfx, unlockSfx } from "@/lib/sfx";
 import { RATE_VALUE, sayZh } from "@/lib/speech";
 import { dayKey } from "@/lib/srs";
+import { HAND } from "@/lib/hand-phrases";
 import { addSentenceResult, completePathNode, getState, rateWord, seeWord, useAppState, useHydrated } from "@/lib/store";
 
 type Phase = "play" | "done" | "streak" | "goal";
@@ -157,14 +158,15 @@ function Session({ level, n, node, types, round }: { level: number; n: number; n
         }
       >
         <Mascot mood={acc >= 80 ? "trophy" : "cheer"} size={170} className="mx-auto" />
-        <h1 className="animate-pop-in mt-3 text-center text-3xl font-extrabold text-navy">
+        <p className="han-hand mt-2 text-center text-3xl text-brand-500">{acc >= 80 ? HAND.great : HAND.keepGoing}</p>
+        <h1 className="animate-pop-in mt-1 text-center text-3xl font-extrabold text-navy">
           {!node ? "Xong lượt luyện tập!" : node.isLast ? "Hoàn thành cả bài!" : "Hoàn thành phần học!"}
         </h1>
         <p className="mt-1 text-center text-lg text-muted">{stats.wrong === 0 ? "Không sai câu nào — quá giỏi!" : "Mỗi ngày một chút là sẽ giỏi thôi!"}</p>
         <div className="mt-6 grid grid-cols-3 gap-3">
-          <Stat label="Câu đúng" value={`${stats.ok}`} icon="u-correct" color="#1f7a4f" />
-          <Stat label="Chính xác" value={`${acc}%`} icon="i-target" color="#24366b" />
-          <Stat label="Thời gian" value={`${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`} icon="u-repeat" color="#b86f00" />
+          <Stat label="Câu đúng" value={`${stats.ok}`} icon="u-correct" color="#22946f" />
+          <Stat label="Chính xác" value={`${acc}%`} icon="u-star" color="#4f7fd6" />
+          <Stat label="Thời gian" value={`${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`} icon="u-repeat" color="#c98a12" />
         </div>
       </Screen>
     );
@@ -179,7 +181,8 @@ function Session({ level, n, node, types, round }: { level: number; n: number; n
           <p className="text-2xl font-bold text-yellow-dark">ngày học liên tục!</p>
         </div>
         <WeekRow />
-        <p className="mt-5 text-center text-lg text-muted">Ngày mai học tiếp để giữ chuỗi nhé!</p>
+        <p className="han-hand mt-5 text-center text-2xl text-yellow-dark">{HAND.streak}</p>
+        <p className="mt-1 text-center text-lg text-muted">Ngày mai học tiếp để giữ chuỗi nhé!</p>
       </Screen>
     );
   }
@@ -187,7 +190,8 @@ function Session({ level, n, node, types, round }: { level: number; n: number; n
     return (
       <Screen button="TIẾP TỤC" onButton={() => router.push("/")}>
         <Mascot mood="trophy" size={170} className="animate-pop-in mx-auto" />
-        <h1 className="mt-3 text-center text-3xl font-extrabold text-navy">Đạt mục tiêu hôm nay!</h1>
+        <p className="han-hand mt-2 text-center text-2xl text-green-dark">{HAND.goal}</p>
+        <h1 className="mt-1 text-center text-3xl font-extrabold text-navy">Đạt mục tiêu hôm nay!</h1>
         <p className="mt-2 text-center text-lg text-muted">Đã học đủ {goal} phần. Giỏi lắm!</p>
       </Screen>
     );
@@ -206,7 +210,7 @@ function Session({ level, n, node, types, round }: { level: number; n: number; n
           ×
         </button>
         <div className="glass h-4 flex-1 overflow-hidden rounded-full p-0.5">
-          <div className="h-full rounded-full bg-gradient-to-r from-[#4a5fa8] to-[#24366b] transition-all duration-500" style={{ width: `${Math.max(4, pct)}%` }} />
+          <div className="h-full rounded-full bg-gradient-to-r from-[#8ec8ff] to-[#4f7fd6] transition-all duration-500" style={{ width: `${Math.max(4, pct)}%` }} />
         </div>
         <span className="min-w-[2.5rem] text-right text-sm font-bold text-muted">
           {Math.min(pos + 1, queue.length)}/{queue.length}
@@ -226,8 +230,8 @@ function Session({ level, n, node, types, round }: { level: number; n: number; n
           result === null
             ? "glass-strong"
             : result
-              ? "animate-sheet-up border-t-2 border-green/40 bg-[#e3f6ec]/95 backdrop-blur"
-              : "animate-sheet-up border-t-2 border-danger-600/30 bg-[#fdeceb]/95 backdrop-blur"
+              ? "animate-sheet-up border-t-2 border-green/40 bg-[#ddf6ec]/95 backdrop-blur"
+              : "animate-sheet-up border-t-2 border-danger-600/30 bg-[#feecee]/95 backdrop-blur"
         }`}
       >
         <div className="mx-auto max-w-xl px-4 pb-3 pt-3">
@@ -313,7 +317,11 @@ function Feedback({
         </div>
       )}
       {q.kind === "order" && q.explain.vi && <p className="text-sm text-ink/80">{q.explain.vi}</p>}
-      {q.explain.noteVi && <p className="mt-1 text-sm opacity-90">💡 {q.explain.noteVi}</p>}
+      {q.explain.noteVi && (
+        <p className="mt-1 flex items-start gap-1.5 text-sm opacity-90">
+          <BrandIcon name="u-info" size={18} className="mt-0.5 shrink-0" /> {q.explain.noteVi}
+        </p>
+      )}
     </div>
   );
 }
@@ -327,7 +335,7 @@ function Highlight({ text, word, script }: { text: string; word: string; script:
   return (
     <>
       {conv(text.slice(0, i))}
-      <mark className="rounded-md bg-[#fff1d6] px-0.5 text-brand-700 underline decoration-yellow decoration-[3px] underline-offset-4">{conv(word)}</mark>
+      <mark className="rounded-md bg-[#fff3dc] px-0.5 text-brand-700 underline decoration-yellow decoration-[3px] underline-offset-4">{conv(word)}</mark>
       {conv(text.slice(i + word.length))}
     </>
   );
@@ -338,7 +346,9 @@ function TeachCard({ step, script }: { step: Extract<SessionStep, { kind: "teach
   const [showG, setShowG] = useState(false);
   return (
     <div className="flex flex-col gap-3">
-      <span className="w-fit rounded-full bg-lavender px-3 py-1 text-sm font-extrabold tracking-wide text-brand-600">✨ TỪ MỚI</span>
+      <span className="flex w-fit items-center gap-1 rounded-full bg-lavender-soft px-3 py-1 text-sm font-extrabold tracking-wide text-[#6b55c8]">
+        <BrandIcon name="u-star" size={18} /> TỪ MỚI
+      </span>
       <div className="relative">
         <button type="button" onClick={() => sayZh(w.zh, 0.8)} className="glass-strong flex w-[66%] flex-col items-center rounded-3xl px-3 py-5">
           <span className="han text-6xl font-bold text-navy">{script === "traditional" ? w.zhTrad : w.zh}</span>
@@ -380,7 +390,7 @@ function GrammarCard({ step, script }: { step: Extract<SessionStep, { kind: "gra
   const { g } = step;
   return (
     <div className="flex flex-col gap-3">
-      <span className="flex w-fit items-center gap-1.5 rounded-full bg-[#fff1d6] px-3 py-1 text-sm font-extrabold tracking-wide text-gold-600">
+      <span className="flex w-fit items-center gap-1.5 rounded-full bg-[#fff3dc] px-3 py-1 text-sm font-extrabold tracking-wide text-gold-600">
         <BrandIcon name="grammar" size={20} /> MẪU NGỮ PHÁP
       </span>
       <MascotSays mood="think" size={76}>
@@ -450,7 +460,7 @@ function Screen({
   );
 }
 
-function Stat({ label, value, icon, color }: { label: string; value: string; icon: "u-correct" | "i-target" | "u-repeat"; color: string }) {
+function Stat({ label, value, icon, color }: { label: string; value: string; icon: "u-correct" | "u-star" | "u-repeat"; color: string }) {
   return (
     <div className="glass-strong animate-pop-in flex flex-col items-center rounded-2xl px-2 py-3">
       <BrandIcon name={icon} size={34} />
@@ -478,7 +488,7 @@ function WeekRow() {
       {out.map((x, i) => (
         <div key={i} className="flex flex-col items-center gap-1">
           <span className={`text-sm font-bold ${x.today ? "text-yellow-dark" : "text-muted"}`}>{x.name}</span>
-          <span className={`h-8 w-8 rounded-full ${x.on ? "bg-gradient-to-b from-[#ffc24d] to-[#f9a51a]" : "bg-[#e7e9ee]"}`} />
+          <span className={`h-8 w-8 rounded-full ${x.on ? "bg-gradient-to-b from-[#ffd27a] to-[#f7b844]" : "bg-[#e7e9ee]"}`} />
         </div>
       ))}
     </div>

@@ -96,7 +96,7 @@ function AudioManager() {
               <Spinner /> Đang lưu {busy.done}/{busy.total}…
             </>
           ) : (
-            "🎵 Chọn file MP3"
+            "Chọn file MP3"
           )}
           <input
             type="file"

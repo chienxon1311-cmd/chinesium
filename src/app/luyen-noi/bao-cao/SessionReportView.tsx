@@ -48,7 +48,7 @@ export function SessionReportView() {
       <div className="mt-2">
         <p className="text-sm text-muted">{new Date(session.startedAt).toLocaleString("vi-VN")}</p>
         <h1 className="text-2xl font-bold text-brand-800">Báo cáo buổi học</h1>
-        <p className="text-base text-muted">{session.live ? "📞 Gọi điện – " : ""}{sessionTitle(session.mode, session.topicId)}</p>
+        <p className="text-base text-muted">{session.live ? "Gọi điện – " : ""}{sessionTitle(session.mode, session.topicId)}</p>
       </div>
 
       <div className="grid grid-cols-3 gap-2">
@@ -103,7 +103,7 @@ export function SessionReportView() {
 
           {r.goodSentences.length > 0 && (
             <Card>
-              <h2 className="mb-2 text-lg font-semibold text-brand-800">👍 Những câu nói tốt</h2>
+              <h2 className="mb-2 text-lg font-semibold text-brand-800">Những câu nói tốt</h2>
               <div className="flex flex-col gap-3">
                 {r.goodSentences.map((g, i) => (
                   <ZhBlock key={i} zh={g.zh} vi={g.vi} size="md" showPinyin showVi />
@@ -120,7 +120,7 @@ export function SessionReportView() {
                   <li key={i} className="border-b border-cream-dark pb-3 last:border-0 last:pb-0">
                     <p className="han text-lg text-muted line-through decoration-danger-600/50">{m.original}</p>
                     <ZhBlock zh={m.correctedZh} size="md" showPinyin showVi={false} />
-                    <p className="mt-1 text-base">💡 {m.explanationVi}</p>
+                    <p className="mt-1 text-base">{m.explanationVi}</p>
                   </li>
                 ))}
               </ul>

@@ -14,7 +14,7 @@ export const QUIZ_ICON: Record<QuizType, BrandIconName> = {
   cloze: "lesson",
   order: "test",
   grammar: "grammar",
-  translate: "i-idea",
+  translate: "t-study",
   qa: "speak",
 };
 
@@ -27,7 +27,7 @@ export function QuizPractice({ level, n }: { level: number; n: number }) {
         aria-disabled={!types.length}
         className={`btn3d btn-primary flex min-h-[58px] items-center justify-center gap-2 rounded-2xl text-lg font-extrabold ${types.length ? "" : "pointer-events-none opacity-50"}`}
       >
-        <BrandIcon name="i-target" size={30} /> Bắt đầu luyện tập · 10 câu
+        <BrandIcon name="u-star" size={30} /> Bắt đầu luyện tập · 10 câu
       </Link>
       <p className="text-sm text-muted">Chạm để chọn / bỏ dạng bài (đang chọn {types.length}):</p>
       <div className="grid grid-cols-3 gap-2">

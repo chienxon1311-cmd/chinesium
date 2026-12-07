@@ -71,10 +71,10 @@ export function Notice({
   className?: string;
 }) {
   const t = {
-    info: "bg-[#eef1f7] text-navy border-gray",
+    info: "bg-[#eef4ff] text-navy border-gray",
     warn: "bg-gold-100 text-ink border-gold-300",
-    error: "bg-[#fde3e1] text-danger-600 border-danger-600/25",
-    success: "bg-[#dcf4e7] text-green-dark border-green/30",
+    error: "bg-[#feecee] text-danger-600 border-danger-600/25",
+    success: "bg-[#ddf6ec] text-green-dark border-green/30",
   }[tone];
   return (
     <div role={tone === "error" ? "alert" : undefined} className={`rounded-2xl border px-4 py-3 text-base ${t} ${className}`}>
@@ -139,7 +139,7 @@ export function Segmented<T extends string | number>({
           type="button"
           onClick={() => onChange(o.value)}
           className={`min-h-[48px] flex-1 rounded-xl px-2 text-base font-medium ${
-            value === o.value ? "bg-white font-bold text-brand-600 shadow-[0_4px_12px_rgba(36,54,107,0.12)]" : "text-muted"
+            value === o.value ? "bg-white font-bold text-brand-600 shadow-[0_4px_12px_rgba(15,23,42,0.12)]" : "text-muted"
           }`}
           aria-pressed={value === o.value}
         >

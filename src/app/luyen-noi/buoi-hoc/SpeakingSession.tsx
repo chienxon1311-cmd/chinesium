@@ -1,5 +1,6 @@
 "use client";
 // Buổi luyện nói 1:1 với AI: AI nói → người học nói → AI nghe, sửa lỗi, hỏi tiếp…
+import { BrandIcon } from "@/components/Brand";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getScenario } from "@/data/scenarios";
@@ -712,8 +713,8 @@ export function SpeakingSession() {
           ) : (
             <div className="flex items-center justify-between gap-2">
               <div className="flex flex-col gap-2">
-                <SmallAction label="Nghe lại" icon="🔁" onClick={() => replay(false)} disabled={!lastAi || busy} />
-                <SmallAction label="Nói chậm" icon="🐢" onClick={() => replay(true)} disabled={!lastAi || busy} />
+                <SmallAction label="Nghe lại" icon={<BrandIcon name="u-repeat" size={26} />} onClick={() => replay(false)} disabled={!lastAi || busy} />
+                <SmallAction label="Nói chậm" icon={<BrandIcon name="u-volume" size={26} />} onClick={() => replay(true)} disabled={!lastAi || busy} />
               </div>
               <MicButton
                 phase={phase}
@@ -726,7 +727,7 @@ export function SpeakingSession() {
               <div className="flex flex-col gap-2">
                 <SmallAction
                   label="Gợi ý"
-                  icon="💡"
+                  icon={<BrandIcon name="u-help" size={26} />}
                   onClick={() => void askHint()}
                   disabled={!lastAi || busy || phase === "paused"}
                 />
@@ -800,8 +801,8 @@ function MicButton({ phase, disabled, onTap }: { phase: Phase; disabled: boolean
         onClick={onTap}
         disabled={disabled}
         aria-label={listening ? "Nói xong, gửi đi" : "Bắt đầu nói"}
-        className={`flex h-24 w-24 items-center justify-center rounded-full text-white shadow-lg transition active:scale-95 disabled:bg-brand-200 disabled:shadow-none ${
-          listening ? "listening-ring bg-danger-600" : "bg-brand-600"
+        className={`flex h-24 w-24 items-center justify-center rounded-full text-white shadow-lg transition active:scale-95 disabled:!bg-none disabled:bg-brand-200 disabled:shadow-none ${
+          listening ? "listening-ring bg-danger-600" : "btn-primary"
         }`}
       >
         {listening ? <span className="h-7 w-7 rounded-md bg-white" aria-hidden /> : <MicIcon size={44} />}
@@ -818,7 +819,7 @@ function SmallAction({
   disabled,
 }: {
   label: string;
-  icon?: string;
+  icon?: React.ReactNode;
   onClick: () => void;
   disabled?: boolean;
 }) {
@@ -827,7 +828,7 @@ function SmallAction({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex min-h-[48px] min-w-[92px] items-center justify-center gap-1 rounded-2xl border border-brand-200 bg-white px-3 text-sm font-semibold text-brand-700 active:bg-brand-50 disabled:opacity-40"
+      className="glass-strong flex min-h-[48px] min-w-[92px] items-center justify-center gap-1 rounded-2xl px-3 text-sm font-semibold text-navy active:scale-95 disabled:opacity-40"
     >
       {icon && <span aria-hidden>{icon}</span>}
       {label}
@@ -905,7 +906,7 @@ function CorrectionCard({ turn }: { turn: SessionTurn }) {
       <p className="han mb-2 text-lg text-muted line-through decoration-danger-600/50">{c.original}</p>
       <p className="text-sm font-semibold text-brand-700">Nên nói:</p>
       <ZhBlock zh={c.correctedZh} vi={c.correctedVi} size="md" showPinyin showVi />
-      {c.explanationVi && <p className="mt-2 rounded-xl bg-cream px-3 py-2 text-base">💡 {c.explanationVi}</p>}
+      {c.explanationVi && <p className="mt-2 rounded-xl bg-cream px-3 py-2 text-base">{c.explanationVi}</p>}
       {c.practiceZh && (
         <div className="mt-3 border-t border-cream-dark pt-3">
           <p className="text-sm font-semibold text-brand-700">Luyện thêm câu tương tự:</p>
@@ -929,7 +930,7 @@ function HintCard({
     );
   return (
     <div className="rounded-2xl border border-gold-300 bg-gold-100 p-3">
-      <p className="mb-2 text-sm font-semibold text-gold-600">💡 Gợi ý từ</p>
+      <p className="mb-2 text-sm font-semibold text-gold-600">Gợi ý từ</p>
       {box.tipVi && <p className="mb-2 text-base">{box.tipVi}</p>}
       <div className="flex flex-wrap gap-2">
         {box.hints.map((h, i) => (

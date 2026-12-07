@@ -65,17 +65,17 @@ export function TopicView() {
 
       <div className="mb-4 flex flex-col gap-2">
         <Button className="min-h-[60px] text-lg" onClick={() => setStudying(notKnown.length ? notKnown : words.map((w) => w.id))}>
-          📇 Học bằng thẻ từ ({notKnown.length || words.length} thẻ)
+          <BrandIcon name="vocab" size={28} /> Học bằng thẻ từ ({notKnown.length || words.length} thẻ)
         </Button>
         <div className="grid grid-cols-2 gap-2">
           <LinkButton href={`/dat-cau?topic=${topic.id}`} variant="secondary">
-            ✏️ Luyện đặt câu
+            <BrandIcon name="write" size={26} /> Luyện đặt câu
           </LinkButton>
           <LinkButton
             href={scenario ? `/luyen-noi/buoi-hoc?mode=scenario&topic=${scenario.id}` : "/luyen-noi/buoi-hoc?mode=guided"}
             variant="secondary"
           >
-            🎙️ Nói với AI
+            <BrandIcon name="speak" size={26} /> Nói với AI
           </LinkButton>
         </div>
       </div>
