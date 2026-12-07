@@ -6,6 +6,8 @@ import { VOCAB } from "@/data/vocab";
 import { PATH } from "@/data/path";
 import { countDue, getWeakWords, streakDays } from "@/lib/learner";
 import { useAppState, useHydrated } from "@/lib/store";
+import { HSK_LEVELS } from "@/data/hsk";
+import { lessonKey } from "@/lib/hsk";
 
 export default function Home() {
   const state = useAppState();
@@ -49,13 +51,7 @@ export default function Home() {
         </span>
       </Link>
 
-      <Link href="/giao-trinh" className="flex min-h-[80px] items-center gap-4 rounded-3xl bg-white p-4 shadow-sm active:bg-brand-50">
-        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gold-100 text-2xl font-bold text-brand-700">HSK</span>
-        <span>
-          <span className="block text-lg font-semibold text-brand-800">Học theo giáo trình HSK</span>
-          <span className="block text-sm text-muted">Từng bài theo sách: từ vựng, ngữ pháp, luyện nghe, file nghe của sách</span>
-        </span>
-      </Link>
+      <HskSection />
 
       <div className="grid grid-cols-3 gap-2">
         <MiniStat value={hydrated ? String(streak) : "–"} label="ngày liên tục" />
@@ -141,5 +137,68 @@ function Tile({ href, icon, title, sub }: { href: string; icon: string; title: s
         <span className="block text-sm text-muted">{sub}</span>
       </span>
     </Link>
+  );
+}
+
+/** Giáo trình HSK 1–6 ngay trên trang chủ + nút học tiếp */
+function HskSection() {
+  const state = useAppState();
+  const hydrated = useHydrated();
+  const done = new Set(hydrated ? state.lessonsDone : []);
+  const stats = HSK_LEVELS.map((lv) => ({
+    level: lv.level,
+    total: lv.lessons.length,
+    done: lv.lessons.filter((l) => done.has(lessonKey(lv.level, l.n))).length,
+  }));
+  // bài học tiếp: cấp cao nhất đã có bài xong → bài đầu tiên chưa xong (hết cấp thì sang cấp sau)
+  let cur = [...stats].reverse().find((s) => s.done > 0)?.level ?? 1;
+  let lv = HSK_LEVELS.find((l) => l.level === cur)!;
+  let next = lv.lessons.find((l) => !done.has(lessonKey(cur, l.n)));
+  if (!next && cur < 6) {
+    cur += 1;
+    lv = HSK_LEVELS.find((l) => l.level === cur)!;
+    next = lv.lessons[0];
+  }
+  return (
+    <section className="rounded-[2rem] bg-white p-5 shadow-sm">
+      <div className="mb-3 flex items-baseline justify-between">
+        <h2 className="text-xl font-bold text-brand-800">📘 Giáo trình HSK 1–6</h2>
+        <Link href="/giao-trinh" className="min-h-[44px] py-2 text-sm font-medium text-brand-700">
+          Tất cả →
+        </Link>
+      </div>
+      {next && (
+        <Link
+          href={`/giao-trinh/bai?l=${cur}&b=${next.n}`}
+          className="mb-3 flex min-h-[72px] items-center justify-between gap-3 rounded-2xl bg-gold-100 px-4 py-3 active:bg-gold-300"
+        >
+          <span>
+            <span className="block text-sm text-muted">{hydrated && stats.some((s) => s.done) ? "Học tiếp" : "Bắt đầu học"} · HSK {cur} – Bài {next.n}</span>
+            <span className="han block text-xl font-semibold text-brand-800">{state.settings.script === "traditional" ? next.titleTrad : next.titleZh}</span>
+            <span className="block text-sm text-muted">{next.titleVi}</span>
+          </span>
+          <span className="text-2xl text-brand-700" aria-hidden>
+            ▶
+          </span>
+        </Link>
+      )}
+      <div className="grid grid-cols-3 gap-2">
+        {stats.map((s) => (
+          <Link
+            key={s.level}
+            href={`/giao-trinh/cap?l=${s.level}`}
+            className="flex min-h-[88px] min-w-0 flex-col justify-between rounded-2xl border border-cream-dark bg-cream px-2.5 py-3 active:bg-brand-50"
+          >
+            <span className="whitespace-nowrap text-lg font-bold text-brand-700">HSK {s.level}</span>
+            <span className="text-sm text-muted">
+              {s.done}/{s.total} bài
+            </span>
+            <span className="mt-1 h-1.5 overflow-hidden rounded-full bg-cream-dark">
+              <span className="block h-full bg-brand-500" style={{ width: `${(s.done / s.total) * 100}%` }} />
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
   );
 }

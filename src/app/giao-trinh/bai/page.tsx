@@ -5,16 +5,20 @@ import { Suspense, useState } from "react";
 import { getLesson, getLevel, lessonKey, lessonWords } from "@/lib/hsk";
 import { BookAudio } from "@/components/BookAudio";
 import { FlashcardDeck } from "@/components/FlashcardDeck";
+import { ContextLearning } from "@/components/ContextLearning";
 import { ListeningPractice } from "@/components/ListeningPractice";
+import { QuizPractice } from "@/components/QuizPractice";
 import { WordRow } from "@/components/WordRow";
 import { Button, LinkButton } from "@/components/ui";
 import { ZhBlock } from "@/components/Zh";
 import { markLessonDone, useAppState, useHydrated } from "@/lib/store";
 
-type Tab = "words" | "grammar" | "listen" | "book" | "speak";
+type Tab = "context" | "words" | "grammar" | "quiz" | "listen" | "book" | "speak";
 const TABS: { id: Tab; label: string }[] = [
+  { id: "context", label: "📚 Học qua câu" },
   { id: "words", label: "Từ vựng" },
   { id: "grammar", label: "Ngữ pháp" },
+  { id: "quiz", label: "🎯 Luyện tập" },
   { id: "listen", label: "Nghe" },
   { id: "book", label: "MP3 sách" },
   { id: "speak", label: "Nói" },
@@ -28,7 +32,7 @@ function LessonView() {
   const lv = getLevel(level);
   const state = useAppState();
   const hydrated = useHydrated();
-  const [tab, setTab] = useState<Tab>((params.get("tab") as Tab) || "words");
+  const [tab, setTab] = useState<Tab>((params.get("tab") as Tab) || "context");
   const [cards, setCards] = useState<string[] | null>(null);
 
   if (!lesson || !lv)
@@ -124,6 +128,10 @@ function LessonView() {
           </LinkButton>
         </div>
       )}
+
+      {tab === "context" && <ContextLearning key={`${level}-${n}`} level={level} lesson={lesson} onDone={() => setTab("quiz")} />}
+
+      {tab === "quiz" && <QuizPractice key={`${level}-${n}`} level={level} lesson={lesson} />}
 
       {tab === "listen" && <ListeningPractice level={level} lesson={n} />}
 

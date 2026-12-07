@@ -45,6 +45,9 @@ Nếu sợ người lạ có link dùng hết lượt miễn phí: trên Vercel 
 ## Giáo trình HSK
 
 - Mục **Giáo trình HSK**: đủ HSK 1–6 (146 bài) theo đúng thứ tự bài của *Giáo trình chuẩn HSK*. Mỗi bài có từ vựng (giản/phồn thể, pinyin, nghĩa, câu ví dụ), ngữ pháp, mẫu hỏi–đáp, **luyện nghe 4 dạng** (nghe từ chọn nghĩa, nghe câu chọn chữ, nghe hỏi chọn trả lời, nghe hội thoại ngắn) và **luyện nói với AI theo đúng bài**.
+- Trang chủ có sẵn ô **HSK 1–6** (tiến độ từng cấp) và nút **Học tiếp** tới bài chưa học.
+- Tab **📚 Học qua câu** (mặc định khi mở bài): học từng nhóm 4 từ — nghĩa → câu mẫu có tô sáng từ mới → ngữ pháp liên quan → điền từ vào câu → xem mẫu ngữ pháp → tự xếp câu theo mẫu.
+- Tab **🎯 Luyện tập**: 8 dạng bài (nhìn chữ chọn nghĩa, nghe nghĩa chọn chữ, chọn pinyin, điền từ vào câu, sắp xếp thành câu, chọn câu đúng ngữ pháp, dịch Việt → Trung, hỏi – đáp), mỗi lượt 10 câu, có giải thích và *Làm lại câu sai*.
 - **File MP3 của sách**: vào *Giáo trình HSK → File nghe của sách*, chọn cấp + loại sách, chọn các file MP3 trên điện thoại. Web tự xếp theo tên file (`03-2.mp3` → Bài 3, phần 2). File chỉ lưu trên điện thoại (IndexedDB), không tải lên mạng.
 - Câu ví dụ, giải thích ngữ pháp và bài nghe do web tự soạn; không sao chép nội dung sách. Dữ liệu nằm trong `scripts/hsk/hsk*.txt`, tạo lại bằng `node --experimental-strip-types scripts/build-hsk.mjs`.
 - HSK 4–6: đang soạn.
